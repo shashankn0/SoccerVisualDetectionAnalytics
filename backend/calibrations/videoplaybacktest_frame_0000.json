@@ -1,0 +1,17 @@
+{
+  "video": "uploads/videoplaybacktest.mp4",
+  "frame": 0,
+  "valid_frame_range": [0, 0],
+  "image_size": [1920, 1080],
+  "pitch_size_m": [105.0, 68.0],
+  "ransac_threshold_m": 2.0,
+  "notes": "Manual landmarks for the opening camera pose only. Recalibrate after a pan, zoom, or camera cut.",
+  "correspondences": [
+    {"label": "far_pitch_corner", "image": [1100, 390], "pitch": [105.0, 0.0]},
+    {"label": "far_penalty_goal_line", "image": [1630, 454], "pitch": [105.0, 13.84]},
+    {"label": "far_penalty_front", "image": [692, 504], "pitch": [88.5, 13.84]},
+    {"label": "near_penalty_front", "image": [1791, 912], "pitch": [88.5, 54.16]},
+    {"label": "far_goal_area_front", "image": [1410, 541], "pitch": [99.5, 24.84]},
+    {"label": "penalty_spot", "image": [1391, 631], "pitch": [94.0, 34.0]}
+  ]
+}

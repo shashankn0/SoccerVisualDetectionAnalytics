@@ -1,103 +1,27 @@
-# unified soccer analytics system
+# Soccer Visual Detection Analytics (master repo)
 
-a complete soccer analytics platform that combines video detection with live event interpretation.
+One repo for the whole product:
 
-## features
+- **`backend/`** – Python. Computer vision on match footage (YOLO detection, ByteTrack, team assignment, homography to a 2D pitch), match-outcome predictions (Premier League Poisson model), live event ingestion, and the HTTP APIs.
+- **`frontend/`** – React + Vite fan app, imported from [ClutchQ](https://github.com/srikarvangala02/ClutchQ) (commit `2df07a1`). Stadium line tracking, rewards, and the "Pit Stop Predictor" that tells a fan when to leave their seat.
+- **`docs/`** – setup guides, the pipeline outline, and [ARCHITECTURE.md](docs/ARCHITECTURE.md) (file map, how the pieces connect, roadmap).
 
-- **video analysis**: detect players, ball, and field elements in soccer videos
-- **live event polling**: automatically fetch and classify soccer match events
-- **event classification**: rule-based classifier for goals, shots, cards, and substitutions
-- **unified api**: single endpoint for both video and event data
-- **database storage**: mysql backend for persistent event storage
+## Run
 
-## quick start
+Backend (run every script from `backend/`; paths like `models/player.pt` and `data/` are relative to it):
 
-### 1. setup environment
-
-```bash
-# install dependencies
-pip install -r requirements.txt
-
-# setup mysql database
-mysql -u root -p
-create database soccer_events;
+```powershell
+cd backend
+conda env create -f environment.yml   # or: pip install -r requirements.txt
+python unified_soccer_api.py          # FastAPI on :8000
+python server.py                      # simple upload/viewer UI on :8080
+python premier_league_predictions.py  # match-outcome model
 ```
 
-### 2. configure environment
+Frontend:
 
-```bash
-cp .env.example .env
-# edit .env with your database and api settings
+```powershell
+cd frontend
+npm install
+npm run dev                           # :3000, needs GEMINI_API_KEY in frontend/.env.local
 ```
-
-### 3. start the unified api
-
-```bash
-python unified_soccer_api.py
-```
-
-the api will be available at `http://localhost:8000`
-
-## api endpoints
-
-### video analysis
-
-- `post /upload_video` - upload video file
-- `post /analyze_video/{filename}` - analyze uploaded video
-
-### event management
-
-- `get /matches/{match_id}/events` - get events for a match
-- `post /add_events` - add events from video analysis
-- `post /polling/start` - start live event polling
-- `post /polling/stop` - stop polling
-- `get /polling/status` - check polling status
-
-## workflow example
-
-1. **upload video**: `post /upload_video` with your soccer video
-2. **analyze video**: `post /analyze_video/your_video.mp4` to detect objects
-3. **add events**: use `post /add_events` to store detected events
-4. **live polling**: start `post /polling/start` for real-time event updates
-
-## file structure
-
-```
-soccer_visual_detection_analytics/
-├── unified_soccer_api.py      # main unified api
-├── video_detector.py          # video detection logic
-├── detection_extractor.py     # data extraction from videos
-├── event_api.py              # event interpretation api
-├── api_client.py             # external soccer api client
-├── classifier.py             # event classification rules
-├── database.py               # database configuration
-├── models.py                 # database models
-├── requirements.txt           # python dependencies
-├── .env.example             # environment template
-└── uploaded_videos/          # video upload directory
-```
-
-## model files
-
-make sure you have the following model files in the `models/` directory:
-- `player.pt` - player detection model
-- `ball.pt` - ball detection model  
-- `field.pt` - field detection model
-
-## database schema
-
-the `events` table stores:
-- match information
-- event type (goal, shot, card, substitution)
-- player and team details
-- timestamps and descriptions
-
-## development
-
-to modify detection models, edit `video_detector.py`.
-to change event classification rules, edit `classifier.py`.
-to adjust api behavior, edit `unified_soccer_api.py`.
-
-## license
-
-mit
