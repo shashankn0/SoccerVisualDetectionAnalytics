@@ -4,6 +4,9 @@ import { Timer, Zap, Loader2, AlertTriangle, CheckCircle2, Activity, Radio, Volu
 import { GameState, PitStopPrediction, SportType } from '../types';
 import { predictBestTime } from '../services/geminiService';
 
+// e.g. http://localhost:8000/game-state?match_id=1&home_team=Arsenal (set in .env.local)
+const GAME_STATE_URL = process.env.GAME_STATE_URL;
+
 interface PitStopPredictorProps {
   currentSport: SportType;
 }
@@ -24,9 +27,23 @@ const PitStopPredictor: React.FC<PitStopPredictorProps> = ({ currentSport }) => 
   
   const lastAnalyzedEvent = useRef<string>('');
 
-  // 1. Simulate Live Game Feed
+  // 1. Live game feed: backend /game-state when GAME_STATE_URL is set, otherwise the simulator
   useEffect(() => {
     if (!isAutoSyncing) return;
+
+    if (GAME_STATE_URL) {
+      const poll = async () => {
+        try {
+          const res = await fetch(GAME_STATE_URL);
+          if (res.ok) setGameState(await res.json());
+        } catch (e) {
+          console.error('Game state fetch failed:', e); // keep showing the last good state
+        }
+      };
+      poll();
+      const interval = setInterval(poll, 8000);
+      return () => clearInterval(interval);
+    }
 
     const interval = setInterval(() => {
       setGameState(prev => {
