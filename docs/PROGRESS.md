@@ -8,6 +8,7 @@ Read this first in a new session, together with [ARCHITECTURE.md](ARCHITECTURE.m
 - Env: conda `soccerpy311` (Python 3.11.18, torch 2.14.1+cu126, CUDA on the RTX 3050) at `C:\Users\snell\miniconda3\envs\soccerpy311`.
 - Secrets: `backend/.env` (gitignored) holds `ROBOFLOW_API_KEY` and `DATABASE_URL=sqlite:///./soccer_analytics.db`. The Roboflow key there is the **old, leaked** one. It still works, and it is still visible in public GitHub history (commit `0b158bf`). Rotate it and paste the new value into `backend/.env`. No commit contains a key.
 - Phase 1 is finished and waiting for review. Phase 2 has not started.
+- Visual status page: claude.ai artifact "Soccer Analytics Status" (https://claude.ai/artifact/ABLfY4oGutnotrKiDscvAo), built from `docs/status/index.html`. Update and republish it at every phase boundary, before the next phase starts.
 
 ## Phase 1 – Clean up (2026-11-28)
 
