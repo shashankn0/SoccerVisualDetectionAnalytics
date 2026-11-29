@@ -6,7 +6,7 @@ Two halves that were built separately and now live here:
 
 | Half | Was | Does today | Should do |
 |---|---|---|---|
-| **Vision + predictions** (`backend/`) | SoccerVisualDetectionAnalytics | Detects players/ball/refs with YOLO, tracks them (ByteTrack), splits teams by jersey colour (KMeans), projects frame 0 onto a 105x68 m pitch, trains a Poisson match-outcome model on 5 PL seasons | Turn live/broadcast footage + online data into a real-time **game state** (phase, stoppages, momentum, outcome probabilities) |
+| **Vision + predictions** (`backend/`) | SoccerVisualDetectionAnalytics | Detects people with a stock COCO YOLO model (`person` class only; no ball detection locally, referees/goalkeepers guessed from colour and position), tracks them (ByteTrack), splits teams by jersey colour (KMeans), projects frame 0 only onto a 105x68 m pitch, trains a Poisson match-outcome model on 5 PL seasons. Ball/keypoint/SigLIP work exists only in the notebooks via Roboflow hosted models | Turn live/broadcast footage + online data into a real-time **game state** (phase, stoppages, momentum, outcome probabilities) |
 | **Fan app** (`frontend/`) | ClutchQ ("FanFlow") | React UI: stadium map, crowd-sourced vendor wait times, rewards, Gemini "Pit Stop Predictor" | Consume the backend's game state instead of its random simulator, so "go now / wait" is driven by what is actually happening on the pitch |
 
 **The missing link:** `frontend/components/PitStopPredictor.tsx` builds its `GameState` from `Math.random()` every 8 s, and `frontend/services/geminiService.ts` asks Gemini to judge it. Nothing calls the backend. Every vendor, score and reward is mock data in `constants.tsx` / `App.tsx` state.
@@ -33,30 +33,22 @@ online data (fixtures, live events API, PL history) ───┤
 
 ## Current file map
 
-### backend/ – keep (working core)
+### backend/ (state as of Phase 1, all run from `backend/` in `soccerpy311`)
 | File | Role | State |
 |---|---|---|
-| `homography.py`, `homography_demo.py`, `calibrations/` | RANSAC image→pitch homography, demo render | Tested (`test_homography.py`); calibration valid for frame 0 only |
-| `video_detector.py` | `EnhancedSoccerDetector`: YOLO detect + simple tracking + homography | Main detector; uses `models/*.pt` |
-| `process_video.py` | End-to-end video run: YOLO + ByteTrack + KMeans team colours, ref/goalie rules | Most complete video script; `VIDEO_PATH` is hard-coded |
-| `game_2d_recreation.py`, `pitch_2d_visualizer.py`, `jersey_number_detector.py` | 2D recreation, pitch drawing, OCR jersey numbers | Depend on `video_detector` |
-| `premier_league_predictions.py`, `data/premier_league/`, `analysis/` | Poisson match model, 1,900 matches | Tested; 45.8% vs 42.6% baseline, never predicts draws |
-| `unified_soccer_api.py` + `database.py`, `models.py`, `api_client.py`, `classifier.py` | FastAPI: video upload/analysis + live event polling into SQL | Main API; this is where the game-state endpoint belongs |
-| `server.py` | Stdlib upload/viewer page on :8080 | Dev UI; overlaps with frontend |
-| `train_models.py`, `train_custom_model.py`, `download_roboflow_model.py`, `football-players-detection-3/` | Training on the Roboflow dataset | `train_models.py` expects ball/field datasets that are not here |
-| `notebooks/` | Roboflow tutorial, training, deployment experiments | Moved from root: relative paths inside may need `../` |
+| `homography.py`, `homography_demo.py`, `calibrations/` | RANSAC image→pitch homography, demo render | Tests pass; demo runs (23 detections, 1.82 m RMSE). Calibration valid for frame 0 only |
+| `process_video.py` | YOLOv8s `person` + ByteTrack + KMeans jersey colours, ref/goalie heuristics | Runs: 525-frame sample in 1 min 51 s on the RTX 3050 → `processed_videos/*_detected_*.mp4`. No ball, no pitch mapping |
+| `video_detector.py` | `EnhancedSoccerDetector`: YOLOv8x `person` + own tracker + homography | Not run in Phase 1. Ball/field models disabled |
+| `game_2d_recreation.py`, `pitch_2d_visualizer.py`, `jersey_number_detector.py` | 2D recreation, pitch drawing, OCR jersey numbers | Not run. Jersey OCR needs the Tesseract binary |
+| `premier_league_predictions.py`, `data/premier_league/` (CSVs gitignored), `analysis/` | Poisson match model, 1,900 matches | Tests pass; 45.8% vs 42.6% always-home, 0 draws predicted |
+| `unified_soccer_api.py` + `database.py`, `models.py`, `api_client.py`, `classifier.py` | FastAPI on :8000: video upload/analysis, event storage, live polling | Starts with SQLite; `/`, `/docs`, `/upload_video`, `/events/test`, `/matches/{id}/events`, `/polling/status` checked. `/analyze_video` returns 0 detections because `models/*.pt` don't exist. Live polling untested (needs football-data.org key) |
+| `server.py` | Stdlib upload/viewer page on :8082 | Upload → `process_video.py` runs. Game page shows the first (oldest) processed video, not the newest |
+| `process_video_roboflow.py`, `check_roboflow_api.py`, `check_roboflow_video.py` | Roboflow hosted v20 model (ball/goalkeeper/player/referee) | `check_roboflow_api.py` runs: 25 objects on frame 0. Uses Roboflow credits |
+| `check_sports_package.py` | Roboflow `sports` package smoke script | Not run; `sports` not installed |
+| `train_models.py`, `train_custom_model.py`, `download_roboflow_model.py`, `football-players-detection-3/` (gitignored) | Training on the Roboflow players dataset | Not run. Ball/field datasets come from `notebooks/dataset_download.ipynb` into `datasets/` |
+| `notebooks/` | Roboflow tutorial (keypoints, SigLIP teams, ball paths), training, deployment | Paths fixed for `backend/notebooks/`; not executed |
 
-### backend/ – duplicates to merge or delete (decide in next pass)
-| File | Overlaps with |
-|---|---|
-| `enhanced_video_detector.py` | Older copy of `video_detector.py` (same class name) |
-| `event_api.py` | Subset of `unified_soccer_api.py` |
-| `main.py` | 20-line upload stub, covered by `unified_soccer_api.py` |
-| `process_video_simple.py`, `process_video_roboflow.py` | Hosted-Roboflow variants of `process_video.py` |
-| `detection_extractor.py` | One-off CSV dump; `process_video.py` does this |
-| `test_complete_pipeline.py`, `test_integration.py`, `test_detection_logic.py`, `test_enhanced_detection.py` | Print-based checklists, not real tests |
-| `test_roboflow_api.py`, `test_roboflow_video.py`, `test_sports_package.py` | Manual integration scripts needing API keys |
-| `docs/*SETUP*.md`, `QUICK_START.md`, `README_PYTHON_VERSION.md`, `PYTHON_VERSION_SUMMARY.md`, `ENVIRONMENT_SETUP_COMPLETE.md` | Six overlapping setup docs → one |
+Removed in Phase 1: `enhanced_video_detector.py`, `event_api.py` (its `/events/test` moved into `unified_soccer_api.py`), `main.py`, `detection_extractor.py`, `process_video_simple.py`, four print-only `test_*.py` checklists, six setup docs (replaced by `docs/SETUP.md`).
 
 ### frontend/
 `App.tsx` (shell, tabs, rewards state), `components/` (`PitStopPredictor`, `StadiumMap`, `LineList`, `EarnSection`), `services/geminiService.ts`, `types.ts` (`GameState`, `Vendor`, `PitStopPrediction` – the contract the backend should serve).
@@ -65,10 +57,9 @@ online data (fixtures, live events API, PL history) ───┤
 
 **Phase 0 – consolidate (done)**: one repo, `backend/` + `frontend/` + `docs/`.
 
-**Phase 1 – clean up**
-1. Delete/merge the duplicates above; collapse setup docs into one.
-2. Turn `backend/` into packages (`vision/`, `predictions/`, `events/`, `api/`) and fix imports; move real tests into `tests/`.
-3. Replace hard-coded `VIDEO_PATH`s with CLI args; one `environment.yml`.
+**Phase 1 – clean up (done, see PROGRESS.md)**
+Duplicates removed, one setup doc, CUDA env, notebook paths, run steps verified.
+Deferred: split `backend/` into packages (`vision/`, `predictions/`, `events/`, `api/`) with tests in `tests/`.
 
 **Phase 2 – make the vision pipeline correct**
 1. Pitch keypoint detector (32 points) → per-frame homography; detect camera cuts.
