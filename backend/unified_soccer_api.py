@@ -263,7 +263,8 @@ async def upload_video(file: UploadFile = File(...)):
     if not file.filename.endswith((".mp4", ".avi", ".mov")):
         raise HTTPException(status_code=400, detail="invalid file type")
     
-    file_location = os.path.join(VIDEO_UPLOAD_DIR, file.filename)
+    # basename blocks ../ in client-supplied names writing outside the upload dir
+    file_location = os.path.join(VIDEO_UPLOAD_DIR, os.path.basename(file.filename))
     with open(file_location, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
     

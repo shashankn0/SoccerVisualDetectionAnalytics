@@ -10,6 +10,8 @@ The supplied clip is PSG vs. Real Madrid at the 2025 FIFA Club World Cup. It is 
 
 ## Reproduce the bird's-eye frame
 
+Run the commands in this document from `backend/` with the `soccerpy311` env active.
+
 ```powershell
 python homography_demo.py
 ```

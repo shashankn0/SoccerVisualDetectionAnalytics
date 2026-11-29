@@ -21,8 +21,8 @@ def trigger_processing(video_path):
     def run():
         try:
             import process_video
-            det_path, viz_path = process_video.process_video(video_path)
-            print(f"Processing complete: {det_path}, {viz_path}")
+            det_path = process_video.process_video(video_path)
+            print(f"Processing complete: {det_path}")
         except Exception as e:
             print(f"Processing error: {e}")
     
@@ -260,7 +260,8 @@ class SoccerHandler(http.server.SimpleHTTPRequestHandler):
     def serve_video(self):
         """Serve video files from uploads directory."""
         try:
-            filename = self.path.replace('/uploads/', '').replace('%20', ' ')
+            # basename blocks ../ escapes (e.g. /uploads/../.env)
+            filename = os.path.basename(self.path.replace('/uploads/', '').replace('%20', ' '))
             filepath = os.path.join(UPLOAD_DIR, filename)
             
             if not os.path.exists(filepath):
@@ -289,7 +290,7 @@ class SoccerHandler(http.server.SimpleHTTPRequestHandler):
     def serve_processed_video(self):
         """Serve video files from processed_videos directory."""
         try:
-            filename = self.path.replace('/processed/', '').replace('%20', ' ')
+            filename = os.path.basename(self.path.replace('/processed/', '').replace('%20', ' '))
             filepath = os.path.join("processed_videos", filename)
             
             if not os.path.exists(filepath):
@@ -345,7 +346,7 @@ class SoccerHandler(http.server.SimpleHTTPRequestHandler):
             
             if filename and filedata:
                 ensure_dirs()
-                filepath = os.path.join(UPLOAD_DIR, filename)
+                filepath = os.path.join(UPLOAD_DIR, os.path.basename(filename))
                 with open(filepath, 'wb') as f:
                     f.write(filedata)
                 print(f"Uploaded: {filename}")
