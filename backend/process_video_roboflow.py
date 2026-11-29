@@ -6,7 +6,7 @@ from sklearn.cluster import KMeans
 import os
 
 # Video configuration
-VIDEO_PATH = r"C:\Users\snell\Downloads\samples\videoplaybacktest.mp4"
+VIDEO_PATH = "uploads/videoplaybacktest.mp4"
 
 # Global team color centers
 team_color_centers = None

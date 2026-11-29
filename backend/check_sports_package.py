@@ -8,7 +8,7 @@ print("Loading sports player detection model...")
 model = PlayerDetectionModel()
 
 # Test on video
-video_path = r"C:\Users\snell\Downloads\samples\videoplaybacktest.mp4"
+video_path = "uploads/videoplaybacktest.mp4"
 cap = cv2.VideoCapture(video_path)
 
 if not cap.isOpened():

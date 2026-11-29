@@ -5,7 +5,7 @@
 # If VIDEO_PATH is set, you can just run: python process_video.py
 # Otherwise, provide path as argument: python process_video.py "path\to\video.mp4"
 
-VIDEO_PATH = r"C:\Users\snell\Downloads\samples\videoplaybacktest.mp4"  # PASTE YOUR VIDEO PATH HERE (leave empty to use command line argument)
+VIDEO_PATH = "uploads/videoplaybacktest.mp4"  # PASTE YOUR VIDEO PATH HERE (leave empty to use command line argument)
 
 import sys
 import os

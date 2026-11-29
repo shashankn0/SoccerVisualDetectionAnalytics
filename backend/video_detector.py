@@ -15,7 +15,7 @@ from homography import bbox_anchor, load_calibration, transform_points
 add_safe_globals([DetectionModel])
 
 # video and model config
-VIDEO_PATH = "uploaded_videos/videoplaybacktest.mp4"
+VIDEO_PATH = "uploads/videoplaybacktest.mp4"
 # Using proven public model instead of custom-trained models
 # yolov8x.pt auto-downloads on first run, detects 'person' class for all players
 MODEL_PATHS = {

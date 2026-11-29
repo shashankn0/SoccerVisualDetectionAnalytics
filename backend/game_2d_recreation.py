@@ -355,7 +355,7 @@ def main():
     print("=" * 60)
     
     # check for video file
-    video_path = "uploaded_videos/videoplaybacktest.mp4"
+    video_path = "uploads/videoplaybacktest.mp4"
     
     if not os.path.exists(video_path):
         print(f"- video file not found: {video_path}")
