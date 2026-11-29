@@ -7,6 +7,7 @@ from contextlib import asynccontextmanager
 from datetime import datetime
 from typing import List, Optional, Dict, Any
 from fastapi import FastAPI, Depends, HTTPException, File, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 from sqlalchemy import and_
 import cv2
@@ -21,6 +22,7 @@ from database import get_db, init_db, engine
 from models import Event
 from api_client import SoccerAPIClient
 from classifier import EventClassifier
+from game_state import build_game_state
 from pydantic import BaseModel, ConfigDict
 
 # configure safe globals for model loading
@@ -70,6 +72,14 @@ app = FastAPI(
     description="combines video detection with live event interpretation",
     version="1.0.0",
     lifespan=lifespan,
+)
+
+# the fan app (vite dev server) reads /game-state from the browser
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=os.getenv("CORS_ORIGINS", "http://localhost:3000").split(","),
+    allow_methods=["GET"],
+    allow_headers=["*"],
 )
 
 # global variables for video models and event processing
@@ -252,6 +262,7 @@ async def root():
             "video_upload": "/upload_video",
             "video_analysis": "/analyze_video/{filename}",
             "event_api": "/matches/{match_id}/events",
+            "game_state": "/game-state?match_id=&home_team=",
             "event_polling": "/polling/start",
             "add_events": "/add_events"
         }
@@ -302,6 +313,12 @@ async def get_match_events(match_id: int, db: Session = Depends(get_db)):
         raise HTTPException(status_code=404, detail=f"no events found for match {match_id}")
     
     return events
+
+@app.get("/game-state")
+async def get_game_state(match_id: int, home_team: str, db: Session = Depends(get_db)):
+    """live game state for the fan app, in the shape of frontend/types.ts GameState."""
+    events = db.query(Event).filter(Event.match_id == match_id).order_by(Event.minute, Event.created_at).all()
+    return build_game_state(events, home_team)
 
 @app.post("/add_events")
 async def add_events_from_video(request: MatchEventRequest, db: Session = Depends(get_db)):
