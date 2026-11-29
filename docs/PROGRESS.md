@@ -18,7 +18,7 @@ Read this first in a new session, together with [ARCHITECTURE.md](ARCHITECTURE.m
 | `ea28e63` | Removed `enhanced_video_detector.py`, `main.py`, `detection_extractor.py`, `process_video_simple.py`, four print-only test scripts and six stale setup docs. Moved `POST /events/test` from `event_api.py` into `unified_soccer_api.py`, then removed `event_api.py`. Renamed the key-dependent scripts to `check_roboflow_api.py`, `check_roboflow_video.py` and `check_sports_package.py` |
 | `9e0022b` | Notebook paths now resolve from `backend/notebooks/` |
 | `4c6c7e4` | `environment.yml` pins CUDA 12.6 torch. Default sample video is now `uploads/videoplaybacktest.mp4` (the old `Downloads\samples` path didn't exist). Added `frontend/package-lock.json` |
-| (final commit) | Security and bug fixes in `server.py` and `unified_soccer_api.py` (below), plus SETUP.md, README, ARCHITECTURE.md and this file |
+| `ee12192` | Security and bug fixes in `server.py` and `unified_soccer_api.py` (below), plus SETUP.md, README, ARCHITECTURE.md and this file |
 
 Fixes found while running things:
 - **`server.py` served any file on disk, including `backend/.env`.** `GET /uploads/../.env` returned the Roboflow key, and the server listens on all network interfaces. Uploads could also write outside `uploads/`. The file name is now reduced to its basename in all three places. Verified: those requests now return 404, and an upload named `../x.mp4` lands in `uploads/`.
