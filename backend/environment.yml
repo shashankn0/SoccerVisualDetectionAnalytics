@@ -1,22 +1,15 @@
 name: soccerpy311
+# Needs the defaults channel's Terms of Service accepted, or no defaults in your conda config.
+# Otherwise use the two commands in docs/SETUP.md, which install the same packages.
 channels:
-  - pytorch
   - conda-forge
-  - defaults
+  - nodefaults
 dependencies:
-  - python=3.11.14
+  - python=3.11
   - pip
-  - numpy>=1.24.0
-  - opencv
-  - pytorch
-  - torchvision
   - pip:
-    - ultralytics>=8.3.0
-    - fastapi>=0.121.0
-    - uvicorn[standard]>=0.38.0
-    - python-multipart>=0.0.20
-    - pandas>=2.0.0
-    - tqdm>=4.65.0
-    - pydantic>=2.12.0
-
-
+    # shortcut: CUDA 12.6 wheels fit NVIDIA driver 577 (CUDA 12.9); move to a newer cuXXX index after a driver update.
+    - --extra-index-url https://download.pytorch.org/whl/cu126
+    - torch==2.14.1+cu126
+    - torchvision==0.29.1+cu126
+    - -r requirements.txt

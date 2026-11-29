@@ -15,7 +15,7 @@ model = project.version(20).model
 print("Model loaded successfully!")
 
 # Test with first 5 frames of video
-video_path = r"C:\Users\snell\Downloads\samples\videoplaybacktest.mp4"
+video_path = "uploads/videoplaybacktest.mp4"
 cap = cv2.VideoCapture(video_path)
 
 for i in range(5):

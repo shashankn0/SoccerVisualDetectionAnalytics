@@ -8,7 +8,7 @@ if not API_KEY:
     raise RuntimeError("set ROBOFLOW_API_KEY before running this integration test")
 
 # Test with a single frame using roboflow package
-video_path = r"C:\Users\snell\Downloads\samples\videoplaybacktest.mp4"
+video_path = "uploads/videoplaybacktest.mp4"
 cap = cv2.VideoCapture(video_path)
 
 ret, frame = cap.read()
