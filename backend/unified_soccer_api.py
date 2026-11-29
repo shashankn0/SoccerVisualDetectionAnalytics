@@ -110,6 +110,15 @@ class MatchEventRequest(BaseModel):
     match_id: int
     events: List[Dict[str, Any]]
 
+class TestEventRequest(BaseModel):
+    """Request body for POST /events/test."""
+    match_id: int
+    event_id: str
+    description: Optional[str] = None
+    player_name: Optional[str] = None
+    team_name: Optional[str] = None
+    minute: Optional[int] = None
+
 def load_video_models():
     """load all yolo models for video detection."""
     global video_models
@@ -335,6 +344,55 @@ async def add_events_from_video(request: MatchEventRequest, db: Session = Depend
         "message": f"added {len(added_events)} events to match {request.match_id}",
         "events_added": len(added_events)
     }
+
+@app.post("/events/test", response_model=EventResponse)
+async def test_event(body: TestEventRequest, db: Session = Depends(get_db)):
+    """
+    Accept raw soccer event JSON, run it through the classifier, and store if classified.
+    Returns the stored event or an error if not classified or duplicate.
+    """
+    event_data = {
+        "id": body.event_id,
+        "eventId": body.event_id,
+        "comment": body.description or "",
+        "description": body.description or "",
+        "player": {"name": body.player_name} if body.player_name else {},
+        "playerName": body.player_name,
+        "team": {"name": body.team_name} if body.team_name else {},
+        "teamName": body.team_name,
+        "minute": body.minute,
+    }
+    event_type = classifier.classify(event_data)
+    if event_type is None:
+        raise HTTPException(
+            status_code=422,
+            detail="Event could not be classified as goal, shot_on_target, yellow_card, or substitution",
+        )
+    existing = (
+        db.query(Event)
+        .filter(and_(Event.match_id == body.match_id, Event.event_id == body.event_id))
+        .first()
+    )
+    if existing:
+        raise HTTPException(
+            status_code=409,
+            detail=f"Event {body.event_id} for match {body.match_id} already exists",
+        )
+    details = classifier.extract_event_details(event_data)
+    new_event = Event(
+        match_id=body.match_id,
+        event_id=body.event_id,
+        event_type=event_type,
+        player_name=details.get("player_name"),
+        team_name=details.get("team_name"),
+        minute=details.get("minute"),
+        description=details.get("description"),
+        raw_data=details.get("raw_data"),
+    )
+    db.add(new_event)
+    db.commit()
+    db.refresh(new_event)
+    return new_event
 
 @app.post("/polling/start")
 async def start_polling(match_id: Optional[int] = None):
