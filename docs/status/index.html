@@ -56,6 +56,7 @@ code{font-size:.92em;background:var(--panel);padding:1px 5px;border-radius:4px;o
 .need ol{margin:0;padding-left:20px}
 .need li{margin-bottom:8px}
 .need li b{color:var(--red)}
+.need.y{border-color:var(--yel)}.need.y li b{color:inherit}
 .fix{background:var(--panel);border-radius:10px;padding:18px 20px}
 .fix ul{margin:0;padding-left:20px}.fix li{margin-bottom:8px}
 section{margin-top:44px}
@@ -83,7 +84,7 @@ footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--rule);font-si
   <div class="top">
    <div>
     <h1>Phase 1 is done: the repo runs end to end, but the vision still maps frame 0 only</h1>
-    <p class="lede">Cleanup is finished on branch <b>phase1-cleanup</b> (6 local commits, nothing pushed). Every command in the README was run. Three security holes and one crash were fixed along the way. Phase 2 planning is next.</p>
+    <p class="lede">Cleanup is finished on branch <b>phase1-cleanup</b> (6 local commits, nothing pushed). Every command in the README was run. Three security holes and one crash were fixed along the way. The Phase 2 plan at the bottom is waiting for your approval.</p>
    </div>
    <div class="phases" id="phases"></div>
   </div>
@@ -149,12 +150,37 @@ footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--rule);font-si
   </section>
 
   <section id="phase2" class="next">
-   <h2>Next: Phase 2, make the vision pipeline correct</h2>
-   <div class="pending">The Phase 2 plan is being written: how accuracy will be measured across the whole clip, what needs hand-labelling, and the move to the 32-point pitch keypoint model. It appears here for approval before any code changes.</div>
+   <h2>Phase 2 plan: measure first, then fix the pitch mapping, teams and ball</h2>
+   <p>Nothing changes until you approve this. The sample clip is one continuous 21-second shot (525 frames, 25 fps, no cuts). The camera slides from midfield to the penalty box and zooms in, with a fast pan around frames 446 to 451. That is a fair test, because the visible pitch lines change a lot.</p>
+
+   <h3 style="margin-top:20px">How accuracy is measured across the clip</h3>
+   <div class="scroll"><table class="stack"><thead><tr><th>Part</th><th>You label</th><th>Measure</th><th>Before (today)</th></tr></thead><tbody id="evalplan"></tbody></table></div>
+
+   <div class="two" style="margin-top:28px">
+    <div>
+     <h3>Yes, you need to label data</h3>
+     <p>About an hour with a small labelling page I build (click a pitch point on a diagram, then on the frame). There's a lighter option: frames every 2 s and the ball every 10th frame, about 30 minutes.</p>
+     <p>To avoid grading on the same frames used for tuning, thresholds are chosen on the first half of the clip and results reported on the second half. A second clip would be a stronger test.</p>
+     <h3 style="margin-top:18px">Build order, one change at a time</h3>
+     <ol id="steps" class="plain"></ol>
+    </div>
+    <div>
+     <div class="need y">
+      <h3>Approvals needed before coding</h3>
+      <ol id="approvals"></ol>
+     </div>
+     <h3 style="margin-top:20px">Limits to expect</h3>
+     <ul class="plain">
+      <li>Broadcast shows about half the pitch, so radar and Voronoi cover visible players only. Every output will say so.</li>
+      <li>Midfield frames show few pitch lines. Some frames will stay unmapped, or be estimated from camera motion and marked as such.</li>
+      <li>The downloaded detector may have been trained on the same Roboflow dataset as the local test split, so its score there may look too good. The hand labels are the honest check.</li>
+     </ul>
+    </div>
+   </div>
   </section>
 
   <footer>
-   Updated 28 Nov 2026 at the end of Phase 1. Full report: <code>docs/PROGRESS.md</code>. Branch <code>phase1-cleanup</code>; env <code>soccerpy311</code> (Python 3.11, torch 2.14.1 + CUDA 12.6 on the RTX 3050).
+   Updated 28 Nov 2026: Phase 1 report and Phase 2 plan. Full report: <code>docs/PROGRESS.md</code>. Branch <code>phase1-cleanup</code>; env <code>soccerpy311</code> (Python 3.11, torch 2.14.1 + CUDA 12.6 on the RTX 3050).
   </footer>
  </div>
 </main>
@@ -202,11 +228,34 @@ const commits=[
  ["8deac80","PROGRESS.md commit id"]];
 const label={ok:"Works",part:"Partial",no:"Fails"};
 const $=id=>document.getElementById(id);
-$("phases").innerHTML=phases.map(([n,t,s])=>`<div class="ph ${s}"><b>${n}</b>${t}${s==="done"?" · done":s==="next"?" · next":""}</div>`).join("");
+$("phases").innerHTML=phases.map(([n,t,s])=>`<div class="ph ${s}"><b>${n}</b>${t}${s==="done"?" · done":s==="next"?" · plan ready":""}</div>`).join("");
 $("route").innerHTML=route.map(([s,n,d])=>`<li class="st"><i class="card c-${s}" aria-label="${s}"></i><h3>${n}</h3><p>${d}</p></li>`).join("");
 $("figs").innerHTML=figs.map(([v,l])=>`<div class="fg"><b>${v}</b><span>${l}</span></div>`).join("");
 $("runs").innerHTML=runs.map(([c,r,s])=>`<tr><td data-l="Check"><code>${c}</code></td><td data-l="Result">${r}</td><td data-l="State"><span class="tag t-${s}">${label[s]}</span></td></tr>`).join("");
 $("commits").innerHTML=commits.map(([h,c])=>`<tr><td data-l="Commit"><code>${h}</code></td><td data-l="Change">${c}</td></tr>`).join("");
+const evalplan=[
+ ["Pitch mapping","Pitch landmarks on 21 frames (one per second)","Error in metres of those landmarks after mapping; share of all 525 frames mapped","1 of 525 frames mapped (frame 0, 1.82 m fit error)"],
+ ["Team split","Team of each tracked player, about 50 tracks (one click each)","Share of player detections given the right team, jersey colour vs SigLIP","Not measured"],
+ ["Ball","Ball position or not visible on every 5th frame (105 frames)","Found within a few pixels; error of gap-filled positions","No local ball detector, so 0% found"],
+ ["Detection","Nothing new: 13 labelled test images on disk","mAP for player and ball vs stock YOLO","Not measured"]];
+const steps=[
+ "Labelling page and evaluate script; record the before numbers",
+ "Pitch keypoints each frame (32-point model) with RANSAC; when too few points are reliable, carry the last mapping forward using camera motion for up to half a second, marked as estimated; otherwise mark unmapped",
+ "Soccer-trained player and ball detector in place of stock YOLO",
+ "Team split: SigLIP + UMAP + KMeans compared with jersey colour on the same boxes",
+ "Ball: one ball per frame, outliers dropped by max plausible speed, short gaps filled and marked estimated",
+ "Radar and Voronoi video plus a per-frame positions CSV",
+ "Report: before and after table, sample frames, failure cases"];
+const approvals=[
+ "<b>Download three pretrained models</b> from the MIT-licensed roboflow/sports repo (Google Drive): player 130 MB, ball 130 MB, pitch keypoints 134 MB. They run on your GPU with no Roboflow credits. Alternatives: Roboflow hosted API (credits per frame) or training locally (hours).",
+ "<b>Download SigLIP</b> (google/siglip-base-patch16-224, 813 MB, Hugging Face) for team embeddings.",
+ "<b>Add dependencies</b>: supervision, sports (from GitHub), transformers, sentencepiece, protobuf, umap-learn, gdown.",
+ "<b>Labelling</b>: full (about 1 hour) or light (about 30 minutes)?",
+ "<b>Commit the label files?</b> Small hand-made JSON, but it is annotation data, and your rule says no datasets.",
+ "<b>Second clip</b> for a held-out test, or the first-half and second-half split only?"];
+$("evalplan").innerHTML=evalplan.map(([a,b,c,d])=>`<tr><td data-l="Part"><b>${a}</b></td><td data-l="You label">${b}</td><td data-l="Measure">${c}</td><td data-l="Before">${d}</td></tr>`).join("");
+$("steps").innerHTML=steps.map(t=>`<li>${t}</li>`).join("");
+$("approvals").innerHTML=approvals.map(t=>`<li>${t}</li>`).join("");
 }
 </script>
 </body>

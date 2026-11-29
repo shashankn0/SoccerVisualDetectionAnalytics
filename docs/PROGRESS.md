@@ -64,5 +64,20 @@ I removed my test data afterwards: the test event row in `soccer_analytics.db`, 
 2. Optional: remove the old key from git history (rewrites `main`; needs a force-push).
 3. Merge `phase1-cleanup` into `main`, or keep it open while Phase 2 runs.
 
-### Proposed next step
-Phase 2 plan: define a per-frame accuracy check across the whole clip, decide what needs hand-labelling, then move pitch mapping to the 32-point keypoint model.
+## Phase 2 – plan (awaiting approval, 2026-11-28)
+
+Sample clip: one continuous shot, 525 frames at 25 fps (21 s), no hard cuts. The camera moves from midfield to the penalty box and zooms in, with a fast pan at frames 446–451.
+
+**Measurement (built first, before any vision change):**
+| Part | Hand labels | Metric | Before |
+|---|---|---|---|
+| Pitch mapping | Pitch landmarks on 21 frames (1/s) | Landmark error in metres after mapping; share of 525 frames mapped | 1/525 frames (frame 0, 1.82 m fit error) |
+| Team split | Team per ByteTrack track (~50) | Share of player detections with the right team; jersey colour vs SigLIP | not measured |
+| Ball | Ball position or "not visible" every 5th frame (105) | Found within a few px; error of gap-filled positions | no local ball detector |
+| Detection | none (13 test images on disk) | mAP for player and ball | not measured |
+
+Tune thresholds on frames 0–262, report on 263–524. A second clip would be a stronger held-out test.
+
+**Build order:** labelling page and evaluate script → per-frame 32-point keypoints + RANSAC, with camera-motion carry-forward ≤0.5 s marked "estimated", otherwise "unmapped" → soccer-trained player/ball detector → SigLIP+UMAP+KMeans vs jersey colour → ball tracking with speed-based outlier removal and marked gap filling → radar/Voronoi video + per-frame positions CSV → before/after report.
+
+**Approvals needed:** download roboflow/sports pretrained weights from Google Drive (player 130 MB, ball 130 MB, pitch keypoints 134 MB; MIT repo, ultralytics AGPL), or use the Roboflow hosted API (credits) or train locally; download SigLIP base (813 MB, Hugging Face); add deps supervision, sports (GitHub), transformers, sentencepiece, protobuf, umap-learn, gdown; labelling full (~1 h) or light (~30 min); commit label JSON or not; second clip or not.
