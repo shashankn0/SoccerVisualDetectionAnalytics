@@ -55,3 +55,13 @@ models/
 *.pt
 *.onnx
 *.db
+
+# Datasets and generated data (kept on disk, never committed)
+football-players-detection-3/
+datasets/
+backend/data/premier_league/*.csv
+backend/detection_results.csv
+backend/temp_frame.jpg
+
+# Frontend
+node_modules/

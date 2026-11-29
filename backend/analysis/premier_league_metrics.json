@@ -1,0 +1,48 @@
+{
+  "model": "independent Poisson team attack/defense baseline",
+  "train_seasons": [
+    "2122",
+    "2223",
+    "2324",
+    "2425"
+  ],
+  "test_season": "2526",
+  "train_matches": 1520,
+  "test_matches": 380,
+  "accuracy": 0.45789473684210524,
+  "log_loss": 1.046322078333645,
+  "brier_score": 0.629881843920121,
+  "majority_class": "H",
+  "majority_baseline_accuracy": 0.4263157894736842,
+  "train_result_distribution": {
+    "H": 677,
+    "A": 493,
+    "D": 350
+  },
+  "test_result_distribution": {
+    "H": 162,
+    "D": 104,
+    "A": 114
+  },
+  "predicted_result_distribution": {
+    "H": 250,
+    "A": 130
+  },
+  "confusion_matrix": {
+    "H": {
+      "H": 121,
+      "D": 0,
+      "A": 41
+    },
+    "D": {
+      "H": 68,
+      "D": 0,
+      "A": 36
+    },
+    "A": {
+      "H": 61,
+      "D": 0,
+      "A": 53
+    }
+  }
+}
