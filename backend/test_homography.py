@@ -7,6 +7,12 @@ from homography import bbox_anchor, estimate_homography, transform_points
 
 
 class HomographyTests(unittest.TestCase):
+    def test_rejects_singular_fit_when_three_target_points_share_a_line(self):
+        image = [[0, 0], [2, 0], [2, 2], [0, 2]]
+        pitch = [[1, 0], [2, 0], [3, 0], [1, 1]]
+        with self.assertRaises(ValueError):
+            estimate_homography(image, pitch)
+
     def test_recovers_known_projection(self):
         expected = np.array([[0.2, 0.03, 4.0], [-0.01, 0.15, 2.0], [0.0002, 0.0001, 1.0]])
         image_points = np.array([[0, 0], [1000, 0], [1000, 600], [0, 600], [500, 300]], dtype=float)

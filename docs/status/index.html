@@ -1,261 +1,460 @@
 <!DOCTYPE html>
+<!-- Status page for Soccer Visual Detection Analytics (published as the claude.ai artifact "Soccer Analytics Status").
+     Rewrite it to the CURRENT state at every update: change the data arrays and blocks in place, delete stale content,
+     never append dated update sections. History lives in docs/PROGRESS.md and git. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Soccer Analytics Status</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: a phase status report the project owner scans between phases
-   IDEA a match-day team sheet: the pipeline as a line-up on the pitch, each player shown a card
-   PICTURE the vision-to-fan-app route as stations on a mown pitch, each with a green/yellow/red card for its real state
-   COLOUR pitch green band edge to edge, chalk white, yellow card #f2c230, red card #d7263d; white or near-black body
-   TYPE Barlow Condensed 700 (kit lettering) + Barlow
-   LAYOUT pitch band: finding title + phase tracker, then station grid; below, figures row, needs-you panel, report sections; phone stacks */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1210);--ink:light-dark(#111a16,#e9f0ec);--mute:light-dark(#53605a,#9fb0a8);--rule:light-dark(#dfe6e2,#22302a);--panel:light-dark(#f3f7f4,#121c18);--pitch:#14532d;--pitch2:#17602f;--chalk:#f4f7f2;--yel:#f2c230;--red:#d7263d;--grn:#3ccf7a}
+/* VOICE work: a project control board the owner and the next AI agent check between sessions
+   IDEA an engineering wall board: clustered blocks of different weight, the system map pinned in the middle
+   PICTURE the clickable system map on a dark block; a cobalt meter showing pitch error against its 2 m target
+   COLOUR white ground, ink #15171c, ultramarine #3a2ff0 field, cobalt #1f2bb8 meter, lilac #ecebff; status green, amber, red
+   TYPE Archivo variable: stretched 112-125 width for titles and figures, normal width for text
+   LAYOUT 12-column bento: summary 8 + meter 4, needs 6 + health 6, map 12, plan 6 + fix 6, contract 7 + roadmap 5, risks 4/4/4; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1016);--card:light-dark(#ffffff,#161920);--sunk:light-dark(#f4f4f9,#1d2029);--line:light-dark(#e2e3eb,#2a2e3a);--ink:light-dark(#15171c,#eceef4);--mute:light-dark(#5b5f6e,#a4a9b9);--ultra:#3a2ff0;--ultra-ink:light-dark(#3a2ff0,#a49dff);--lilac:light-dark(#ecebff,#211e44);--cobalt:#1f2bb8;--night:light-dark(#14161d,#090a0e);--ok:#1f9d55;--part:#e0a100;--no:#e5484d;--sim:#8a8fa3}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.05;text-wrap:balance;margin:0}
-h1{font-size:clamp(32px,4.6vw,50px)}
-h2{font-size:clamp(26px,3vw,34px);margin-bottom:14px}
-h3{font-size:21px;margin-bottom:6px}
-p{margin:0 0 10px;max-width:70ch}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(34px,4.4vw,54px);font-weight:800;font-stretch:118%}
+h2{font-size:23px;font-weight:750;font-stretch:112%}
+h3{font-size:17px;font-weight:700}
+p{margin:0 0 10px;max-width:68ch}
 a{color:inherit}
-code{font-size:.92em;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
-.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.pitch{background:repeating-linear-gradient(90deg,var(--pitch) 0 120px,var(--pitch2) 120px 240px);color:var(--chalk);position:relative}
-.pitch::after{content:"";position:absolute;inset:14px;border:2px solid rgba(244,247,242,.35);pointer-events:none}
-.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;margin-bottom:28px;position:relative;z-index:1}
-.top h1{max-width:20ch}
-.lede{font-size:17px;color:rgba(244,247,242,.88);margin-top:12px}
-.phases{display:grid;grid-template-columns:repeat(4,minmax(7.5em,1fr));gap:6px}
-.ph{border:2px solid rgba(244,247,242,.4);border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.25}
-.ph b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:19px}
-.ph.done{background:var(--chalk);color:var(--pitch);border-color:var(--chalk)}
-.ph.next{border-color:var(--yel);border-style:dashed}
-.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;position:relative;z-index:1}
-.st{background:rgba(5,30,15,.42);border:1px solid rgba(244,247,242,.25);border-radius:10px;padding:12px 14px 14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start}
-.card{width:22px;height:30px;border-radius:3px;transform:rotate(-8deg);margin-top:3px;box-shadow:2px 3px 0 rgba(0,0,0,.35);grid-row:span 2}
-.c-ok{background:var(--grn)}.c-part{background:var(--yel)}.c-no{background:var(--red)}.c-sim{background:transparent;border:2px dashed var(--chalk)}
-.st h3{font-size:19px;margin:0}
-.st p{font-size:14.5px;line-height:1.4;margin:0;color:rgba(244,247,242,.86)}
-.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;position:relative;z-index:1}
-.legend span{display:inline-flex;align-items:center;gap:8px}
-.legend .card{width:12px;height:16px;margin:0;grid-row:auto}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0;border-top:3px solid var(--ink);border-bottom:1px solid var(--rule)}
-.fg{padding:16px 16px 16px 0;border-right:1px solid var(--rule)}
-.fg:last-child{border-right:0}
-.fg b{display:block;font:700 clamp(30px,3.6vw,42px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
-.fg span{font-size:14px;color:var(--mute)}
-.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:36px}
-.need{border:2px solid var(--red);border-radius:10px;padding:18px 20px}
-.need ol{margin:0;padding-left:20px}
-.need li{margin-bottom:8px}
-.need li b{color:var(--red)}
-.need.y{border-color:var(--yel)}.need.y li b{color:inherit}
-.fix{background:var(--panel);border-radius:10px;padding:18px 20px}
-.fix ul{margin:0;padding-left:20px}.fix li{margin-bottom:8px}
-section{margin-top:44px}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
-.scroll{overflow-x:auto}
+code,pre{font-family:ui-monospace,"Cascadia Code",Consolas,monospace}
+code{font-size:.88em;background:var(--sunk);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.page{max-width:1280px;margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,16px) 40px}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.blk{grid-column:span 12;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 24px}
+.s8{grid-column:span 8}.s7{grid-column:span 7}.s6{grid-column:span 6}.s5{grid-column:span 5}.s4{grid-column:span 4}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap;margin-bottom:14px}
+.head p{margin:0;color:var(--mute);font-size:14.5px}
+.hero{background:var(--ultra);border:0;color:#fff;padding:clamp(24px,3vw,36px);display:grid;gap:22px;align-content:space-between}
+.hero p{color:rgba(255,255,255,.86);font-size:17px;margin-top:14px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;color:var(--ultra);font-weight:700;text-decoration:none}
+.cta a.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+.cta a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,label:focus-within{outline:3px solid #ffb703;outline-offset:2px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.steps li{border-top:3px solid rgba(255,255,255,.35);padding-top:10px;font-size:14px;line-height:1.3;color:rgba(255,255,255,.8)}
+.steps b{display:block;color:#fff;font-size:16px;font-stretch:112%}
+.steps .done{border-color:#fff}.steps .now{border-color:#ffb703}
+.meter{background:var(--cobalt);border:0;color:#fff;display:grid;gap:14px;align-content:start}
+.meter h2{color:#fff}
+.meter select{width:100%;font:500 16px Archivo,sans-serif;min-height:44px;border-radius:12px;border:0;padding:0 12px;background:#fff;color:#15171c}
+.big{font-size:clamp(54px,6vw,76px);font-weight:800;font-stretch:125%;line-height:.95;white-space:nowrap}
+.big small{font-size:.38em;font-stretch:100%;font-weight:600;margin-left:6px}
+.scale{position:relative;height:34px;border-radius:9px;background:rgba(255,255,255,.14);overflow:hidden}
+.scale .zone{position:absolute;inset:0 auto 0 0;background:#2fd17a}
+.scale .med,.scale .p90{position:absolute;top:0;bottom:0;width:4px;margin-left:-2px;background:#fff;transition:left .35s ease}
+.scale .p90{background:#ffb703}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:rgba(255,255,255,.75);margin-top:4px}
+.mcol{display:grid;gap:14px;align-content:start}
+.mstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mstats div{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px}
+.mstats b{display:block;font-size:24px;font-stretch:118%;white-space:nowrap}
+.mstats span,.key{font-size:13.5px;color:rgba(255,255,255,.8)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 6px 0 12px;vertical-align:-1px}
+.key i:first-child{margin-left:0}
+.need{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.need li{border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.need li.checked{background:var(--sunk)}
+.need li.checked .nt{text-decoration:line-through;color:var(--mute)}
+.need details{padding:0}
+.need summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;cursor:pointer;list-style:none;min-height:52px}
+.need summary::-webkit-details-marker{display:none}
+.need summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s}
+.need details[open] summary::after{transform:rotate(-135deg)}
+.need input{width:22px;height:22px;accent-color:var(--ultra);margin:0;cursor:pointer}
+.nt{font-weight:650}
+.need .more{padding:0 14px 14px 48px;color:var(--mute);font-size:15px}
+.progress{font-size:14.5px;color:var(--mute)}
+.cmd{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:var(--sunk)}
+.cmd>summary{padding:12px 14px;font-weight:650;cursor:pointer;min-height:48px;display:flex;align-items:center}
+.cmd .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 14px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+pre{margin:8px 0 0;padding:12px 14px 14px;font-size:13px;line-height:1.6;overflow-x:auto;white-space:pre}
+button{font:650 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{background:var(--sunk)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chips button{min-height:38px;padding:0 13px;font-size:14px;border-color:var(--line)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.d-ok{background:var(--ok)}.d-part{background:var(--part)}.d-no{background:var(--no)}.d-sim{background:transparent;border:2px dashed var(--sim)}
+.health{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.health li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:baseline;padding:10px 12px;border-radius:12px;background:var(--sunk)}
+.health b{font-size:15px}.health span{grid-column:2;font-size:14px;color:var(--mute);line-height:1.4}
+.health li[hidden]{display:none}
+.tag{display:inline-block;font-size:13px;font-weight:650;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.t-ok{background:color-mix(in srgb,var(--ok) 20%,transparent)}.t-part{background:color-mix(in srgb,var(--part) 28%,transparent)}.t-no{background:color-mix(in srgb,var(--no) 20%,transparent)}.t-sim{border:1px dashed var(--sim)}.t-open{border:1px solid var(--line)}
+.board{background:var(--night);border:0;color:#e9ebf3;padding:24px}
+.board h2{color:#fff}.board .head p{color:#a9aec0}
+.board .cols{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.map{overflow-x:auto;border-radius:14px}
+.map svg{display:block;width:100%;min-width:760px;height:auto;color:#e9ebf3}
+.node{cursor:pointer}
+.node rect{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.3);stroke-width:1.2;transition:fill .2s}
+.node:hover rect{stroke:#fff}
+.node.sel rect{fill:var(--ultra);stroke:#fff}
+.node:focus{outline:none}.node:focus-visible rect{stroke:#ffb703;stroke-width:3}
+.map text{fill:currentColor;font:500 12px Archivo,sans-serif;text-anchor:middle}
+.map .t{font-weight:700;font-size:14.5px}
+.map .hd{fill:#a9aec0;font-weight:600;font-size:13px}
+.map .lb{fill:#a9aec0;paint-order:stroke;stroke:var(--night);stroke-width:4px}
+.map .lb.s{text-anchor:start}.map .lb.e{text-anchor:end}.map .lb.r{fill:#ff7b88}
+.map .ln{stroke:rgba(255,255,255,.55);stroke-width:1.4;fill:none}
+.map .gap{stroke:#ff7b88;stroke-width:1.8;stroke-dasharray:6 5;fill:none}
+.map .bad{stroke:#ff7b88;stroke-width:1.8;fill:none}
+.map .sb{stroke-width:4;stroke-linecap:round}
+.s-ok{stroke:var(--ok)}.s-part{stroke:var(--part)}.s-no{stroke:var(--no)}.s-sim{stroke:#c9cddb;stroke-dasharray:3 4}
+.panel{background:rgba(255,255,255,.06);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:4px 32px}
+@media(max-width:860px){.panel{grid-template-columns:minmax(0,1fr)}}
+.panel h3{font-size:21px;font-stretch:112%;color:#fff;margin:6px 0 10px}
+.panel p{font-size:15px;color:#d6d9e4}
+.panel code{background:rgba(255,255,255,.1);color:#fff}
+.panel .lbl{font-size:13.5px;color:#a9aec0;margin:12px 0 4px}
+.extra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:14px;color:#a9aec0}
+.extra button{min-height:40px;font-size:14px;background:transparent;color:#e9ebf3;border-color:rgba(255,255,255,.35)}
+.extra button:hover,.extra button.sel{background:var(--ultra);border-color:var(--ultra)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13.5px;color:#a9aec0}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.acc{display:grid;gap:8px}
+.acc details{border:1px solid var(--line);border-radius:14px}
+.acc summary{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px;cursor:pointer;list-style:none;min-height:50px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary b{font-stretch:112%;color:var(--ultra-ink)}
+.acc details[open]{background:var(--sunk)}
+.acc .more{padding:0 14px 14px calc(2.6em + 24px);font-size:15px;color:var(--mute)}
+.done-when{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--lilac);font-size:15px}
+.ruled{margin:0 0 16px;padding-left:20px}.ruled li{margin-bottom:8px}
+.fix{list-style:none;margin:0;padding:0;counter-reset:f;display:grid;gap:10px}
+.fix li{counter-increment:f;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px}
+.fix li::before{content:counter(f);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ultra);color:#fff;font-weight:750}
+.fix li.key-step::before{background:#ffb703;color:#15171c}
+.fix p{margin:4px 0 0;font-size:15px;color:var(--mute)}
 table{border-collapse:collapse;width:100%;font-size:15px}
-th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 8px 0}
-td{border-bottom:1px solid var(--rule);padding:9px 10px 9px 0;vertical-align:top}
-td.mono,td:first-child code{white-space:nowrap}
-.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:99px;white-space:nowrap}
-.t-ok{background:color-mix(in srgb,var(--grn) 25%,transparent)}.t-part{background:color-mix(in srgb,var(--yel) 35%,transparent)}.t-no{background:color-mix(in srgb,var(--red) 22%,transparent)}
-ul.plain{margin:0;padding-left:20px}ul.plain li{margin-bottom:6px}
-.next{border-top:3px solid var(--ink);padding-top:18px}
-.pending{border:2px dashed var(--rule);border-radius:10px;padding:18px 20px;color:var(--mute)}
-footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
-@media(max-width:1100px){.top{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:860px){.ask,.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.route{grid-template-columns:minmax(0,1fr)}.phases{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.pitch::after{inset:8px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px}.fg{border-right:0;border-bottom:1px solid var(--rule)}}
+th{text-align:left;font-weight:650;font-size:14px;color:var(--mute);border-bottom:1.5px solid var(--ink);padding:6px 12px 8px 0}
+td{border-bottom:1px solid var(--line);padding:10px 12px 10px 0;vertical-align:top}
+.switch{display:inline-flex;align-items:center;gap:10px;font-size:15px;cursor:pointer;min-height:44px}
+.switch input{width:20px;height:20px;accent-color:var(--ultra)}
+.prop{display:none;color:var(--ultra-ink);font-weight:600}
+.show-prop .prop{display:block;margin-top:4px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.tabs button{border-color:var(--line)}
+.tabs button[aria-selected=true]{background:var(--ultra);color:#fff;border-color:var(--ultra)}
+.tabpanel ul{margin:0;padding-left:20px}.tabpanel li{margin-bottom:7px;font-size:15.5px}
+.risk ul{margin:0;padding-left:20px}.risk li{margin-bottom:8px;font-size:15px}
+.risk .count{font-size:14px;color:var(--mute)}
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+footer p{max-width:none;margin:0 0 4px}
+@media(max-width:1080px){.s8,.s7,.s6,.s5,.s4{grid-column:span 12}.board .cols{grid-template-columns:minmax(0,1fr)}.meter{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}.meter .head{grid-column:1/-1}}
+@media(max-width:640px){.blk{padding:18px 16px;border-radius:18px}.steps,.health,.meter,.mstats{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.need .more,.acc .more{padding-left:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="band pitch">
- <div class="wrap">
-  <div class="top">
+<div class="page">
+ <div class="grid">
+
+  <header class="blk hero s8">
    <div>
-    <h1>Phase 1 is done: the repo runs end to end, but the vision still maps frame 0 only</h1>
-    <p class="lede">Cleanup is finished on branch <b>phase1-cleanup</b> (6 local commits, nothing pushed). Every command in the README was run. Three security holes and one crash were fixed along the way. The Phase 2 plan at the bottom is waiting for your approval.</p>
+    <h1>Pitch mapping meets the accuracy target on validation.</h1>
+    <p>The Phase 2 pipeline, the evaluation harness and the plan for every phase are written but not committed. GitHub's main still ends at the April commit that holds the old Roboflow key.</p>
    </div>
-   <div class="phases" id="phases"></div>
-  </div>
-  <ol class="route" id="route"></ol>
-  <div class="legend">
-   <span><i class="card c-ok"></i>Works, verified this phase</span>
-   <span><i class="card c-part"></i>Partial or limited</span>
-   <span><i class="card c-no"></i>Missing locally</span>
-   <span><i class="card c-sim"></i>Simulated data only</span>
-  </div>
- </div>
-</header>
+   <ol class="steps" aria-label="Project phases">
+    <li class="done"><b>1. Clean up</b>Done</li>
+    <li class="now"><b>2. Vision accuracy</b>In progress</li>
+    <li><b>3. Connect the app</b>Next</li>
+    <li><b>4. Predictions</b>Later</li>
+   </ol>
+   <div class="cta"><a href="#needs">See what needs you</a><a class="ghost" href="#arch">Explore the architecture</a></div>
+  </header>
 
-<main class="band">
- <div class="wrap">
-  <div class="figs" id="figs"></div>
-
-  <div class="ask">
-   <div class="need" id="needs">
-    <h2>Needs you</h2>
-    <ol>
-     <li><b>Rotate the Roboflow key.</b> The old one still works (it ran a detection this phase) and sits in public GitHub history, commit <code>0b158bf</code>. Paste the new one into <code>backend/.env</code>; no commit contains a key.</li>
-     <li><b>History rewrite or not.</b> Removing the old key from history means rewriting <code>main</code> and force-pushing. Rotating alone is enough to make it useless.</li>
-     <li><b>Merge timing.</b> Merge <code>phase1-cleanup</code> into <code>main</code> now, or after Phase 2.</li>
-     <li><b>graphify-out/.</b> This folder appeared during the session (not created by me). Ignore it in git, or keep it?</li>
-    </ol>
+  <section class="blk meter s4" aria-labelledby="mt">
+   <div class="head"><h2 id="mt">Pitch error</h2></div>
+   <div class="mcol">
+    <div><label for="variant" class="key">Variant measured on the validation clips</label>
+    <select id="variant"></select></div>
+    <div><div class="big" id="median">0.88<small>m median</small></div>
+    <div class="key">Target: under 2 m, with 90% of frames mapped</div></div>
    </div>
-   <div class="fix" id="fixes">
-    <h2>Fixed while testing</h2>
-    <ul>
-     <li><b>server.py handed out any file.</b> <code>GET /uploads/../.env</code> returned the Roboflow key, on a server listening on every network interface. Now 404.</li>
-     <li><b>Uploads could write anywhere</b> through a <code>../</code> file name, in both <code>server.py</code> and the FastAPI <code>/upload_video</code>. Now saved inside the upload folder.</li>
-     <li><b>server.py crashed after processing</b> by unpacking two values from a function that returns one. An upload now finishes with "Processing complete".</li>
-    </ul>
-   </div>
-  </div>
-
-  <section id="ran">
-   <h2>What ran, and what it showed</h2>
-   <div class="scroll"><table class="stack"><thead><tr><th>Check</th><th>Result</th><th>State</th></tr></thead><tbody id="runs"></tbody></table></div>
-  </section>
-
-  <section id="changes" class="two">
-   <div>
-    <h2>What changed</h2>
-    <div class="scroll"><table class="stack"><thead><tr><th>Commit</th><th>Change</th></tr></thead><tbody id="commits"></tbody></table></div>
-   </div>
-   <div>
-    <h2>Corrected from earlier reports</h2>
-    <ul class="plain">
-     <li>The local pipelines do <b>not</b> detect the ball or referees with YOLO. They use the stock COCO <code>person</code> class; referees and goalkeepers are guessed from colour and position. Only Roboflow's hosted model sees the ball.</li>
-     <li>Pitch mapping is frame 0 only (<code>valid_frame_range: [0, 0]</code>), as reported.</li>
-     <li>The fan app builds but shows a <b>blank page</b> without a Gemini key, and with one, the key ends up in the browser bundle.</li>
-    </ul>
-    <h3 style="margin-top:22px">Not verified yet</h3>
-    <ul class="plain">
-     <li>Notebooks: paths fixed, not executed (ball and field datasets need downloading).</li>
-     <li><code>video_detector.py</code>, 2D recreation, jersey OCR, training scripts: not run.</li>
-     <li>Live event polling: no football-data.org key.</li>
-     <li><code>conda env create -f environment.yml</code>: blocked by Anaconda's terms prompt; the env was built from conda-forge instead.</li>
-    </ul>
-   </div>
-  </section>
-
-  <section id="phase2" class="next">
-   <h2>Phase 2 plan: measure first, then fix the pitch mapping, teams and ball</h2>
-   <p>Nothing changes until you approve this. The sample clip is one continuous 21-second shot (525 frames, 25 fps, no cuts). The camera slides from midfield to the penalty box and zooms in, with a fast pan around frames 446 to 451. That is a fair test, because the visible pitch lines change a lot.</p>
-
-   <h3 style="margin-top:20px">How accuracy is measured across the clip</h3>
-   <div class="scroll"><table class="stack"><thead><tr><th>Part</th><th>You label</th><th>Measure</th><th>Before (today)</th></tr></thead><tbody id="evalplan"></tbody></table></div>
-
-   <div class="two" style="margin-top:28px">
-    <div>
-     <h3>Yes, you need to label data</h3>
-     <p>About an hour with a small labelling page I build (click a pitch point on a diagram, then on the frame). There's a lighter option: frames every 2 s and the ball every 10th frame, about 30 minutes.</p>
-     <p>To avoid grading on the same frames used for tuning, thresholds are chosen on the first half of the clip and results reported on the second half. A second clip would be a stronger test.</p>
-     <h3 style="margin-top:18px">Build order, one change at a time</h3>
-     <ol id="steps" class="plain"></ol>
+   <div class="mcol">
+    <div><div class="scale" aria-hidden="true"><div class="zone" style="width:4.44%"></div><div class="med" id="medMark"></div><div class="p90" id="p90Mark"></div></div>
+    <div class="ticks"><span>0 m</span><span>15 m</span><span>30 m</span><span>45 m</span></div>
+    <div class="key" style="margin-top:6px"><i style="background:#2fd17a"></i>Target zone<i style="background:#fff"></i>Median<i style="background:#ffb703"></i>90th percentile</div></div>
+    <div class="mstats">
+     <div><b id="mapped">97.9%</b><span>frames mapped</span></div>
+     <div><b id="within">80.1%</b><span>positions within 2 m</span></div>
     </div>
+   </div>
+  </section>
+
+  <section class="blk s6" id="needs" aria-labelledby="nh">
+   <div class="head"><h2 id="nh">Needs you</h2><span class="progress" id="needProg" aria-live="polite"></span></div>
+   <ul class="need" id="needList"></ul>
+   <details class="cmd" open>
+    <summary>Commands, in order (PowerShell)</summary>
+    <div class="bar"><span>Run them yourself; the agent never commits or pushes.</span><button type="button" id="copyBtn">Copy commands</button></div>
+<pre id="cmds">cd C:\Users\snell\SoccerVisualDetectionAnalytics
+git status
+git add .gitignore AGENTS.md CLAUDE.md project_work.md backend/requirements.txt backend/vision.py backend/test_vision.py backend/eval/evaluate.py backend/eval/fetch_gsr.py backend/eval/pitch_reference.py backend/eval/pitch_variants.py backend/eval/gsr_pitch_labels.py backend/eval/train_pitch.py backend/analysis/phase2_metrics_valid.json backend/analysis/pitch_reference_valid.json backend/analysis/pitch_variants_valid.json docs/PROGRESS.md docs/MASTER_PLAN.md docs/HANDOFF_PROMPT.md docs/status/index.html graphify-out/GRAPH_REPORT.md graphify-out/graph.json graphify-out/graph.html
+git commit -m "Phase 2: local soccer models, SoccerNet-GSR evaluation, vision pipeline, master plan"
+git push --force-with-lease origin main
+# after GitHub shows your commits:
+git update-ref -d refs/original/refs/heads/main
+git update-ref -d refs/original/refs/heads/phase1-cleanup
+git reflog expire --expire=now --all
+git gc --prune=now</pre>
+   </details>
+  </section>
+
+  <section class="blk s6" aria-labelledby="hh">
+   <div class="head"><h2 id="hh">Pipeline health</h2><p>27 backend tests passed on 30 Nov</p></div>
+   <div class="chips" id="filters" role="group" aria-label="Filter by status"></div>
+   <ul class="health" id="health"></ul>
+  </section>
+
+  <section class="blk board" id="arch" aria-labelledby="ah">
+   <div class="head"><h2 id="ah">Architecture: three pipelines, one game-state API</h2><p>Select any part to see its files, how it works and what's verified.</p></div>
+   <div class="cols">
     <div>
-     <div class="need y">
-      <h3>Approvals needed before coding</h3>
-      <ol id="approvals"></ol>
+     <div class="map">
+      <svg viewBox="0 0 1000 486" role="group" aria-label="System map. Video goes through vision.py into a positions CSV that nothing reads yet. Live events go through api_client and the classifier into SQLite, which build_game_state turns into GET /game-state, polled by the fan app every 8 seconds. The app calls Gemini from the browser. Premier League results feed a Poisson model whose output is not served.">
+       <defs>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="rgba(255,255,255,.7)"/></marker>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff7b88"/></marker>
+       </defs>
+       <text class="hd" x="85" y="20">Inputs</text><text class="hd" x="322" y="20">Processing</text><text class="hd" x="560" y="20">Outputs and store</text><text class="hd" x="755" y="20">API</text><text class="hd" x="927" y="20">Fan app</text>
+       <line class="ln" x1="160" y1="90" x2="208" y2="90" marker-end="url(#ar)"/><text class="lb" x="184" y="82">frames</text>
+       <line class="ln" x1="435" y1="90" x2="483" y2="90" marker-end="url(#ar)"/><text class="lb" x="459" y="82">rows</text>
+       <path class="gap" d="M635 90H755V278" marker-end="url(#arr)"/><text class="lb s r" x="764" y="170">not wired yet</text><text class="lb s r" x="764" y="186">(Phase 3)</text>
+       <line class="ln" x1="160" y1="208" x2="208" y2="208" marker-end="url(#ar)"/><text class="lb" x="184" y="200">labels</text>
+       <line class="ln" x1="322" y1="180" x2="322" y2="142" marker-end="url(#ar)"/><text class="lb s" x="330" y="165">scores</text>
+       <line class="ln" x1="160" y1="320" x2="208" y2="320" marker-end="url(#ar)"/><text class="lb" x="184" y="312">polls</text>
+       <line class="ln" x1="435" y1="320" x2="483" y2="320" marker-end="url(#ar)"/><text class="lb" x="459" y="312">stores</text>
+       <line class="ln" x1="635" y1="320" x2="683" y2="320" marker-end="url(#ar)"/><text class="lb" x="659" y="312">reads</text>
+       <line class="ln" x1="825" y1="320" x2="863" y2="320" marker-end="url(#ar)"/><text class="lb" x="844" y="312">8 s</text>
+       <line class="ln" x1="160" y1="438" x2="208" y2="438" marker-end="url(#ar)"/><text class="lb" x="184" y="430">fits</text>
+       <line class="ln" x1="435" y1="438" x2="483" y2="438" marker-end="url(#ar)"/><text class="lb" x="459" y="430">writes</text>
+       <path class="gap" d="M635 438H755V362" marker-end="url(#arr)"/><text class="lb r" x="695" y="430">Phase 4</text>
+       <line class="bad" x1="927" y1="360" x2="927" y2="408" marker-end="url(#arr)"/><text class="lb e r" x="919" y="389">browser</text>
+       <g id="nodes"></g>
+      </svg>
      </div>
-     <h3 style="margin-top:20px">Limits to expect</h3>
-     <ul class="plain">
-      <li>Broadcast shows about half the pitch, so radar and Voronoi cover visible players only. Every output will say so.</li>
-      <li>Midfield frames show few pitch lines. Some frames will stay unmapped, or be estimated from camera motion and marked as such.</li>
-      <li>The downloaded detector may have been trained on the same Roboflow dataset as the local test split, so its score there may look too good. The hand labels are the honest check.</li>
-     </ul>
+     <div class="legend"><span><i class="dot d-ok"></i>Works</span><span><i class="dot d-part"></i>Partial or unmeasured</span><span><i class="dot d-no"></i>Failing or unsafe</span><span><i class="dot d-sim"></i>Simulated</span><span style="color:#ff7b88">Dashed red: link still to build</span></div>
+     <div class="extra" id="extra"><span>Also in the repo:</span></div>
     </div>
+    <div class="panel" id="panel" aria-live="polite"></div>
    </div>
   </section>
 
-  <footer>
-   Updated 28 Nov 2026: Phase 1 report and Phase 2 plan. Full report: <code>docs/PROGRESS.md</code>. Branch <code>phase1-cleanup</code>; env <code>soccerpy311</code> (Python 3.11, torch 2.14.1 + CUDA 12.6 on the RTX 3050).
-  </footer>
+  <section class="blk s6" aria-labelledby="ph">
+   <div class="head"><h2 id="ph">Phase 2 plan</h2><p>Open a step for its details</p></div>
+   <div class="acc" id="plan"></div>
+   <p class="done-when"><b>Done when</b> the six test clips show a median error under 2 m with at least 90% of frames mapped, or the best result is documented with the reason it stops there. Settings are tuned on the validation clips only.</p>
+  </section>
+
+  <section class="blk s6" aria-labelledby="fh">
+   <div class="head"><h2 id="fh">Pitch calibration results</h2></div>
+   <h3>What the baseline showed</h3>
+   <ul class="ruled">
+    <li><b>Wrong keypoints.</b> Identities are right (checked by eye on SNGS-021, frame 300), and so is orientation: a flipped template gives 28 to 54 m.</li>
+    <li><b>A bad fit.</b> The homography fits its own keypoints to 0.26 m (median inlier RMSE). The model can fit its own landmarks closely even when those landmarks miss the painted lines.</li>
+    <li><b>A few bad frames.</b> The error is spread over every frame. The model was trained on Roboflow's broadcast images, not SoccerNet's.</li>
+   </ul>
+   <h3 style="margin-bottom:10px">Fix, cheapest first, each step measured on validation</h3>
+   <ol class="fix">
+    <li><div><b>Check the measurement</b><p>Held-out feet had median errors of 0.023 m against raw labels and 0.223 m against scored labels. Pretrained landmarks differed from visible reference projections by 120 px median with the original input.</p></div></li>
+    <li><div><b>Correct the pitch geometry</b><p>Square resizing reduced median error from 8.69 to 6.39 m. Correcting four penalty-arc landmarks reduced it to 5.77 m at 99.4% coverage.</p></div></li>
+    <li><div><b>Test a local training run</b><p>One epoch on 3,957 images took 474 seconds including validation. Its checkpoint mapped zero of 2,250 validation frames at the normal confidence threshold.</p></div></li>
+    <li class="key-step"><div><b>Compare calibration methods</b><p>PnLCalib measures every tenth frame and reached 0.88 m median across three clips from two validation matches. Held positions had a 0.91 m median.</p></div></li>
+   </ol>
+  </section>
+
+  <section class="blk s7" aria-labelledby="gh">
+   <div class="head"><h2 id="gh">Game state the app reads</h2><label class="switch"><input type="checkbox" id="propToggle">Show proposed changes</label></div>
+   <p style="color:var(--mute);font-size:15px">Fields of <code>GameState</code> in <code>frontend/types.ts</code>, filled by <code>build_game_state()</code> from stored events. Nothing from video reaches it yet.</p>
+   <div style="overflow-x:auto"><table class="stack" id="contract"><thead><tr><th>Field</th><th>Today</th><th>Should come from</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="blk s5" aria-labelledby="rh">
+   <div class="head"><h2 id="rh">Roadmap</h2></div>
+   <div class="tabs" role="tablist" aria-label="Later phases" id="tabs"></div>
+   <div id="panels"></div>
+  </section>
+
+  <section class="blk s4 risk" aria-labelledby="k1">
+   <div class="head"><h2 id="k1">Known issues</h2><span class="count">7 open</span></div>
+   <ul>
+    <li>The Gemini key is inlined into the browser bundle by <code>vite.config.ts</code>.</li>
+    <li>Blank page without <code>GEMINI_API_KEY</code>: the Gemini client is built when the page loads.</li>
+    <li><code>/analyze_video</code> reports success with 0 detections when the model files are missing.</li>
+    <li>The :8082 game page shows the oldest processed video and looks for 2D videos that are no longer made.</li>
+    <li>The game state never reports full time.</li>
+    <li>Two OpenCV builds are installed, so <code>cv2.imshow</code> may fail.</li>
+    <li><code>conda env create</code> stops at Anaconda's terms check; SETUP.md's two commands work instead.</li>
+   </ul>
+  </section>
+  <section class="blk s4 risk" aria-labelledby="k2">
+   <div class="head"><h2 id="k2">Not verified yet</h2><span class="count">4 gaps</span></div>
+   <ul>
+    <li><code>vision.run_video()</code> end to end.</li>
+    <li>Anything on the six test clips, kept untouched for the final report.</li>
+    <li>The notebooks, <code>video_detector.py</code>, 2D recreation, jersey OCR, the training scripts and <code>process_video_roboflow.py</code>.</li>
+    <li>Live event polling: there's no football-data.org key.</li>
+   </ul>
+  </section>
+  <section class="blk s4 risk" aria-labelledby="k3">
+   <div class="head"><h2 id="k3">Licences and limits</h2><span class="count">4 to watch</span></div>
+   <ul>
+    <li>Ultralytics YOLO and the sports weights are AGPL-3.0: fine for research; a closed product needs an Enterprise licence or RF-DETR (Apache-2.0).</li>
+    <li>SoccerNet-GSR is GPL-3.0 data: train and test on it, never commit it.</li>
+    <li>The PSG vs Real Madrid sample clip belongs to its rights holder: local testing only.</li>
+    <li>6 GB of VRAM: heavy training goes to a cloud GPU.</li>
+   </ul>
+  </section>
  </div>
-</main>
+
+ <footer>
+  <p>Current state on 29 November 2026. This page is rewritten at each update; history is in <code>docs/PROGRESS.md</code> and git.</p>
+  <p>Plan in <code>docs/MASTER_PLAN.md</code>, agent prompt in <code>docs/HANDOFF_PROMPT.md</code>, code graph in <code>graphify-out/GRAPH_REPORT.md</code>. Repo <code>C:\Users\snell\SoccerVisualDetectionAnalytics</code> on branch main; env <code>soccerpy311</code> (Python 3.11, torch 2.14.1 with CUDA 12.6, RTX 3050 with 6 GB).</p>
+ </footer>
+</div>
 
 <script>
 {
-const phases=[
- ["Phase 1","Clean up","done"],
- ["Phase 2","Vision accuracy","next"],
- ["Phase 3","Connect app",""],
- ["Phase 4","Predictions",""]];
-const route=[
- ["ok","Video in","Upload page on :8082 and process_video.py read the 525-frame sample."],
- ["part","Detection","Stock YOLOv8 person class only. Hosted Roboflow model adds ball and referee (25 objects on frame 0)."],
- ["ok","Tracking","ByteTrack IDs across the clip; 525 frames in 1 min 51 s on the GPU."],
- ["part","Team split","Jersey colour + KMeans. The SigLIP embedding method exists only in a notebook."],
- ["part","Pitch mapping","RANSAC homography, 1.82 m error, but valid for frame 0 only."],
- ["no","Ball tracking","No local ball detector, so no ball path."],
- ["no","Radar and Voronoi","Only in the Roboflow notebook, not in the backend."],
- ["no","Game-state API","Not built. Event storage on :8000 works with SQLite."],
- ["sim","Fan app","Random game state every 8 s; blank page without a Gemini key."],
- ["part","Outcome model","45.8% vs 42.6% always-home, but never predicts a draw."]];
-const figs=[
- ["5 / 5","unit tests pass, homography included"],
- ["45.8%","outcome accuracy, vs 42.6% always-home"],
- ["1:51","to detect and track 525 frames"],
- ["1.82 m","homography error on frame 0"],
- ["3","security holes closed"]];
-const runs=[
- ["Unit tests","5 of 5 pass","ok"],
- ["premier_league_predictions.py","Log loss 1.046, Brier 0.630, 0 draws predicted; same as before","ok"],
- ["homography_demo.py","23 detections projected, 5 of 6 landmarks agree","ok"],
- ["process_video.py","Detection video written, exit 0","ok"],
- ["server.py (:8082)","Upload triggers processing, which completes","ok"],
- ["unified_soccer_api.py (:8000)","Events store and return; /analyze_video gives 0 detections (no model files)","part"],
- ["check_roboflow_api.py","Hosted model: 25 objects on frame 0","ok"],
- ["npm run build, tsc","Both pass","ok"],
- ["npm run dev in a browser","Blank page without GEMINI_API_KEY","no"]];
-const commits=[
- ["282b381","New layout: backend/, frontend/ (ClutchQ), docs/. Datasets untracked"],
- ["ea28e63","Duplicate scripts and six old setup docs removed; event API merged"],
- ["9e0022b","Notebook paths fixed for backend/notebooks/"],
- ["4c6c7e4","CUDA env pinned; sample video path fixed; npm lockfile"],
- ["ee12192","Security and crash fixes; SETUP, README, ARCHITECTURE, PROGRESS"],
- ["8deac80","PROGRESS.md commit id"]];
-const label={ok:"Works",part:"Partial",no:"Fails"};
 const $=id=>document.getElementById(id);
-$("phases").innerHTML=phases.map(([n,t,s])=>`<div class="ph ${s}"><b>${n}</b>${t}${s==="done"?" · done":s==="next"?" · plan ready":""}</div>`).join("");
-$("route").innerHTML=route.map(([s,n,d])=>`<li class="st"><i class="card c-${s}" aria-label="${s}"></i><h3>${n}</h3><p>${d}</p></li>`).join("");
-$("figs").innerHTML=figs.map(([v,l])=>`<div class="fg"><b>${v}</b><span>${l}</span></div>`).join("");
-$("runs").innerHTML=runs.map(([c,r,s])=>`<tr><td data-l="Check"><code>${c}</code></td><td data-l="Result">${r}</td><td data-l="State"><span class="tag t-${s}">${label[s]}</span></td></tr>`).join("");
-$("commits").innerHTML=commits.map(([h,c])=>`<tr><td data-l="Commit"><code>${h}</code></td><td data-l="Change">${c}</td></tr>`).join("");
-const evalplan=[
- ["Pitch mapping","Pitch landmarks on 21 frames (one per second)","Error in metres of those landmarks after mapping; share of all 525 frames mapped","1 of 525 frames mapped (frame 0, 1.82 m fit error)"],
- ["Team split","Team of each tracked player, about 50 tracks (one click each)","Share of player detections given the right team, jersey colour vs SigLIP","Not measured"],
- ["Ball","Ball position or not visible on every 5th frame (105 frames)","Found within a few pixels; error of gap-filled positions","No local ball detector, so 0% found"],
- ["Detection","Nothing new: 13 labelled test images on disk","mAP for player and ball vs stock YOLO","Not measured"]];
-const steps=[
- "Labelling page and evaluate script; record the before numbers",
- "Pitch keypoints each frame (32-point model) with RANSAC; when too few points are reliable, carry the last mapping forward using camera motion for up to half a second, marked as estimated; otherwise mark unmapped",
- "Soccer-trained player and ball detector in place of stock YOLO",
- "Team split: SigLIP + UMAP + KMeans compared with jersey colour on the same boxes",
- "Ball: one ball per frame, outliers dropped by max plausible speed, short gaps filled and marked estimated",
- "Radar and Voronoi video plus a per-frame positions CSV",
- "Report: before and after table, sample frames, failure cases"];
-const approvals=[
- "<b>Download three pretrained models</b> from the MIT-licensed roboflow/sports repo (Google Drive): player 130 MB, ball 130 MB, pitch keypoints 134 MB. They run on your GPU with no Roboflow credits. Alternatives: Roboflow hosted API (credits per frame) or training locally (hours).",
- "<b>Download SigLIP</b> (google/siglip-base-patch16-224, 813 MB, Hugging Face) for team embeddings.",
- "<b>Add dependencies</b>: supervision, sports (from GitHub), transformers, sentencepiece, protobuf, umap-learn, gdown.",
- "<b>Labelling</b>: full (about 1 hour) or light (about 30 minutes)?",
- "<b>Commit the label files?</b> Small hand-made JSON, but it is annotation data, and your rule says no datasets.",
- "<b>Second clip</b> for a held-out test, or the first-half and second-half split only?"];
-$("evalplan").innerHTML=evalplan.map(([a,b,c,d])=>`<tr><td data-l="Part"><b>${a}</b></td><td data-l="You label">${b}</td><td data-l="Measure">${c}</td><td data-l="Before">${d}</td></tr>`).join("");
-$("steps").innerHTML=steps.map(t=>`<li>${t}</li>`).join("");
-$("approvals").innerHTML=approvals.map(t=>`<li>${t}</li>`).join("");
+const LAB={ok:"Works",part:"Partial",no:"Failing",sim:"Simulated"};
+let store={};try{store=JSON.parse(localStorage.getItem("soccer-status")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("soccer-status",JSON.stringify(store))}catch(e){}};
+
+/* pitch meter */
+const variants=[
+ ["PnLCalib every tenth frame + 0.5 s hold",97.9,0.88,3.37,80.1],
+ ["Corrected arcs + square input + 0.5 s hold",99.4,5.77,16.83,8.1],
+ ["Corrected arcs, measured only",95.5,5.74,16.13,8.0],
+ ["Square input + 0.5 s hold",99.4,6.39,19.51,8.0],
+ ["FIFA template, original input",94.4,8.6,27.98,7.8],
+ ["Sports package template",94.4,10.3,40.7,6.0],
+ ["Original input + 0.5 s hold",96.7,8.69,33.27,7.7],
+ ["Keypoint confidence 0.3 (sports template)",96.6,9.9,null,null],
+ ["Keypoint confidence 0.7 (sports template)",92.1,10.8,null,null]];
+$("variant").innerHTML=variants.map((v,i)=>`<option value="${i}">${v[0]}</option>`).join("");
+const showVariant=i=>{const [,m,med,p90,w]=variants[i],pct=x=>Math.min(x/45*100,100)+"%";
+ $("median").innerHTML=`${med}<small>m median</small>`;$("mapped").textContent=m+"%";$("within").textContent=w==null?"Not measured":w+"%";
+ $("medMark").style.left=pct(med);$("p90Mark").style.display=p90==null?"none":"block";if(p90!=null)$("p90Mark").style.left=pct(p90)};
+$("variant").addEventListener("change",e=>showVariant(+e.target.value));showVariant(0);
+
+/* needs you */
+const needs=[
+ ["Commit the Phase 2 work","The git add command includes the pipeline, evaluation scripts, validation metrics, docs and code graph. Datasets, model weights and caches stay local."],
+ ["Force-push once","GitHub's main ends at 0b158bf (10 April), which still contains the old Roboflow key, and your 10 local commits aren't there. History was rewritten on 29 Nov, so a plain push is refused. GitHub loses nothing: that commit's content is here, rewritten without the key."],
+ ["Delete the local copies of the old history","Git's rewrite backups (refs/original for main and phase1-cleanup) and the reflog still hold the old key on this laptop. Run the last four commands once GitHub shows your commits."],
+ ["Confirm the old key is revoked in Roboflow","MASTER_PLAN.md says it is; PROGRESS.md still says it works. A new key in backend/.env is only needed for dataset downloads and the check_roboflow scripts; the pipeline doesn't use it."],
+ ];
+const drawNeeds=()=>{
+ $("needList").innerHTML=needs.map(([t,m],i)=>`<li class="${store["n"+i]?"checked":""}"><details><summary><input type="checkbox" data-n="${i}" aria-label="Mark done: ${t}" ${store["n"+i]?"checked":""}><span class="nt">${t}</span></summary><div class="more">${m}</div></details></li>`).join("");
+ const d=needs.filter((_,i)=>store["n"+i]).length;$("needProg").textContent=`${d} of ${needs.length} done`};
+drawNeeds();
+$("needList").addEventListener("click",e=>{if(e.target.matches("input[data-n]"))e.stopPropagation()});
+$("needList").addEventListener("change",e=>{const i=e.target.dataset.n;if(i==null)return;store["n"+i]=e.target.checked;save();
+ e.target.closest("li").classList.toggle("checked",e.target.checked);
+ $("needProg").textContent=`${needs.filter((_,k)=>store["n"+k]).length} of ${needs.length} done`});
+$("copyBtn").addEventListener("click",()=>{const b=$("copyBtn"),done=m=>{b.textContent=m;setTimeout(()=>b.textContent="Copy commands",2000)};
+ try{navigator.clipboard.writeText($("cmds").textContent).then(()=>done("Copied"),()=>done("Select the text to copy"))}catch(e){done("Select the text to copy")}});
+
+/* pipeline health */
+const stages=[
+ ["ok","Video in","vision.py reads any video file; the :8082 upload page still runs the old process_video.py."],
+ ["part","Detection","Validation people AP50 was 0.871 for stock YOLOv8s and 0.834 for the soccer player model. Ball recall at confidence 0.3 was 10.1% and 30.4%, respectively."],
+ ["part","Tracking","ByteTrack IDs. Ran in the old pipeline; inside vision.py not run end to end."],
+ ["part","Team split","On labelled player boxes, SigLIP reached 94.5% per detection and 60/61 tracks. Jersey colour reached 84.7% and 56/61 tracks."],
+ ["ok","Pitch mapping","PnLCalib mapped 97.9% of validation frames at 0.88 m median error. The frozen pitch setting awaits the official test report."],
+ ["part","Ball tracking","Pooling both detectors and using a 40 px/frame gate gave 61.9% tracked precision and 40.7% recall. Direct detections were correct on 741/1,008 reports and interpolations on 140/416."],
+ ["part","Radar and Voronoi","Drawn by vision.py with a positions CSV. Never run end to end."],
+ ["part","Game-state API","GET /game-state from stored events; 4 tests pass. Live polling untested."],
+ ["sim","Fan app","Simulated unless GAME_STATE_URL is set. Blank page without a Gemini key."],
+ ["part","Outcome model","45.8% vs 42.6% always-home on 2025/26; never predicts a draw."]];
+$("health").innerHTML=stages.map(([s,n,d])=>`<li data-s="${s}"><i class="dot d-${s}" role="img" aria-label="${LAB[s]}"></i><b>${n}</b><span>${d}</span></li>`).join("");
+const filt=[["all","All"],...Object.entries(LAB)];
+$("filters").innerHTML=filt.map(([k,l])=>{const n=k==="all"?stages.length:stages.filter(x=>x[0]===k).length;return `<button type="button" data-f="${k}" aria-pressed="${k==="all"}">${l} ${n}</button>`}).join("");
+$("filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ for(const x of $("filters").children)x.setAttribute("aria-pressed",x===b);
+ for(const li of $("health").children)li.hidden=b.dataset.f!=="all"&&li.dataset.s!==b.dataset.f});
+
+/* architecture map */
+const nodes={
+ video:[10,62,150,56,"Match video",["broadcast clip or upload"],"ok","Input","Any video file, or frames from the SoccerNet clips (folder input may need adding). The sample clip is 525 frames at 25 fps, one continuous 21 s shot from midfield into the penalty box.","backend/uploads/videoplaybacktest.mp4","The old :8082 upload page still sends uploads to process_video.py, not vision.py."],
+ vision:[210,40,225,100,"vision.py",["detect: YOLOv8x players, ball","track: ByteTrack; teams: SigLIP","pitch: PnLCalib + brief hold"],"part","Vision pipeline (Phase 2)","Each frame: YOLOv8x finds goalkeepers, players and referees at 1280 px; ByteTrack assigns IDs; SigLIP + UMAP + KMeans, fitted once on player crops from every 25th frame, gives each player a team, and goalkeepers join the nearer team on the pitch. PnLCalib measures the camera every tenth frame, with a 12-frame maximum hold. The local YOLO landmark model provides the fallback when PnLCalib assets are absent. The player and ball models both supply ball observations at confidence 0.3. Tracking uses a 40 px/frame motion limit and marks interpolations.","backend/vision.py, test_vision.py","Unit-tested; never run end to end."],
+ out:[485,62,150,56,"positions CSV",["radar + Voronoi video"],"part","Vision outputs","processed_videos/&lt;name&gt;_positions.csv with frame, track_id, role, team, x_img, y_img, x_m, y_m, pitch_state and estimated, plus &lt;name&gt;_phase2.mp4 showing broadcast, radar and Voronoi panels. The Voronoi panel covers visible players only.","backend/processed_videos/","Not produced yet; nothing reads it (Phase 3)."],
+ gsr:[10,180,150,56,"SoccerNet-GSR",["labelled clips"],"ok","Evaluation data","Public broadcast clips with boxes, track IDs, roles, teams, jersey numbers and true pitch positions in metres for every frame, so no hand labelling is needed. On disk: 3 validation clips (tuning) and 6 test clips (report) at full frame rate, 1.8 GB, plus 4,275 train frames from 57 clips, 2.2 GB. GPL-3.0.","backend/datasets/sn-gsr/ (gitignored)","Downloaded; test clips untouched."],
+ eval:[210,180,225,56,"eval/evaluate.py",["detection, pitch, teams, ball"],"part","Evaluation harness","fetch_gsr.py downloads only the chosen clips by HTTP range reads. evaluate.py grades detection (AP50, precision, recall), pitch mapping (metres between projected feet and labelled positions), teams (on ground-truth boxes, per detection and per track) and the ball (within 15 px, estimated positions reported apart). It caches model outputs and writes analysis/phase2_metrics_&lt;split&gt;.json.","backend/eval/evaluate.py, eval/fetch_gsr.py","Detection, team, ball and pitch scoring have run on validation. The six test clips are reserved for the final report."],
+ feed:[10,292,150,56,"football-data.org",["live events, no key yet"],"part","Live events feed","api_client.py targets the football-data.org v4 API. Free-tier limits and minute-level events need checking in Phase 3; alternatives are API-Football, or StatsBomb open data for replays.","backend/api_client.py",".env has no football-data.org key, so polling is untested."],
+ client:[210,292,225,56,"api_client + classifier",["raw feed → Event rows"],"part","Event ingestion","SoccerAPIClient polls the feed; EventClassifier turns raw items into typed Event rows (goals, cards, substitutions). Polling starts and stops through /polling/start and /polling/stop.","backend/api_client.py, classifier.py","Untested on live data; events can be posted by hand with POST /events/test."],
+ db:[485,292,150,56,"SQLite events",["models.Event"],"ok","Event store","SQLAlchemy models in models.py over SQLite (DATABASE_URL in backend/.env). Holds matches and their events.","backend/database.py, models.py, soccer_analytics.db","Stores and returns events (checked in Phase 1)."],
+ api:[685,280,140,80,"FastAPI :8000",["GET /game-state","build_game_state()"],"part","Game-state API","build_game_state() takes the score from goal events, the half from the last event's minute, and switches to BREAK after a substitution or yellow card; it never reports full time. Other routes: GET /matches/{id}/events, POST /events/test, /add_events, /upload_video, /analyze_video/{file}, and /polling/start, /stop, /status. CORS allows localhost:3000.","backend/unified_soccer_api.py, game_state.py, test_game_state.py","Routes respond; 4 game-state tests pass; never called by the running app end to end."],
+ app:[865,280,125,80,"Fan app",["Pit Stop Predictor","or its simulator"],"sim","Fan app (ClutchQ)","React + Vite. PitStopPredictor fetches GAME_STATE_URL every 8 s when it is set; otherwise it makes up a game state with Math.random() every 8 s. It then asks Gemini for GO_NOW, WAIT or URGENT. The stadium map, line list and rewards run on mock vendors.","frontend/App.tsx, components/PitStopPredictor.tsx, types.ts, constants.tsx","Builds and type-checks; blank page without a Gemini key."],
+ pl:[10,410,150,56,"PL results",["2021/22 to 2025/26"],"ok","Match history","Premier League results CSVs from DataHub, 1,900 matches across five seasons. Gitignored.","backend/data/premier_league/","On disk."],
+ poisson:[210,410,225,56,"Poisson model",["premier_league_predictions.py"],"part","Outcome model","Independent Poisson model with attack and defence strengths, trained on 2021/22 to 2024/25 (1,520 matches) and tested on 2025/26 (380). Accuracy 45.8% vs 42.6% always-home, log loss 1.046, Brier 0.630. It never predicts a draw.","backend/premier_league_predictions.py, test_premier_league_predictions.py","Tests pass; results match Phase 1."],
+ analysis:[485,410,150,56,"analysis/",["metrics + predictions"],"ok","Prediction outputs","premier_league_metrics.json, a per-match predictions CSV for 2025/26 and a short report. Not served by the API (Phase 4).","backend/analysis/","Written by the last run."],
+ gemini:[865,410,125,56,"Gemini API",["key in the browser"],"no","Gemini call","geminiService.ts calls gemini-3-flash-preview straight from the browser, and vite.config.ts inlines GEMINI_API_KEY into the bundle, so anyone loading the app can read the key. Phase 3 moves it behind a backend POST /pit-stop.","frontend/services/geminiService.ts, vite.config.ts","Works with a key, but the key is exposed."]};
+const extras={
+ legacy:["Legacy video path","part","The :8082 upload page runs process_video.py: stock COCO YOLOv8s person class, ByteTrack, jersey-colour KMeans, referees and goalkeepers guessed from colour and position, no ball, no pitch mapping. video_detector.py, game_2d_recreation.py, pitch_2d_visualizer.py, jersey_number_detector.py and process_video_roboflow.py were never run in this phase. They stay until vision.py proves itself; removing them needs your approval.","backend/server.py, process_video.py and five older scripts","process_video.py and :8082 work; the rest not run."],
+ models:["Models on disk","ok","football-player-detection.pt and football-ball-detection.pt (YOLOv8x, about 130 MB each) and football-pitch-detection.pt (YOLOv8x-pose, 32 keypoints, 134 MB) from the MIT roboflow/sports repo. SigLIP base (813 MB) downloads from Hugging Face on first use. No Roboflow credits are used at runtime.","backend/models/ (gitignored)","Load and run on the RTX 3050."],
+ homography:["Homography core","ok","estimate_homography (RANSAC) and transform_points, reused by vision.py. homography_demo.py is a manual calibration of frame 0 of the sample clip.","backend/homography.py, homography_demo.py, calibrations/","Tests pass; frame-0 fit 1.82 m RMSE."],
+ graph:["Code graph","ok","The current node and edge counts appear in graphify-out/GRAPH_REPORT.md. Query it with graphify explain \"run_video\"; refresh it with graphify update . from the repo root (no LLM cost).","graphify-out/","Refreshed 29 Nov."]};
+$("nodes").innerHTML=Object.entries(nodes).map(([id,[x,y,w,h,t,lines,s]])=>{
+ const n=lines.length+1,top=y+h/2-(n-1)*9+5;
+ return `<g class="node" data-id="${id}" tabindex="0" role="button" aria-label="${t}, ${LAB[s]}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/><line class="sb s-${s}" x1="${x+4}" y1="${y+10}" x2="${x+4}" y2="${y+h-10}"/><text class="t" x="${x+w/2}" y="${top}">${t}</text>${lines.map((l,i)=>`<text x="${x+w/2}" y="${top+18*(i+1)}">${l}</text>`).join("")}</g>`}).join("");
+$("extra").insertAdjacentHTML("beforeend",Object.entries(extras).map(([id,[t]])=>`<button type="button" data-x="${id}">${t}</button>`).join(""));
+const show=(title,s,how,files,check)=>{$("panel").innerHTML=`<div><span class="tag t-${s}">${LAB[s]}</span><h3>${title}</h3><p>${how}</p></div><div><div class="lbl">Files</div><p><code>${files}</code></p><div class="lbl">Verified</div><p>${check}</p></div>`};
+const pick=id=>{document.querySelectorAll(".node,.extra button").forEach(el=>el.classList.toggle("sel",el.dataset.id===id||el.dataset.x===id));
+ if(nodes[id]){const v=nodes[id];show(v[7],v[6],v[8],v[9],v[10])}else{const v=extras[id];show(v[0],v[1],v[2],v[3],v[4])}};
+$("nodes").addEventListener("click",e=>{const g=e.target.closest(".node");if(g)pick(g.dataset.id)});
+$("nodes").addEventListener("keydown",e=>{const g=e.target.closest(".node");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(g.dataset.id)}});
+$("extra").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(b.dataset.x)});
+pick("vision");
+
+/* phase 2 plan */
+const plan=[
+ ["5.1","Score detection, teams and ball","ok","Done","python eval/evaluate.py --split valid --parts detection teams ball wrote analysis/phase2_metrics_valid.json. Each track gets one vote. Ball scoring accepts any labelled centre within 15 px. All 18 backend tests passed. See docs/PROGRESS.md for commands and counts."],
+ ["5.2","Fix pitch mapping","part","Validation passed","The selected PnLCalib stride is 10 frames. Median error was 0.88 m and coverage 97.9%. Test reporting uses frozen settings."],
+ ["5.3","Pick the detector","open","To do","Compare stock YOLOv8s with the sports player and ball models, then fine-tune yolo11m or yolo26m on SoccerNet train (classes in the sports order: ball, goalkeeper, player, referee) at 960 to 1280 px in the background. RF-DETR is the licence-friendly alternative on a cloud GPU."],
+ ["5.4","Measure tracking","open","To do","Count ID switches against SoccerNet track IDs (HOTA, IDF1 via TrackEval). Try BoT-SORT with camera-motion compensation, since broadcast pans break plain IoU trackers."],
+ ["5.5","Choose the team method","part","SigLIP selected","On labelled boxes and known IDs, track-majority voting classified 60/61 tracks correctly. End-to-end team accuracy includes tracker errors."],
+ ["5.6","Measure the ball","part","Validation scored","Two detector sources and a 40 px/frame jump gate raised recall from 32.2% to 40.7%. See the progress report for each clip and interpolation reliability."],
+ ["5.7","First end-to-end run","open","To do","python vision.py uploads/videoplaybacktest.mp4, then a SoccerNet test clip; check the radar and Voronoi frames by eye."],
+ ["5.8","Write the Phase 2 report","open","To do","Before/after table on the test clips, 6 to 8 sample frames, and failure cases: fast pans, close-ups, replays, crowded box, ball in the air, similar kits. Then update PROGRESS.md, the code graph and this page."]];
+$("plan").innerHTML=plan.map(([n,t,s,l,m],i)=>`<details${i===0?" open":""}><summary><b>${n}</b><span>${t}</span><span class="tag t-${s}">${l}</span></summary><div class="more">${m}</div></details>`).join("");
+
+/* contract */
+const contract=[
+ ["score","Goal events stored in SQLite","Live events feed",""],
+ ["currentPeriod, timeRemaining","Minute of the last event (\"1st Half\", \"63'\")","Live feed; scoreboard OCR possible","Elapsed minute plus added time, since soccer counts up"],
+ ["recentEvent","Description of the last event","Live feed",""],
+ ["isCommercialBreak, gamePhase BREAK","Last event was a substitution or yellow card","Stoppages from events (VAR, injury) and video (ball out of play)","A stoppage with its kind and length replaces isCommercialBreak"],
+ ["gamePhase FINAL","Never sent","Match status from the live feed",""],
+ ["Positions, possession, territory","Not in the contract","vision.py outputs, labelled as estimates","Every field gets a source (events, video or unavailable) and an updatedAt"]];
+$("contract").tBodies[0].innerHTML=contract.map(([f,a,b,p])=>`<tr><td data-l="Field"><code>${f}</code></td><td data-l="Today">${a}</td><td data-l="Should come from">${b}${p?`<span class="prop">Proposed: ${p}</span>`:""}</td></tr>`).join("");
+$("propToggle").addEventListener("change",e=>$("contract").classList.toggle("show-prop",e.target.checked));
+
+/* roadmap tabs */
+const road=[
+ ["Phase 3","Connect the app",["Check /game-state end to end with GAME_STATE_URL set: post an event, see the predictor change.","Move Gemini behind a backend POST /pit-stop, drop the key from vite.config.ts, then search the build for keys.","No blank page: show \"prediction unavailable\", a stale badge after 30 s, retry with backoff.","Replay mode for demos from stored events and a positions CSV, labelled REPLAY.","Choose the live feed (football-data.org limits, API-Football; StatsBomb open data for replays). Ask before paying.","A vendors table and wait-time reports in place of the mock vendors."],"An upload or replay visibly updates the app, with steps to reproduce it."],
+ ["Phase 4","Better predictions",["Leakage audit first; 2024/25 becomes the validation season, since 2025/26 has already been looked at.","Baselines on the same protocol: always-home, base rates, Elo, the current Poisson.","Report calibration and draws, not just accuracy.","One change at a time: Dixon-Coles with time decay, weekly refits, form features; bookmaker odds as a benchmark only.","For a clean test, log 2026/27 predictions before each matchday."],"A table shows what helped. No gain is an acceptable result."],
+ ["Phase 5+","Beyond",["Real time: stream to a server GPU, updates over WebSocket, under 2 s to the app; detect replays and camera cuts.","Stoppages from video with action spotting (T-DEED, ASTRA).","Jersey numbers per track (PARSeq or a vision-language model).","Possession, territory and pressure, labelled \"estimated from broadcast video\".","Split backend/ into packages; Docker images; CI running the tests."],""]];
+$("tabs").innerHTML=road.map(([p],i)=>`<button type="button" role="tab" id="tab${i}" aria-controls="tp${i}" aria-selected="${i===0}" tabindex="${i===0?0:-1}">${p}</button>`).join("");
+$("panels").innerHTML=road.map(([p,t,items,done],i)=>`<div class="tabpanel" role="tabpanel" id="tp${i}" aria-labelledby="tab${i}" ${i?"hidden":""}><h3 style="margin-bottom:10px">${t}</h3><ul>${items.map(x=>`<li>${x}</li>`).join("")}</ul>${done?`<p class="done-when"><b>Done when</b> ${done}</p>`:""}</div>`).join("");
+const tabs=[...$("tabs").children];
+const sel=i=>tabs.forEach((b,k)=>{b.setAttribute("aria-selected",k===i);b.tabIndex=k===i?0:-1;$("tp"+k).hidden=k!==i});
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)sel(tabs.indexOf(b))});
+$("tabs").addEventListener("keydown",e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(d){const j=(i+d+tabs.length)%tabs.length;sel(j);tabs[j].focus();e.preventDefault()}});
 }
 </script>
 </body>

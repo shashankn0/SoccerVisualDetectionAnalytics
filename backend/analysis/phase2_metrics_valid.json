@@ -1,0 +1,189 @@
+{
+ "detection": {
+  "stock_yolov8s_640": {
+   "people": {
+    "AP50": 0.871,
+    "precision": 0.927,
+    "recall": 0.86,
+    "gt": 6917
+   },
+   "ball": {
+    "precision": 0.772,
+    "recall": 0.101,
+    "gt": 434,
+    "AP_15px": 0.212
+   }
+  },
+  "sports_player_v9": {
+   "people": {
+    "AP50": 0.834,
+    "precision": 0.801,
+    "recall": 0.835,
+    "gt": 6917
+   },
+   "ball": {
+    "precision": 0.657,
+    "recall": 0.304,
+    "gt": 434,
+    "AP_15px": 0.325
+   },
+   "role_accuracy": 0.948
+  },
+  "sports_ball_v2": {
+   "ball": {
+    "precision": 0.596,
+    "recall": 0.286,
+    "gt": 434,
+    "AP_15px": 0.268
+   }
+  }
+ },
+ "teams": {
+  "jersey_colour": {
+   "per_detection": 0.847,
+   "per_track_majority": 0.918,
+   "n": 5970,
+   "tracks": 61
+  },
+  "siglip": {
+   "per_detection": 0.945,
+   "per_track_majority": 0.984,
+   "n": 5970,
+   "tracks": 61
+  }
+ },
+ "ball": {
+  "raw": {
+   "recall": 0.357,
+   "precision": 0.664
+  },
+  "tracked": {
+   "recall": 0.407,
+   "precision": 0.619
+  },
+  "detected_positions": {
+   "count": 1008,
+   "correct": 741,
+   "precision": 0.735
+  },
+  "estimated_positions": {
+   "count": 416,
+   "correct": 140,
+   "precision": 0.337
+  },
+  "frames_with_ball_label": 2165
+ },
+ "pitch": {
+  "no_hold": {
+   "frames_mapped": 0.098,
+   "frames": 2250,
+   "median_m": 0.61,
+   "p90_m": 1.96,
+   "within_1m": 0.724,
+   "within_2m": 0.902,
+   "n": 3386,
+   "by_state": {
+    "measured": {
+     "median_m": 0.61,
+     "p90_m": 1.96,
+     "within_1m": 0.724,
+     "within_2m": 0.902,
+     "n": 3386
+    }
+   }
+  },
+  "hold_0.5s": {
+   "frames_mapped": 0.979,
+   "frames": 2250,
+   "median_m": 0.88,
+   "p90_m": 3.37,
+   "within_1m": 0.558,
+   "within_2m": 0.801,
+   "n": 33928,
+   "by_state": {
+    "measured": {
+     "median_m": 0.61,
+     "p90_m": 1.96,
+     "within_1m": 0.724,
+     "within_2m": 0.902,
+     "n": 3386
+    },
+    "held": {
+     "median_m": 0.91,
+     "p90_m": 3.49,
+     "within_1m": 0.539,
+     "within_2m": 0.79,
+     "n": 30542
+    }
+   }
+  }
+ },
+ "pitch_candidates": {
+  "4014bb3e91d00bd5ca07fe332171a6cc9aec6b643ff25c22d2d419b78697225d": {
+   "no_hold": {
+    "frames_mapped": 0.0,
+    "frames": 2250,
+    "by_state": {}
+   },
+   "hold_0.5s": {
+    "frames_mapped": 0.0,
+    "frames": 2250,
+    "by_state": {}
+   }
+  }
+ },
+ "pitch_yolo": {
+  "no_hold": {
+   "frames_mapped": 0.955,
+   "frames": 2250,
+   "median_m": 5.74,
+   "p90_m": 16.13,
+   "within_1m": 0.024,
+   "within_2m": 0.08,
+   "n": 32977,
+   "by_state": {
+    "measured": {
+     "median_m": 5.74,
+     "p90_m": 16.13,
+     "within_1m": 0.024,
+     "within_2m": 0.08,
+     "n": 32977
+    }
+   }
+  },
+  "hold_0.5s": {
+   "frames_mapped": 0.994,
+   "frames": 2250,
+   "median_m": 5.77,
+   "p90_m": 16.83,
+   "within_1m": 0.026,
+   "within_2m": 0.081,
+   "n": 34359,
+   "by_state": {
+    "measured": {
+     "median_m": 5.74,
+     "p90_m": 16.13,
+     "within_1m": 0.024,
+     "within_2m": 0.08,
+     "n": 32977
+    },
+    "held": {
+     "median_m": 7.53,
+     "p90_m": 69.39,
+     "within_1m": 0.059,
+     "within_2m": 0.126,
+     "n": 1382
+    }
+   }
+  }
+ },
+ "pitch_method": {
+  "name": "PnLCalib",
+  "stride": 10,
+  "revision": "42088864170f75ea02e76d20e9a9a1db59edb3e3",
+  "weight_sha256": [
+   "7ea78fa76aaf94976a8eca428d6e3c59697a93430cba1a4603e20284b61f5113",
+   "d72f4ed71734a2e3df9fa084f666e9b8adaef21bf69bac8952d6d3f970ff7455"
+  ]
+ }
+}

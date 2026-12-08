@@ -1,0 +1,1458 @@
+{
+  "baseline": {
+    "confidence": 0.3,
+    "max_jump": 60,
+    "max_gap": 10,
+    "pooled": {
+      "raw": {
+        "recall": 0.286,
+        "precision": 0.67
+      },
+      "tracked": {
+        "recall": 0.322,
+        "precision": 0.587
+      },
+      "detected_positions": {
+        "count": 865,
+        "correct": 616,
+        "precision": 0.712
+      },
+      "estimated_positions": {
+        "count": 324,
+        "correct": 82,
+        "precision": 0.253
+      },
+      "frames_with_ball_label": 2165
+    },
+    "clips": {
+      "SNGS-021": {
+        "raw": {
+          "recall": 0.308,
+          "precision": 0.722
+        },
+        "tracked": {
+          "recall": 0.344,
+          "precision": 0.677
+        },
+        "detected_positions": {
+          "count": 298,
+          "correct": 229,
+          "precision": 0.768
+        },
+        "estimated_positions": {
+          "count": 83,
+          "correct": 29,
+          "precision": 0.349
+        },
+        "frames_with_ball_label": 750
+      },
+      "SNGS-031": {
+        "raw": {
+          "recall": 0.581,
+          "precision": 0.84
+        },
+        "tracked": {
+          "recall": 0.657,
+          "precision": 0.768
+        },
+        "detected_positions": {
+          "count": 449,
+          "correct": 387,
+          "precision": 0.862
+        },
+        "estimated_positions": {
+          "count": 124,
+          "correct": 53,
+          "precision": 0.427
+        },
+        "frames_with_ball_label": 670
+      },
+      "SNGS-041": {
+        "raw": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "tracked": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "detected_positions": {
+          "count": 118,
+          "correct": 0,
+          "precision": 0.0
+        },
+        "estimated_positions": {
+          "count": 117,
+          "correct": 0,
+          "precision": 0.0
+        },
+        "frames_with_ball_label": 745
+      }
+    }
+  },
+  "confidence_0.1": {
+    "confidence": 0.1,
+    "max_jump": 60,
+    "max_gap": 10,
+    "pooled": {
+      "raw": {
+        "recall": 0.297,
+        "precision": 0.534
+      },
+      "tracked": {
+        "recall": 0.325,
+        "precision": 0.44
+      },
+      "detected_positions": {
+        "count": 1047,
+        "correct": 638,
+        "precision": 0.609
+      },
+      "estimated_positions": {
+        "count": 553,
+        "correct": 66,
+        "precision": 0.119
+      },
+      "frames_with_ball_label": 2165
+    },
+    "clips": {
+      "SNGS-021": {
+        "raw": {
+          "recall": 0.317,
+          "precision": 0.58
+        },
+        "tracked": {
+          "recall": 0.347,
+          "precision": 0.441
+        },
+        "detected_positions": {
+          "count": 352,
+          "correct": 234,
+          "precision": 0.665
+        },
+        "estimated_positions": {
+          "count": 238,
+          "correct": 26,
+          "precision": 0.109
+        },
+        "frames_with_ball_label": 750
+      },
+      "SNGS-031": {
+        "raw": {
+          "recall": 0.604,
+          "precision": 0.771
+        },
+        "tracked": {
+          "recall": 0.66,
+          "precision": 0.745
+        },
+        "detected_positions": {
+          "count": 501,
+          "correct": 403,
+          "precision": 0.804
+        },
+        "estimated_positions": {
+          "count": 92,
+          "correct": 39,
+          "precision": 0.424
+        },
+        "frames_with_ball_label": 670
+      },
+      "SNGS-041": {
+        "raw": {
+          "recall": 0.001,
+          "precision": 0.004
+        },
+        "tracked": {
+          "recall": 0.003,
+          "precision": 0.005
+        },
+        "detected_positions": {
+          "count": 194,
+          "correct": 1,
+          "precision": 0.005
+        },
+        "estimated_positions": {
+          "count": 223,
+          "correct": 1,
+          "precision": 0.004
+        },
+        "frames_with_ball_label": 745
+      }
+    }
+  },
+  "confidence_0.15": {
+    "confidence": 0.15,
+    "max_jump": 60,
+    "max_gap": 10,
+    "pooled": {
+      "raw": {
+        "recall": 0.293,
+        "precision": 0.575
+      },
+      "tracked": {
+        "recall": 0.327,
+        "precision": 0.492
+      },
+      "detected_positions": {
+        "count": 980,
+        "correct": 632,
+        "precision": 0.645
+      },
+      "estimated_positions": {
+        "count": 458,
+        "correct": 76,
+        "precision": 0.166
+      },
+      "frames_with_ball_label": 2165
+    },
+    "clips": {
+      "SNGS-021": {
+        "raw": {
+          "recall": 0.313,
+          "precision": 0.63
+        },
+        "tracked": {
+          "recall": 0.348,
+          "precision": 0.496
+        },
+        "detected_positions": {
+          "count": 330,
+          "correct": 231,
+          "precision": 0.7
+        },
+        "estimated_positions": {
+          "count": 196,
+          "correct": 30,
+          "precision": 0.153
+        },
+        "frames_with_ball_label": 750
+      },
+      "SNGS-031": {
+        "raw": {
+          "recall": 0.597,
+          "precision": 0.792
+        },
+        "tracked": {
+          "recall": 0.667,
+          "precision": 0.755
+        },
+        "detected_positions": {
+          "count": 488,
+          "correct": 401,
+          "precision": 0.822
+        },
+        "estimated_positions": {
+          "count": 104,
+          "correct": 46,
+          "precision": 0.442
+        },
+        "frames_with_ball_label": 670
+      },
+      "SNGS-041": {
+        "raw": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "tracked": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "detected_positions": {
+          "count": 162,
+          "correct": 0,
+          "precision": 0.0
+        },
+        "estimated_positions": {
+          "count": 158,
+          "correct": 0,
+          "precision": 0.0
+        },
+        "frames_with_ball_label": 745
+      }
+    }
+  },
+  "confidence_0.2": {
+    "confidence": 0.2,
+    "max_jump": 60,
+    "max_gap": 10,
+    "pooled": {
+      "raw": {
+        "recall": 0.291,
+        "precision": 0.603
+      },
+      "tracked": {
+        "recall": 0.32,
+        "precision": 0.507
+      },
+      "detected_positions": {
+        "count": 939,
+        "correct": 624,
+        "precision": 0.665
+      },
+      "estimated_positions": {
+        "count": 429,
+        "correct": 69,
+        "precision": 0.161
+      },
+      "frames_with_ball_label": 2165
+    },
+    "clips": {
+      "SNGS-021": {
+        "raw": {
+          "recall": 0.312,
+          "precision": 0.655
+        },
+        "tracked": {
+          "recall": 0.34,
+          "precision": 0.521
+        },
+        "detected_positions": {
+          "count": 317,
+          "correct": 230,
+          "precision": 0.726
+        },
+        "estimated_positions": {
+          "count": 172,
+          "correct": 25,
+          "precision": 0.145
+        },
+        "frames_with_ball_label": 750
+      },
+      "SNGS-031": {
+        "raw": {
+          "recall": 0.591,
+          "precision": 0.802
+        },
+        "tracked": {
+          "recall": 0.652,
+          "precision": 0.752
+        },
+        "detected_positions": {
+          "count": 479,
+          "correct": 394,
+          "precision": 0.823
+        },
+        "estimated_positions": {
+          "count": 102,
+          "correct": 43,
+          "precision": 0.422
+        },
+        "frames_with_ball_label": 670
+      },
+      "SNGS-041": {
+        "raw": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "tracked": {
+          "recall": 0.001,
+          "precision": 0.003
+        },
+        "detected_positions": {
+          "count": 143,
+          "correct": 0,
+          "precision": 0.0
+        },
+        "estimated_positions": {
+          "count": 155,
+          "correct": 1,
+          "precision": 0.006
+        },
+        "frames_with_ball_label": 745
+      }
+    }
+  },
+  "confidence_0.4": {
+    "confidence": 0.4,
+    "max_jump": 60,
+    "max_gap": 10,
+    "pooled": {
+      "raw": {
+        "recall": 0.28,
+        "precision": 0.715
+      },
+      "tracked": {
+        "recall": 0.321,
+        "precision": 0.64
+      },
+      "detected_positions": {
+        "count": 814,
+        "correct": 608,
+        "precision": 0.747
+      },
+      "estimated_positions": {
+        "count": 271,
+        "correct": 86,
+        "precision": 0.317
+      },
+      "frames_with_ball_label": 2165
+    },
+    "clips": {
+      "SNGS-021": {
+        "raw": {
+          "recall": 0.307,
+          "precision": 0.757
+        },
+        "tracked": {
+          "recall": 0.345,
+          "precision": 0.704
+        },
+        "detected_positions": {
+          "count": 291,
+          "correct": 228,
+          "precision": 0.784
+        },
+        "estimated_positions": {
+          "count": 77,
+          "correct": 31,
+          "precision": 0.403
+        },
+        "frames_with_ball_label": 750
+      },
+      "SNGS-031": {
+        "raw": {
+          "recall": 0.563,
+          "precision": 0.871
+        },
+        "tracked": {
+          "recall": 0.649,
+          "precision": 0.789
+        },
+        "detected_positions": {
+          "count": 428,
+          "correct": 380,
+          "precision": 0.888
+        },
+        "estimated_positions": {
+          "count": 123,
+          "correct": 55,
+          "precision": 0.447
+        },
+        "frames_with_ball_label": 670
+      },
+      "SNGS-041": {
+        "raw": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "tracked": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "detected_positions": {
+          "count": 95,
+          "correct": 0,
+          "precision": 0.0
+        },
+        "estimated_positions": {
+          "count": 71,
+          "correct": 0,
+          "precision": 0.0
+        },
+        "frames_with_ball_label": 745
+      }
+    }
+  },
+  "jump_20": {
+    "confidence": 0.3,
+    "max_jump": 20,
+    "max_gap": 10,
+    "pooled": {
+      "raw": {
+        "recall": 0.286,
+        "precision": 0.67
+      },
+      "tracked": {
+        "recall": 0.322,
+        "precision": 0.612
+      },
+      "detected_positions": {
+        "count": 762,
+        "correct": 570,
+        "precision": 0.748
+      },
+      "estimated_positions": {
+        "count": 379,
+        "correct": 128,
+        "precision": 0.338
+      },
+      "frames_with_ball_label": 2165
+    },
+    "clips": {
+      "SNGS-021": {
+        "raw": {
+          "recall": 0.308,
+          "precision": 0.722
+        },
+        "tracked": {
+          "recall": 0.339,
+          "precision": 0.66
+        },
+        "detected_positions": {
+          "count": 227,
+          "correct": 192,
+          "precision": 0.846
+        },
+        "estimated_positions": {
+          "count": 158,
+          "correct": 62,
+          "precision": 0.392
+        },
+        "frames_with_ball_label": 750
+      },
+      "SNGS-031": {
+        "raw": {
+          "recall": 0.581,
+          "precision": 0.84
+        },
+        "tracked": {
+          "recall": 0.663,
+          "precision": 0.79
+        },
+        "detected_positions": {
+          "count": 429,
+          "correct": 378,
+          "precision": 0.881
+        },
+        "estimated_positions": {
+          "count": 133,
+          "correct": 66,
+          "precision": 0.496
+        },
+        "frames_with_ball_label": 670
+      },
+      "SNGS-041": {
+        "raw": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "tracked": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "detected_positions": {
+          "count": 106,
+          "correct": 0,
+          "precision": 0.0
+        },
+        "estimated_positions": {
+          "count": 88,
+          "correct": 0,
+          "precision": 0.0
+        },
+        "frames_with_ball_label": 745
+      }
+    }
+  },
+  "jump_40": {
+    "confidence": 0.3,
+    "max_jump": 40,
+    "max_gap": 10,
+    "pooled": {
+      "raw": {
+        "recall": 0.286,
+        "precision": 0.67
+      },
+      "tracked": {
+        "recall": 0.329,
+        "precision": 0.622
+      },
+      "detected_positions": {
+        "count": 851,
+        "correct": 619,
+        "precision": 0.727
+      },
+      "estimated_positions": {
+        "count": 294,
+        "correct": 93,
+        "precision": 0.316
+      },
+      "frames_with_ball_label": 2165
+    },
+    "clips": {
+      "SNGS-021": {
+        "raw": {
+          "recall": 0.308,
+          "precision": 0.722
+        },
+        "tracked": {
+          "recall": 0.344,
+          "precision": 0.677
+        },
+        "detected_positions": {
+          "count": 292,
+          "correct": 227,
+          "precision": 0.777
+        },
+        "estimated_positions": {
+          "count": 89,
+          "correct": 31,
+          "precision": 0.348
+        },
+        "frames_with_ball_label": 750
+      },
+      "SNGS-031": {
+        "raw": {
+          "recall": 0.581,
+          "precision": 0.84
+        },
+        "tracked": {
+          "recall": 0.678,
+          "precision": 0.808
+        },
+        "detected_positions": {
+          "count": 444,
+          "correct": 392,
+          "precision": 0.883
+        },
+        "estimated_positions": {
+          "count": 118,
+          "correct": 62,
+          "precision": 0.525
+        },
+        "frames_with_ball_label": 670
+      },
+      "SNGS-041": {
+        "raw": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "tracked": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "detected_positions": {
+          "count": 115,
+          "correct": 0,
+          "precision": 0.0
+        },
+        "estimated_positions": {
+          "count": 87,
+          "correct": 0,
+          "precision": 0.0
+        },
+        "frames_with_ball_label": 745
+      }
+    }
+  },
+  "jump_100": {
+    "confidence": 0.3,
+    "max_jump": 100,
+    "max_gap": 10,
+    "pooled": {
+      "raw": {
+        "recall": 0.286,
+        "precision": 0.67
+      },
+      "tracked": {
+        "recall": 0.321,
+        "precision": 0.544
+      },
+      "detected_positions": {
+        "count": 886,
+        "correct": 617,
+        "precision": 0.696
+      },
+      "estimated_positions": {
+        "count": 391,
+        "correct": 78,
+        "precision": 0.199
+      },
+      "frames_with_ball_label": 2165
+    },
+    "clips": {
+      "SNGS-021": {
+        "raw": {
+          "recall": 0.308,
+          "precision": 0.722
+        },
+        "tracked": {
+          "recall": 0.348,
+          "precision": 0.599
+        },
+        "detected_positions": {
+          "count": 306,
+          "correct": 232,
+          "precision": 0.758
+        },
+        "estimated_positions": {
+          "count": 130,
+          "correct": 29,
+          "precision": 0.223
+        },
+        "frames_with_ball_label": 750
+      },
+      "SNGS-031": {
+        "raw": {
+          "recall": 0.581,
+          "precision": 0.84
+        },
+        "tracked": {
+          "recall": 0.648,
+          "precision": 0.757
+        },
+        "detected_positions": {
+          "count": 453,
+          "correct": 385,
+          "precision": 0.85
+        },
+        "estimated_positions": {
+          "count": 120,
+          "correct": 49,
+          "precision": 0.408
+        },
+        "frames_with_ball_label": 670
+      },
+      "SNGS-041": {
+        "raw": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "tracked": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "detected_positions": {
+          "count": 127,
+          "correct": 0,
+          "precision": 0.0
+        },
+        "estimated_positions": {
+          "count": 141,
+          "correct": 0,
+          "precision": 0.0
+        },
+        "frames_with_ball_label": 745
+      }
+    }
+  },
+  "gap_0": {
+    "confidence": 0.3,
+    "max_jump": 60,
+    "max_gap": 0,
+    "pooled": {
+      "raw": {
+        "recall": 0.286,
+        "precision": 0.67
+      },
+      "tracked": {
+        "recall": 0.285,
+        "precision": 0.712
+      },
+      "detected_positions": {
+        "count": 865,
+        "correct": 616,
+        "precision": 0.712
+      },
+      "estimated_positions": {
+        "count": 0,
+        "correct": 0,
+        "precision": null
+      },
+      "frames_with_ball_label": 2165
+    },
+    "clips": {
+      "SNGS-021": {
+        "raw": {
+          "recall": 0.308,
+          "precision": 0.722
+        },
+        "tracked": {
+          "recall": 0.305,
+          "precision": 0.768
+        },
+        "detected_positions": {
+          "count": 298,
+          "correct": 229,
+          "precision": 0.768
+        },
+        "estimated_positions": {
+          "count": 0,
+          "correct": 0,
+          "precision": null
+        },
+        "frames_with_ball_label": 750
+      },
+      "SNGS-031": {
+        "raw": {
+          "recall": 0.581,
+          "precision": 0.84
+        },
+        "tracked": {
+          "recall": 0.578,
+          "precision": 0.862
+        },
+        "detected_positions": {
+          "count": 449,
+          "correct": 387,
+          "precision": 0.862
+        },
+        "estimated_positions": {
+          "count": 0,
+          "correct": 0,
+          "precision": null
+        },
+        "frames_with_ball_label": 670
+      },
+      "SNGS-041": {
+        "raw": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "tracked": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "detected_positions": {
+          "count": 118,
+          "correct": 0,
+          "precision": 0.0
+        },
+        "estimated_positions": {
+          "count": 0,
+          "correct": 0,
+          "precision": null
+        },
+        "frames_with_ball_label": 745
+      }
+    }
+  },
+  "gap_2": {
+    "confidence": 0.3,
+    "max_jump": 60,
+    "max_gap": 2,
+    "pooled": {
+      "raw": {
+        "recall": 0.286,
+        "precision": 0.67
+      },
+      "tracked": {
+        "recall": 0.297,
+        "precision": 0.693
+      },
+      "detected_positions": {
+        "count": 865,
+        "correct": 616,
+        "precision": 0.712
+      },
+      "estimated_positions": {
+        "count": 63,
+        "correct": 27,
+        "precision": 0.429
+      },
+      "frames_with_ball_label": 2165
+    },
+    "clips": {
+      "SNGS-021": {
+        "raw": {
+          "recall": 0.308,
+          "precision": 0.722
+        },
+        "tracked": {
+          "recall": 0.32,
+          "precision": 0.764
+        },
+        "detected_positions": {
+          "count": 298,
+          "correct": 229,
+          "precision": 0.768
+        },
+        "estimated_positions": {
+          "count": 16,
+          "correct": 11,
+          "precision": 0.688
+        },
+        "frames_with_ball_label": 750
+      },
+      "SNGS-031": {
+        "raw": {
+          "recall": 0.581,
+          "precision": 0.84
+        },
+        "tracked": {
+          "recall": 0.601,
+          "precision": 0.828
+        },
+        "detected_positions": {
+          "count": 449,
+          "correct": 387,
+          "precision": 0.862
+        },
+        "estimated_positions": {
+          "count": 38,
+          "correct": 16,
+          "precision": 0.421
+        },
+        "frames_with_ball_label": 670
+      },
+      "SNGS-041": {
+        "raw": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "tracked": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "detected_positions": {
+          "count": 118,
+          "correct": 0,
+          "precision": 0.0
+        },
+        "estimated_positions": {
+          "count": 9,
+          "correct": 0,
+          "precision": 0.0
+        },
+        "frames_with_ball_label": 745
+      }
+    }
+  },
+  "gap_5": {
+    "confidence": 0.3,
+    "max_jump": 60,
+    "max_gap": 5,
+    "pooled": {
+      "raw": {
+        "recall": 0.286,
+        "precision": 0.67
+      },
+      "tracked": {
+        "recall": 0.315,
+        "precision": 0.65
+      },
+      "detected_positions": {
+        "count": 865,
+        "correct": 616,
+        "precision": 0.712
+      },
+      "estimated_positions": {
+        "count": 183,
+        "correct": 65,
+        "precision": 0.355
+      },
+      "frames_with_ball_label": 2165
+    },
+    "clips": {
+      "SNGS-021": {
+        "raw": {
+          "recall": 0.308,
+          "precision": 0.722
+        },
+        "tracked": {
+          "recall": 0.344,
+          "precision": 0.733
+        },
+        "detected_positions": {
+          "count": 298,
+          "correct": 229,
+          "precision": 0.768
+        },
+        "estimated_positions": {
+          "count": 54,
+          "correct": 29,
+          "precision": 0.537
+        },
+        "frames_with_ball_label": 750
+      },
+      "SNGS-031": {
+        "raw": {
+          "recall": 0.581,
+          "precision": 0.84
+        },
+        "tracked": {
+          "recall": 0.631,
+          "precision": 0.798
+        },
+        "detected_positions": {
+          "count": 449,
+          "correct": 387,
+          "precision": 0.862
+        },
+        "estimated_positions": {
+          "count": 81,
+          "correct": 36,
+          "precision": 0.444
+        },
+        "frames_with_ball_label": 670
+      },
+      "SNGS-041": {
+        "raw": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "tracked": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "detected_positions": {
+          "count": 118,
+          "correct": 0,
+          "precision": 0.0
+        },
+        "estimated_positions": {
+          "count": 48,
+          "correct": 0,
+          "precision": 0.0
+        },
+        "frames_with_ball_label": 745
+      }
+    }
+  },
+  "combined_gap_2": {
+    "confidence": 0.4,
+    "max_jump": 40,
+    "max_gap": 2,
+    "pooled": {
+      "raw": {
+        "recall": 0.28,
+        "precision": 0.715
+      },
+      "tracked": {
+        "recall": 0.294,
+        "precision": 0.747
+      },
+      "detected_positions": {
+        "count": 798,
+        "correct": 604,
+        "precision": 0.757
+      },
+      "estimated_positions": {
+        "count": 55,
+        "correct": 33,
+        "precision": 0.6
+      },
+      "frames_with_ball_label": 2165
+    },
+    "clips": {
+      "SNGS-021": {
+        "raw": {
+          "recall": 0.307,
+          "precision": 0.757
+        },
+        "tracked": {
+          "recall": 0.316,
+          "precision": 0.79
+        },
+        "detected_positions": {
+          "count": 285,
+          "correct": 225,
+          "precision": 0.789
+        },
+        "estimated_positions": {
+          "count": 15,
+          "correct": 12,
+          "precision": 0.8
+        },
+        "frames_with_ball_label": 750
+      },
+      "SNGS-031": {
+        "raw": {
+          "recall": 0.563,
+          "precision": 0.871
+        },
+        "tracked": {
+          "recall": 0.597,
+          "precision": 0.883
+        },
+        "detected_positions": {
+          "count": 421,
+          "correct": 379,
+          "precision": 0.9
+        },
+        "estimated_positions": {
+          "count": 32,
+          "correct": 21,
+          "precision": 0.656
+        },
+        "frames_with_ball_label": 670
+      },
+      "SNGS-041": {
+        "raw": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "tracked": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "detected_positions": {
+          "count": 92,
+          "correct": 0,
+          "precision": 0.0
+        },
+        "estimated_positions": {
+          "count": 8,
+          "correct": 0,
+          "precision": 0.0
+        },
+        "frames_with_ball_label": 745
+      }
+    }
+  },
+  "combined_gap_5": {
+    "confidence": 0.4,
+    "max_jump": 40,
+    "max_gap": 5,
+    "pooled": {
+      "raw": {
+        "recall": 0.28,
+        "precision": 0.715
+      },
+      "tracked": {
+        "recall": 0.311,
+        "precision": 0.711
+      },
+      "detected_positions": {
+        "count": 798,
+        "correct": 604,
+        "precision": 0.757
+      },
+      "estimated_positions": {
+        "count": 148,
+        "correct": 69,
+        "precision": 0.466
+      },
+      "frames_with_ball_label": 2165
+    },
+    "clips": {
+      "SNGS-021": {
+        "raw": {
+          "recall": 0.307,
+          "precision": 0.757
+        },
+        "tracked": {
+          "recall": 0.343,
+          "precision": 0.765
+        },
+        "detected_positions": {
+          "count": 285,
+          "correct": 225,
+          "precision": 0.789
+        },
+        "estimated_positions": {
+          "count": 51,
+          "correct": 32,
+          "precision": 0.627
+        },
+        "frames_with_ball_label": 750
+      },
+      "SNGS-031": {
+        "raw": {
+          "recall": 0.563,
+          "precision": 0.871
+        },
+        "tracked": {
+          "recall": 0.621,
+          "precision": 0.844
+        },
+        "detected_positions": {
+          "count": 421,
+          "correct": 379,
+          "precision": 0.9
+        },
+        "estimated_positions": {
+          "count": 72,
+          "correct": 37,
+          "precision": 0.514
+        },
+        "frames_with_ball_label": 670
+      },
+      "SNGS-041": {
+        "raw": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "tracked": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "detected_positions": {
+          "count": 92,
+          "correct": 0,
+          "precision": 0.0
+        },
+        "estimated_positions": {
+          "count": 25,
+          "correct": 0,
+          "precision": 0.0
+        },
+        "frames_with_ball_label": 745
+      }
+    }
+  },
+  "combined_gap_10": {
+    "confidence": 0.4,
+    "max_jump": 40,
+    "max_gap": 10,
+    "pooled": {
+      "raw": {
+        "recall": 0.28,
+        "precision": 0.715
+      },
+      "tracked": {
+        "recall": 0.321,
+        "precision": 0.647
+      },
+      "detected_positions": {
+        "count": 798,
+        "correct": 604,
+        "precision": 0.757
+      },
+      "estimated_positions": {
+        "count": 275,
+        "correct": 90,
+        "precision": 0.327
+      },
+      "frames_with_ball_label": 2165
+    },
+    "clips": {
+      "SNGS-021": {
+        "raw": {
+          "recall": 0.307,
+          "precision": 0.757
+        },
+        "tracked": {
+          "recall": 0.343,
+          "precision": 0.698
+        },
+        "detected_positions": {
+          "count": 285,
+          "correct": 225,
+          "precision": 0.789
+        },
+        "estimated_positions": {
+          "count": 83,
+          "correct": 32,
+          "precision": 0.386
+        },
+        "frames_with_ball_label": 750
+      },
+      "SNGS-031": {
+        "raw": {
+          "recall": 0.563,
+          "precision": 0.871
+        },
+        "tracked": {
+          "recall": 0.652,
+          "precision": 0.793
+        },
+        "detected_positions": {
+          "count": 421,
+          "correct": 379,
+          "precision": 0.9
+        },
+        "estimated_positions": {
+          "count": 130,
+          "correct": 58,
+          "precision": 0.446
+        },
+        "frames_with_ball_label": 670
+      },
+      "SNGS-041": {
+        "raw": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "tracked": {
+          "recall": 0.0,
+          "precision": 0.0
+        },
+        "detected_positions": {
+          "count": 92,
+          "correct": 0,
+          "precision": 0.0
+        },
+        "estimated_positions": {
+          "count": 62,
+          "correct": 0,
+          "precision": 0.0
+        },
+        "frames_with_ball_label": 745
+      }
+    }
+  },
+  "player_gate_40": {
+    "confidence": 0.3,
+    "max_jump": 40,
+    "max_gap": 10,
+    "pooled": {
+      "raw": {
+        "recall": 0.3,
+        "precision": 0.725
+      },
+      "tracked": {
+        "recall": 0.361,
+        "precision": 0.658
+      },
+      "detected_positions": {
+        "count": 851,
+        "correct": 626,
+        "precision": 0.736
+      },
+      "estimated_positions": {
+        "count": 337,
+        "correct": 156,
+        "precision": 0.463
+      },
+      "frames_with_ball_label": 2165
+    },
+    "clips": {
+      "SNGS-021": {
+        "raw": {
+          "recall": 0.271,
+          "precision": 0.799
+        },
+        "tracked": {
+          "recall": 0.324,
+          "precision": 0.774
+        },
+        "detected_positions": {
+          "count": 243,
+          "correct": 202,
+          "precision": 0.831
+        },
+        "estimated_positions": {
+          "count": 71,
+          "correct": 41,
+          "precision": 0.577
+        },
+        "frames_with_ball_label": 750
+      },
+      "SNGS-031": {
+        "raw": {
+          "recall": 0.437,
+          "precision": 0.675
+        },
+        "tracked": {
+          "recall": 0.466,
+          "precision": 0.58
+        },
+        "detected_positions": {
+          "count": 422,
+          "correct": 279,
+          "precision": 0.661
+        },
+        "estimated_positions": {
+          "count": 116,
+          "correct": 33,
+          "precision": 0.284
+        },
+        "frames_with_ball_label": 670
+      },
+      "SNGS-041": {
+        "raw": {
+          "recall": 0.207,
+          "precision": 0.74
+        },
+        "tracked": {
+          "recall": 0.305,
+          "precision": 0.676
+        },
+        "detected_positions": {
+          "count": 186,
+          "correct": 145,
+          "precision": 0.78
+        },
+        "estimated_positions": {
+          "count": 150,
+          "correct": 82,
+          "precision": 0.547
+        },
+        "frames_with_ball_label": 745
+      }
+    }
+  },
+  "both_gate_40": {
+    "confidence": 0.3,
+    "max_jump": 40,
+    "max_gap": 10,
+    "pooled": {
+      "raw": {
+        "recall": 0.357,
+        "precision": 0.664
+      },
+      "tracked": {
+        "recall": 0.407,
+        "precision": 0.619
+      },
+      "detected_positions": {
+        "count": 1008,
+        "correct": 741,
+        "precision": 0.735
+      },
+      "estimated_positions": {
+        "count": 416,
+        "correct": 140,
+        "precision": 0.337
+      },
+      "frames_with_ball_label": 2165
+    },
+    "clips": {
+      "SNGS-021": {
+        "raw": {
+          "recall": 0.317,
+          "precision": 0.715
+        },
+        "tracked": {
+          "recall": 0.356,
+          "precision": 0.666
+        },
+        "detected_positions": {
+          "count": 307,
+          "correct": 238,
+          "precision": 0.775
+        },
+        "estimated_positions": {
+          "count": 94,
+          "correct": 29,
+          "precision": 0.309
+        },
+        "frames_with_ball_label": 750
+      },
+      "SNGS-031": {
+        "raw": {
+          "recall": 0.587,
+          "precision": 0.766
+        },
+        "tracked": {
+          "recall": 0.622,
+          "precision": 0.714
+        },
+        "detected_positions": {
+          "count": 478,
+          "correct": 377,
+          "precision": 0.789
+        },
+        "estimated_positions": {
+          "count": 106,
+          "correct": 40,
+          "precision": 0.377
+        },
+        "frames_with_ball_label": 670
+      },
+      "SNGS-041": {
+        "raw": {
+          "recall": 0.189,
+          "precision": 0.446
+        },
+        "tracked": {
+          "recall": 0.264,
+          "precision": 0.449
+        },
+        "detected_positions": {
+          "count": 223,
+          "correct": 126,
+          "precision": 0.565
+        },
+        "estimated_positions": {
+          "count": 216,
+          "correct": 71,
+          "precision": 0.329
+        },
+        "frames_with_ball_label": 745
+      }
+    }
+  }
+}

@@ -37,6 +37,20 @@ Copy `backend/.env.example` to `backend/.env` (gitignored) and fill in:
 Get-Content .env | ForEach-Object { $k, $v = $_ -split '=', 2; Set-Item "env:$k" $v }
 ```
 
+## Phase 2 vision assets
+
+From `backend/` in `soccerpy311`, the local pipeline expects the three football YOLO weights in `models/`. With the optional PnLCalib checkout and both weights present it uses the validated camera model automatically. To reproduce the checkout used in validation, run the following from `backend/` on a fresh machine.
+
+```powershell
+git clone https://github.com/mguti97/PnLCalib.git models/PnLCalib
+git -C models/PnLCalib checkout 42088864170f75ea02e76d20e9a9a1db59edb3e3
+python -m pip install shapely==2.0.7
+curl.exe --fail --location --output models/SV_kp https://github.com/mguti97/PnLCalib/releases/download/v1.0.0/SV_kp
+curl.exe --fail --location --output models/SV_lines https://github.com/mguti97/PnLCalib/releases/download/v1.0.0/SV_lines
+```
+
+The releases total roughly 506 MB. See the model licence and attribution in [the upstream release](https://github.com/mguti97/PnLCalib#weights). In a restricted Windows shell, set `$env:NUMBA_CACHE_DIR="$PWD/runs/numba-cache"` so team classification can create its compilation cache. The optional tracking evaluator uses `trackeval==1.3.0` with the existing NumPy/SciPy environment.
+
 ## Frontend
 
 ```powershell
