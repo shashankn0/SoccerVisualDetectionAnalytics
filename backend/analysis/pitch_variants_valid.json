@@ -1,0 +1,202 @@
+{
+  "baseline": {
+    "frames_mapped": 0.967,
+    "frames": 2250,
+    "median_m": 8.69,
+    "p90_m": 33.27,
+    "within_1m": 0.025,
+    "within_2m": 0.077,
+    "n": 33465,
+    "by_state": {
+      "measured": {
+        "median_m": 8.6,
+        "p90_m": 27.98,
+        "within_1m": 0.025,
+        "within_2m": 0.078,
+        "n": 32681
+      },
+      "held": {
+        "median_m": 15.48,
+        "p90_m": 99.96,
+        "within_1m": 0.0,
+        "within_2m": 0.017,
+        "n": 784
+      }
+    }
+  },
+  "confidence_order": {
+    "frames_mapped": 0.967,
+    "frames": 2250,
+    "median_m": 10.29,
+    "p90_m": 46.34,
+    "within_1m": 0.016,
+    "within_2m": 0.061,
+    "n": 33465,
+    "by_state": {
+      "measured": {
+        "median_m": 10.22,
+        "p90_m": 43.63,
+        "within_1m": 0.016,
+        "within_2m": 0.062,
+        "n": 32681
+      },
+      "held": {
+        "median_m": 15.54,
+        "p90_m": 63.95,
+        "within_1m": 0.0,
+        "within_2m": 0.011,
+        "n": 784
+      }
+    }
+  },
+  "confidence_weighted": {
+    "frames_mapped": 0.967,
+    "frames": 2250,
+    "median_m": 9.23,
+    "p90_m": 35.85,
+    "within_1m": 0.02,
+    "within_2m": 0.068,
+    "n": 33465,
+    "by_state": {
+      "measured": {
+        "median_m": 9.13,
+        "p90_m": 33.27,
+        "within_1m": 0.021,
+        "within_2m": 0.07,
+        "n": 32651
+      },
+      "held": {
+        "median_m": 15.62,
+        "p90_m": 65.33,
+        "within_1m": 0.0,
+        "within_2m": 0.011,
+        "n": 814
+      }
+    }
+  },
+  "six_inliers": {
+    "frames_mapped": 0.896,
+    "frames": 2250,
+    "median_m": 8.22,
+    "p90_m": 22.71,
+    "within_1m": 0.028,
+    "within_2m": 0.084,
+    "n": 31171,
+    "by_state": {
+      "measured": {
+        "median_m": 8.07,
+        "p90_m": 21.39,
+        "within_1m": 0.027,
+        "within_2m": 0.082,
+        "n": 28066
+      },
+      "held": {
+        "median_m": 9.86,
+        "p90_m": 61.02,
+        "within_1m": 0.035,
+        "within_2m": 0.102,
+        "n": 3105
+      }
+    }
+  },
+  "corner_gate": {
+    "frames_mapped": 0.247,
+    "frames": 2250,
+    "median_m": 8.71,
+    "p90_m": 66.57,
+    "within_1m": 0.018,
+    "within_2m": 0.056,
+    "n": 8421,
+    "by_state": {
+      "measured": {
+        "median_m": 7.77,
+        "p90_m": 64.76,
+        "within_1m": 0.021,
+        "within_2m": 0.079,
+        "n": 4770
+      },
+      "held": {
+        "median_m": 11.29,
+        "p90_m": 71.0,
+        "within_1m": 0.015,
+        "within_2m": 0.025,
+        "n": 3651
+      }
+    }
+  },
+  "smooth": {
+    "frames_mapped": 0.967,
+    "frames": 2250,
+    "median_m": 8.74,
+    "p90_m": 33.22,
+    "within_1m": 0.023,
+    "within_2m": 0.076,
+    "n": 33465,
+    "by_state": {
+      "measured": {
+        "median_m": 8.66,
+        "p90_m": 27.86,
+        "within_1m": 0.023,
+        "within_2m": 0.077,
+        "n": 32681
+      },
+      "held": {
+        "median_m": 15.28,
+        "p90_m": 102.4,
+        "within_1m": 0.0,
+        "within_2m": 0.013,
+        "n": 784
+      }
+    }
+  },
+  "square": {
+    "frames_mapped": 0.994,
+    "frames": 2250,
+    "median_m": 6.39,
+    "p90_m": 19.51,
+    "within_1m": 0.023,
+    "within_2m": 0.08,
+    "n": 34359,
+    "by_state": {
+      "measured": {
+        "median_m": 6.27,
+        "p90_m": 18.48,
+        "within_1m": 0.023,
+        "within_2m": 0.08,
+        "n": 32864
+      },
+      "held": {
+        "median_m": 13.75,
+        "p90_m": 68.87,
+        "within_1m": 0.027,
+        "within_2m": 0.081,
+        "n": 1495
+      }
+    }
+  },
+  "square_arc_geometry": {
+    "frames_mapped": 0.994,
+    "frames": 2250,
+    "median_m": 5.77,
+    "p90_m": 16.83,
+    "within_1m": 0.026,
+    "within_2m": 0.081,
+    "n": 34359,
+    "by_state": {
+      "measured": {
+        "median_m": 5.74,
+        "p90_m": 16.13,
+        "within_1m": 0.024,
+        "within_2m": 0.08,
+        "n": 32977
+      },
+      "held": {
+        "median_m": 7.53,
+        "p90_m": 69.39,
+        "within_1m": 0.059,
+        "within_2m": 0.126,
+        "n": 1382
+      }
+    }
+  }
+}

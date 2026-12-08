@@ -28,7 +28,7 @@ def estimate_homography(image_points, pitch_points, ransac_threshold=2.0):
 
     method = cv2.RANSAC if len(source) > 4 else 0
     matrix, mask = cv2.findHomography(source, target, method, ransac_threshold)
-    if matrix is None or not np.isfinite(matrix).all():
+    if matrix is None or not np.isfinite(matrix).all() or np.linalg.matrix_rank(matrix) < 3:
         raise ValueError("OpenCV could not estimate a valid homography")
 
     projected = transform_points(matrix, source)
