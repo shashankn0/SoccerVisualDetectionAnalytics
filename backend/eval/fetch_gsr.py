@@ -1,10 +1,8 @@
-"""Download selected sequences of SoccerNet Game State Reconstruction (SN-GSR-2025, GPL-3.0)
-without fetching the 9-11 GB split zips: the zip index and chosen members are read with HTTP
-range requests.
-
-    python eval/fetch_gsr.py --split test --list
-    python eval/fetch_gsr.py --split test --sequences SNGS-116 SNGS-117 --stride 5
+"""Fetch chosen SN-GSR clips by HTTP range: full split zips are 9-11 GB
+GPL-3.0; python eval/fetch_gsr.py --split test --list shows clips
+Download: add --sequences SNGS-116 --stride 5
 """
+
 from __future__ import annotations
 
 import argparse
@@ -16,10 +14,11 @@ import requests
 
 BASE = "https://huggingface.co/datasets/SoccerNet/SN-GSR-2025/resolve/main/{split}.zip"
 OUT = Path(__file__).resolve().parent.parent / "datasets" / "sn-gsr"
+MAX_MEMBER_BYTES = 200 * 1024 * 1024
 
 
 class HttpFile(io.RawIOBase):
-    """Read-only, seekable file over HTTP range requests, enough for zipfile."""
+    """Seekable read-only file backed by HTTP range requests"""
 
     def __init__(self, url):
         self.session = requests.Session()
@@ -52,6 +51,15 @@ class HttpFile(io.RawIOBase):
         return len(data)
 
 
+def write_member(zf, member, target):
+    if member.file_size > MAX_MEMBER_BYTES:
+        raise ValueError(f"zip member exceeds {MAX_MEMBER_BYTES} bytes: {member.filename} ({member.file_size})")
+    if target.exists() and target.stat().st_size == member.file_size:
+        return
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(zf.read(member))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", default="test", choices=["train", "valid", "test"])
@@ -60,10 +68,10 @@ def main():
     ap.add_argument("--stride", type=int, default=1, help="keep every Nth frame")
     args = ap.parse_args()
 
-    # one big buffered reader keeps the number of range requests low
+    # Buffer reads to reduce the number of HTTP range requests
     zf = zipfile.ZipFile(io.BufferedReader(HttpFile(BASE.format(split=args.split)), buffer_size=4 * 2**20))
     members = zf.infolist()
-    seqs = sorted({m.filename.split("/")[0] for m in members})
+    seqs = sorted({m.filename.split("/")[0] for m in members if m.filename.startswith("SNGS-")})
     if args.list:
         print(f"{args.split}: {len(seqs)} sequences:", " ".join(seqs))
         return
@@ -78,11 +86,8 @@ def main():
                 continue
             target = (OUT / args.split / Path(*parts)).resolve()
             if not target.is_relative_to((OUT / args.split).resolve()):
-                continue  # downloaded archive: never write outside the dataset folder (../ or drive letters)
-            if target.exists() and target.stat().st_size == m.file_size:
-                continue
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(zf.read(m))
+                continue  # Block ../ and drive letters: the archive is downloaded
+            write_member(zf, m, target)
         print("fetched", seq)
 
 

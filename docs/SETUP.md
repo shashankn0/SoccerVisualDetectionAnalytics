@@ -1,45 +1,35 @@
 # Setup
 
-Verified on Windows 11, Miniconda 26.7, NVIDIA RTX 3050 (driver 577, CUDA 12.9), Node 24.
+Tested on Windows 11 with Python 3.11, Node 24 and an RTX 3050. `vision.py` needs an NVIDIA GPU with
+driver 560 or newer.
 
-## Backend environment (`soccerpy311`)
+## Python
 
-Run from `backend/`:
+From `backend/`:
 
 ```powershell
 conda create -y -n soccerpy311 --override-channels -c conda-forge python=3.11 pip
-conda run -n soccerpy311 python -m pip install --extra-index-url https://download.pytorch.org/whl/cu126 torch==2.14.1+cu126 torchvision==0.29.1+cu126 -r requirements.txt
+conda activate soccerpy311
+python -m pip install --extra-index-url https://download.pytorch.org/whl/cu126 torch==2.14.1+cu126 torchvision==0.29.1+cu126 -r requirements.txt
+python -c "import torch; print(torch.cuda.is_available())"
 ```
 
-Check the GPU is visible:
+The last command should print `True`.
 
-```powershell
-conda run -n soccerpy311 python -c "import torch; print(torch.cuda.is_available())"
-```
+## Model files
 
-- `--override-channels -c conda-forge` avoids Anaconda's `defaults` channel, which now requires accepting its Terms of Service. `conda env create -f environment.yml` describes the same environment but fails on this machine because the user conda config lists `defaults`.
-- The `cu126` wheels need NVIDIA driver 560 or newer. Without an NVIDIA GPU, drop the `--extra-index-url` and the two pinned `torch*` packages; pip then installs the CPU build.
-- `pytesseract` (used by `jersey_number_detector.py`) also needs the Tesseract binary on PATH. Nothing in the tested paths uses it.
+Put the three YOLO files in `backend/models/`. The download links are in `examples/soccer/setup.sh` in
+[roboflow/sports](https://github.com/roboflow/sports). You do not need a Roboflow account.
 
-## Configuration
+The SHA-256 values let you check that you have the same files I used (`Get-FileHash models/football-ball-detection.pt`).
 
-Copy `backend/.env.example` to `backend/.env` (gitignored) and fill in:
+| File | SHA-256 |
+| --- | --- |
+| `football-ball-detection.pt` | `678fbad05134f19c5094cb8d273812ec9c6691228180d46832551ecf99ed2912` |
+| `football-pitch-detection.pt` | `28f68f7c4056d6d9b137efd2e7ab5f3c494039380c63831649126ced25628b36` |
+| `football-player-detection.pt` | `75b09c377fbf9d0791d23f6cfb689f5aed6eaa43a6818bd1fb884cf7507fffaf` |
 
-| Variable | Used by | Notes |
-|---|---|---|
-| `DATABASE_URL` | `unified_soccer_api.py` | `sqlite:///./soccer_analytics.db` works with no server. The code default is MySQL and needs a running MySQL. |
-| `ROBOFLOW_API_KEY` | `process_video_roboflow.py`, `download_roboflow_model.py`, `check_roboflow_*.py`, notebooks | Hosted inference uses Roboflow credits. |
-| `SOCCER_API_KEY`, `SOCCER_API_BASE_URL` | live event polling (`api_client.py`) | football-data.org by default. Untested. |
-
-`unified_soccer_api.py` and the notebooks load `.env` automatically. The Roboflow scripts read only the process environment, so load it first in PowerShell:
-
-```powershell
-Get-Content .env | ForEach-Object { $k, $v = $_ -split '=', 2; Set-Item "env:$k" $v }
-```
-
-## Phase 2 vision assets
-
-From `backend/` in `soccerpy311`, the local pipeline expects the three football YOLO weights in `models/`. With the optional PnLCalib checkout and both weights present it uses the validated camera model automatically. To reproduce the checkout used in validation, run the following from `backend/` on a fresh machine.
+PnLCalib is optional, but the results in the README depend on it. The download is about 506 MB:
 
 ```powershell
 git clone https://github.com/mguti97/PnLCalib.git models/PnLCalib
@@ -49,14 +39,42 @@ curl.exe --fail --location --output models/SV_kp https://github.com/mguti97/PnLC
 curl.exe --fail --location --output models/SV_lines https://github.com/mguti97/PnLCalib/releases/download/v1.0.0/SV_lines
 ```
 
-The releases total roughly 506 MB. See the model licence and attribution in [the upstream release](https://github.com/mguti97/PnLCalib#weights). In a restricted Windows shell, set `$env:NUMBA_CACHE_DIR="$PWD/runs/numba-cache"` so team classification can create its compilation cache. The optional tracking evaluator uses `trackeval==1.3.0` with the existing NumPy/SciPy environment.
+Licenses: the YOLO weights are AGPL-3.0, the PnLCalib code is GPL-2.0 or later, and its weights are
+CC BY 4.0.
 
-## Frontend
+## Settings
+
+Copy `backend/.env.example` to `backend/.env`. Every value is optional:
+
+- `DATABASE_URL`: defaults to a local SQLite file. Delete a `soccer_analytics.db` made before
+  December 29, 2026, because the event table changed.
+- `SOCCER_API_KEY`: a football-data.org key for following live matches. The free plan only has delayed scores.
+  Goals, cards and substitutions need a plan with [deep data](https://www.football-data.org/pricing).
+
+For the fan app, `frontend/.env.local` can hold `GEMINI_API_KEY` and `GAME_STATE_URL`, for example
+`http://127.0.0.1:8000/game-state?match_id=1&home_team=Arsenal`. `home_team` only matters for
+events you add yourself, and has to match their team name exactly.
+
+To follow a live match, start the API and tell it which football-data.org match to read:
 
 ```powershell
-cd frontend
-npm install
-npm run build
+Invoke-RestMethod -Method Post "http://127.0.0.1:8000/polling/start?match_id=330299"
 ```
 
-`npm run dev` serves on port 3000. The Pit Stop Predictor needs `GEMINI_API_KEY` in `frontend/.env.local`. Vite inlines that key into the browser bundle (see `vite.config.ts`), which Phase 3 must fix before the app is shared.
+## Match data
+
+`premier_league_predictions.py` reads `season-2122.csv` to `season-2526.csv` from
+`backend/data/premier_league/`. They come from the
+[DataHub Premier League dataset](https://datahub.io/football/english-premier-league) (public domain).
+
+## Evaluation data
+
+To score the pipeline yourself, download the labelled validation clips from SoccerNet and run both
+scripts:
+
+```powershell
+python eval/fetch_gsr.py --split valid --sequences SNGS-021 SNGS-031 SNGS-041
+python eval/evaluate.py --split valid
+python -m pip install trackeval==1.3.0
+python -m eval.tracking
+```

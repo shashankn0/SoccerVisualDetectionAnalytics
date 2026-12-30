@@ -1,40 +1,62 @@
-# Soccer Visual Detection Analytics (master repo)
+# Soccer Visual Detection Analytics
 
-One repo for the whole product:
+This project turns broadcast soccer video into player and ball positions on a pitch map. It also has
+a match event API, a fan app that reads from it, and a small model that predicts Premier League
+results.
 
-- **`backend/`** – Python. Computer vision on match footage (YOLO person detection, ByteTrack, jersey-colour teams, frame-0 homography to a 105x68 m pitch), a Premier League match-outcome model, event storage, and two HTTP servers.
-- **`frontend/`** – React + Vite fan app, imported from [ClutchQ](https://github.com/srikarvangala02/ClutchQ) (commit `2df07a1`). Stadium map, wait times, rewards and the Gemini "Pit Stop Predictor". Its game state is still simulated (random) and not connected to the backend.
-- **`docs/`** – [SETUP.md](docs/SETUP.md) (environment and keys), [ARCHITECTURE.md](docs/ARCHITECTURE.md) (file map, roadmap), [PROGRESS.md](docs/PROGRESS.md) (phase reports), `pipeline/` (vision plan).
+## How it works
 
-## Run
+`backend/vision.py` runs each video through these steps:
 
-Set up the `soccerpy311` conda env and `backend/.env` first: see [docs/SETUP.md](docs/SETUP.md). Every command below was run on 2026-11-28 from `backend/` with that env active (`conda activate soccerpy311`).
+1. YOLO finds the players, goalkeepers, referees and ball in every frame.
+2. BoT-SORT follows each person between frames. IDs start over when the camera cuts.
+3. Shirt color splits the players into two teams.
+4. PnLCalib works out the camera position from the pitch lines, which gives each player a position in
+   meters.
+
+It writes a CSV of positions and a video with the detections, a top-down map and a Voronoi view of
+the space each team controls.
+
+## Results
+
+I scored the pipeline once on six SoccerNet clips (4,500 frames) that I did not use for tuning.
+
+| Step | Result |
+| --- | --- |
+| Pitch position | 0.80 m median error, with 94.2% of frames mapped |
+| Tracking | 0.452 on HOTA, a 0 to 1 tracking score. ByteTrack got 0.366 |
+| Teams | 96.7% of player crops correct |
+| Ball | 75.4% of the positions it reports are right, and it finds 35.2% of the labelled balls |
+
+The ball is the weak spot: it is found in about a third of the frames, which is too few to estimate
+possession. The match model picks 45.8% of results correctly, against 42.6% for always picking the
+home team, and it never predicts a draw.
+
+[docs/RESULTS.md](docs/RESULTS.md) has the sample sizes and what I tried along the way.
+
+## Run it
+
+[docs/SETUP.md](docs/SETUP.md) covers the Python environment and model files. From `backend/`:
 
 ```powershell
-cd backend
-python -m unittest test_homography test_premier_league_predictions   # 5 tests
-python premier_league_predictions.py   # writes analysis/premier_league_*
-python homography_demo.py              # frame-0 bird's-eye view -> analysis/homography_frame_0000.*
-python process_video.py                # default uploads/videoplaybacktest.mp4 -> processed_videos/*_detected_*.mp4 (~2 min on GPU)
-python server.py                       # http://localhost:8082: upload a video, process_video.py runs in the background
-python unified_soccer_api.py           # http://localhost:8000/docs, needs DATABASE_URL in .env (SQLite works)
+python vision.py match.mp4              # results go to processed_videos/
+python api.py                           # http://127.0.0.1:8000/docs
+python premier_league_predictions.py
+python -m unittest discover -s tests -t .
 ```
 
-Known limits: `/analyze_video` on the API returns 0 detections because `models/player.pt`, `ball.pt` and `field.pt` don't exist yet. The game page on :8082 shows the oldest processed video, not the newest.
-
-Roboflow hosted model check (uses Roboflow credits; load `.env` first as shown in SETUP.md):
+From `frontend/`:
 
 ```powershell
-python check_roboflow_api.py
-```
-
-Frontend:
-
-```powershell
-cd frontend
 npm install
-npm run build
-npm run dev                            # http://localhost:3000
+npm run dev                             # http://localhost:3000
 ```
 
-The app renders only when `GEMINI_API_KEY` is set in `frontend/.env.local`. Without it, the page is blank. Vite copies that key into the browser bundle, so don't deploy it until Phase 3 moves Gemini calls to the backend.
+The API has no login, so it only accepts connections from your own computer. The fan app uses mock
+vendors and wait times, and makes up match events unless `GAME_STATE_URL` points at the API.
+
+## Credits
+
+The fan app started from [ClutchQ](https://github.com/srikarvangala02/ClutchQ). The YOLO weights come
+from [roboflow/sports](https://github.com/roboflow/sports), pitch calibration from
+[PnLCalib](https://github.com/mguti97/PnLCalib), and the labelled clips from SoccerNet-GSR.

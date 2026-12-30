@@ -38,7 +38,7 @@
    }
   }
  },
- "teams": {
+ "teams_whole_clip": {
   "jersey_colour": {
    "per_detection": 0.847,
    "per_track_majority": 0.918,
@@ -54,22 +54,22 @@
  },
  "ball": {
   "raw": {
-   "recall": 0.357,
-   "precision": 0.664
+   "recall": 0.417,
+   "precision": 0.662
   },
   "tracked": {
-   "recall": 0.407,
-   "precision": 0.619
+   "recall": 0.434,
+   "precision": 0.815
   },
   "detected_positions": {
-   "count": 1008,
-   "correct": 741,
-   "precision": 0.735
+   "count": 1022,
+   "correct": 839,
+   "precision": 0.821
   },
   "estimated_positions": {
-   "count": 416,
-   "correct": 140,
-   "precision": 0.337
+   "count": 132,
+   "correct": 101,
+   "precision": 0.765
   },
   "frames_with_ball_label": 2165
  },
@@ -115,20 +115,6 @@
      "within_2m": 0.79,
      "n": 30542
     }
-   }
-  }
- },
- "pitch_candidates": {
-  "4014bb3e91d00bd5ca07fe332171a6cc9aec6b643ff25c22d2d419b78697225d": {
-   "no_hold": {
-    "frames_mapped": 0.0,
-    "frames": 2250,
-    "by_state": {}
-   },
-   "hold_0.5s": {
-    "frames_mapped": 0.0,
-    "frames": 2250,
-    "by_state": {}
    }
   }
  },
@@ -185,5 +171,97 @@
    "7ea78fa76aaf94976a8eca428d6e3c59697a93430cba1a4603e20284b61f5113",
    "d72f4ed71734a2e3df9fa084f666e9b8adaef21bf69bac8952d6d3f970ff7455"
   ]
+ },
+ "teams": {
+  "fit_frames_per_clip": 100,
+  "score_stride": 5,
+  "clips": {
+   "SNGS-021": {
+    "fit_crops": 1500,
+    "score_frames": 130,
+    "hsv": {
+     "per_detection": 0.9530277306168647,
+     "per_track_majority": 1.0,
+     "correct": 1684,
+     "n": 1767,
+     "tracks_correct": 20,
+     "tracks": 20,
+     "unassigned": 34
+    },
+    "siglip": {
+     "per_detection": 0.6321448783248443,
+     "per_track_majority": 0.65,
+     "correct": 1117,
+     "n": 1767,
+     "tracks_correct": 13,
+     "tracks": 20,
+     "unassigned": 0
+    }
+   },
+   "SNGS-031": {
+    "fit_crops": 1282,
+    "score_frames": 130,
+    "hsv": {
+     "per_detection": 0.9486866218692731,
+     "per_track_majority": 1.0,
+     "correct": 1553,
+     "n": 1637,
+     "tracks_correct": 21,
+     "tracks": 21,
+     "unassigned": 27
+    },
+    "siglip": {
+     "per_detection": 0.9132559560171044,
+     "per_track_majority": 1.0,
+     "correct": 1495,
+     "n": 1637,
+     "tracks_correct": 21,
+     "tracks": 21,
+     "unassigned": 0
+    }
+   },
+   "SNGS-041": {
+    "fit_crops": 828,
+    "score_frames": 130,
+    "hsv": {
+     "per_detection": 0.9733984799131379,
+     "per_track_majority": 1.0,
+     "correct": 1793,
+     "n": 1842,
+     "tracks_correct": 20,
+     "tracks": 20,
+     "unassigned": 30
+    },
+    "siglip": {
+     "per_detection": 0.9858849077090119,
+     "per_track_majority": 1.0,
+     "correct": 1816,
+     "n": 1842,
+     "tracks_correct": 20,
+     "tracks": 20,
+     "unassigned": 0
+    }
+   }
+  },
+  "pooled": {
+   "hsv": {
+    "per_detection": 0.9588257720167747,
+    "per_track_majority": 1.0,
+    "correct": 5030,
+    "n": 5246,
+    "tracks_correct": 61,
+    "tracks": 61,
+    "unassigned": 91
+   },
+   "siglip": {
+    "per_detection": 0.8440716736561189,
+    "per_track_majority": 0.8852459016393442,
+    "correct": 4428,
+    "n": 5246,
+    "tracks_correct": 54,
+    "tracks": 61,
+    "unassigned": 0
+   }
+  }
  }
 }

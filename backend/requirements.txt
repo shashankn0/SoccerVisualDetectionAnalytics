@@ -1,27 +1,18 @@
-# Core ML/Computer Vision Libraries
-# NOTE: For conda environment 'soccerpy311' (Python 3.11.14)
-# These are already installed via conda/pip in your environment
+# Computer vision (conda env soccerpy311, Python 3.11; see docs/SETUP.md)
 ultralytics>=8.3.0
 torch>=2.9.0
 torchvision>=0.24.0
 opencv-python>=4.12.0
 
-# Web Framework (install these in your conda environment)
+# Web API
 fastapi>=0.121.0
 uvicorn[standard]>=0.38.0
 python-multipart>=0.0.20
 
-# Data Processing
-pandas>=2.0.0
+# Data
 numpy>=2.2.0
 
-# Visualization
-matplotlib>=3.7.0
-seaborn>=0.12.0
-plotly>=5.15.0
-
-# OCR and Text Processing
-pytesseract>=0.3.10
+# Images
 Pillow>=12.0.0
 
 # Database and API
@@ -31,24 +22,19 @@ cryptography>=41.0.0
 requests>=2.31.0
 python-dotenv>=1.0.0
 pydantic>=2.12.0
-pydantic-settings>=2.1.0
 starlette>=0.49.0
 
-# Dataset Management
-roboflow>=1.1.0
+# Config
 PyYAML>=6.0.0
 
-# Optional but recommended
-tqdm>=4.65.0
+# Clustering
 scikit-learn>=1.3.0
 
-
-# Phase 2 vision pipeline
+# Vision pipeline: tracking and team assignment
 supervision>=0.25.0
 lap>=0.5.12
 transformers>=4.45.0
 sentencepiece>=0.2.0
 protobuf>=5.0.0
 umap-learn>=0.5.6
-gdown>=5.2.0
 sports @ git+https://github.com/roboflow/sports.git@e93359011b2b968a5ef0465613bf6a34f098c885

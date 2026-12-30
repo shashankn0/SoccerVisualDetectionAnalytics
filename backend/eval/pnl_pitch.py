@@ -1,13 +1,12 @@
-"""Benchmark the official PnLCalib single-view models. Run from backend: python -m eval.pnl_pitch
-
-Local checkout: models/PnLCalib at 42088864170f75ea02e76d20e9a9a1db59edb3e3.
-Place the v1.0.0 SV_kp and SV_lines release files in models/. See docs/PROGRESS.md for sources.
+"""Benchmark PnLCalib with python -m eval.pnl_pitch
+See docs/SETUP.md for the pinned revision and weights
 """
+
 import argparse
-from collections import Counter
-from hashlib import file_digest
 import json
 import subprocess
+from collections import Counter
+from hashlib import file_digest
 from time import perf_counter
 
 import cv2
@@ -18,7 +17,9 @@ from pnl_calibration import SOURCE, WEIGHTS, load_calibrator
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stride", type=int, default=1, help="run the camera model every N frames and score every frame")
+    parser.add_argument(
+        "--stride", type=int, default=1, help="run the camera model every N frames and score every frame"
+    )
     stride = parser.parse_args().stride
     if stride < 1:
         parser.error("--stride must be positive")
@@ -62,13 +63,23 @@ def benchmark(split, seqs, stride):
             if (i // stride + 1) % 25 == 0:
                 print(f"{seq} frame {i + 1}/{len(frames)}, {elapsed:.1f}s inference", flush=True)
         sequences.append((frames, matrices))
-        clips[seq] = {"numeric_exceptions": dict(skipped), "frames": len(frames),
-                      "inferences": len(range(0, len(frames), stride)), "inference_seconds": round(elapsed, 2),
-                      "with_hold": evaluate.score_pitch([sequences[-1]], evaluate.vision.HOLD_FRAMES)}
+        clips[seq] = {
+            "numeric_exceptions": dict(skipped),
+            "frames": len(frames),
+            "inferences": len(range(0, len(frames), stride)),
+            "inference_seconds": round(elapsed, 2),
+            "with_hold": evaluate.score_pitch([sequences[-1]], evaluate.vision.HOLD_FRAMES),
+        }
         print(seq, clips[seq], flush=True)
-    return {"split": split, "stride": stride, "revision": rev, "weight_sha256": hashes, "clips": clips,
-            "no_hold": evaluate.score_pitch(sequences, 0),
-            "hold_0.5s": evaluate.score_pitch(sequences, evaluate.vision.HOLD_FRAMES)}
+    return {
+        "split": split,
+        "stride": stride,
+        "revision": rev,
+        "weight_sha256": hashes,
+        "clips": clips,
+        "no_hold": evaluate.score_pitch(sequences, 0),
+        "hold_0.5s": evaluate.score_pitch(sequences, evaluate.vision.HOLD_FRAMES),
+    }
 
 
 if __name__ == "__main__":

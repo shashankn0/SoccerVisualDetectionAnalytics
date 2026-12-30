@@ -1,13 +1,14 @@
-"""Single-view pitch registration with the locally installed PnLCalib release."""
+"""Register a pitch with the locally installed PnLCalib release"""
+
 import importlib.util
-from pathlib import Path
 import sys
+from pathlib import Path
 
 import cv2
 import numpy as np
 import torch
-from torchvision.transforms import Resize
 import yaml
+from torchvision.transforms import Resize
 
 MODELS = Path(__file__).resolve().parent / "models"
 SOURCE = MODELS / "PnLCalib"
@@ -20,7 +21,7 @@ def available():
 
 
 def ground_inverse(projection):
-    # The ground plane Z=0 removes the third column of the world-to-image projection.
+    # Setting Z=0 drops the third column of the world-to-image projection
     ground = np.asarray(projection, dtype=float)[:, [0, 1, 3]]
     if not np.isfinite(ground).all() or np.linalg.matrix_rank(ground) < 3:
         return None
@@ -38,8 +39,10 @@ def load_calibrator():
     upstream.device = "cuda:0" if torch.cuda.is_available() else "cpu"
     upstream.transform2 = Resize((540, 960))
     networks = []
-    for weight, config, build in ((WEIGHTS[0], "hrnetv2_w48.yaml", upstream.get_cls_net),
-                                  (WEIGHTS[1], "hrnetv2_w48_l.yaml", upstream.get_cls_net_l)):
+    for weight, config, build in (
+        (WEIGHTS[0], "hrnetv2_w48.yaml", upstream.get_cls_net),
+        (WEIGHTS[1], "hrnetv2_w48_l.yaml", upstream.get_cls_net_l),
+    ):
         net = build(yaml.safe_load((SOURCE / "config" / config).read_text()))
         net.load_state_dict(torch.load(weight, weights_only=True, map_location="cpu"))
         networks.append(net.to(upstream.device).eval())

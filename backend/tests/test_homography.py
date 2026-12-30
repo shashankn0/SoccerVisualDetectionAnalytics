@@ -3,7 +3,7 @@ import unittest
 import cv2
 import numpy as np
 
-from homography import bbox_anchor, estimate_homography, transform_points
+from homography import estimate_homography, transform_points
 
 
 class HomographyTests(unittest.TestCase):
@@ -21,10 +21,6 @@ class HomographyTests(unittest.TestCase):
         projected = transform_points(actual, image_points)
         self.assertTrue(np.allclose(projected, pitch_points, atol=1e-5))
         self.assertLess(metrics["rmse_m"], 1e-5)
-
-    def test_uses_player_feet_and_ball_center(self):
-        self.assertEqual(bbox_anchor([10, 20, 30, 80], "player"), (20.0, 80.0))
-        self.assertEqual(bbox_anchor([10, 20, 30, 40], "ball"), (20.0, 30.0))
 
     def test_rejects_collinear_points(self):
         points = [[0, 0], [1, 0], [2, 0], [3, 0]]

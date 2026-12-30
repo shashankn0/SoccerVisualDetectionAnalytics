@@ -61,5 +61,38 @@
       "IDF1": 0.6055,
       "IDSW": 237
     }
+  },
+  "botsort_cut_safe": {
+    "clips": {
+      "SNGS-021": {
+        "gt_positions": 11926,
+        "tracked_positions": 11498,
+        "hard_cut_frames": [],
+        "HOTA": 0.5388,
+        "IDF1": 0.6285,
+        "IDSW": 88
+      },
+      "SNGS-031": {
+        "gt_positions": 11230,
+        "tracked_positions": 10595,
+        "hard_cut_frames": [],
+        "HOTA": 0.3868,
+        "IDF1": 0.4305,
+        "IDSW": 109
+      },
+      "SNGS-041": {
+        "gt_positions": 11442,
+        "tracked_positions": 11162,
+        "hard_cut_frames": [],
+        "HOTA": 0.5903,
+        "IDF1": 0.7507,
+        "IDSW": 40
+      }
+    },
+    "pooled": {
+      "HOTA": 0.5132,
+      "IDF1": 0.6055,
+      "IDSW": 237
+    }
   }
 }

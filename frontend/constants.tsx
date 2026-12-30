@@ -4,23 +4,9 @@ import {
   Beer, 
   Pizza, 
   User, 
-  ShoppingBag, 
-  Timer, 
-  AlertCircle,
-  MapPin,
-  Trophy,
-  ArrowRight
+  ShoppingBag
 } from 'lucide-react';
 import { SportType, Vendor } from './types';
-
-export const COLORS = {
-  primary: '#3b82f6',
-  secondary: '#10b981',
-  accent: '#f59e0b',
-  danger: '#ef4444',
-  background: '#0f172a',
-  card: '#1e293b'
-};
 
 export const MOCK_VENDORS: Vendor[] = [
   { id: '1', name: 'Big League Burgers', type: 'Food', section: '102', currentWaitMinutes: 12, lastUpdated: new Date(), reportsCount: 45 },

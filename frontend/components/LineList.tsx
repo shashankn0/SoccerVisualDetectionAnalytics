@@ -1,7 +1,7 @@
 
 import React from 'react';
-import { Clock, MapPin, ChevronRight, Star } from 'lucide-react';
-import { Vendor, VendorType } from '../types';
+import { MapPin, ChevronRight, Star } from 'lucide-react';
+import { Vendor } from '../types';
 import { VENDOR_ICONS } from '../constants';
 
 interface LineListProps {

@@ -1,20 +1,12 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { 
   Trophy, 
-  MapPin, 
   Zap, 
   Clock, 
-  Menu, 
-  Settings, 
-  Bell,
-  Search,
-  Filter,
   PlusCircle,
   X,
   Target,
-  BarChart3,
-  LayoutDashboard,
   Navigation,
   Sparkles
 } from 'lucide-react';
@@ -28,7 +20,7 @@ import EarnSection from './components/EarnSection';
 type ActiveTab = 'map' | 'flow' | 'earn';
 
 const App: React.FC = () => {
-  const [activeSport, setActiveSport] = useState<SportType>(SportType.FOOTBALL);
+  const [activeSport, setActiveSport] = useState<SportType>(SportType.SOCCER);
   const [activeTab, setActiveTab] = useState<ActiveTab>('map');
   const [vendors, setVendors] = useState<Vendor[]>(MOCK_VENDORS);
   const [rewards, setRewards] = useState<UserReward>({
@@ -79,7 +71,6 @@ const App: React.FC = () => {
 
   return (
     <div className={`min-h-screen pb-24 lg:pb-0 lg:pl-64 flex flex-col transition-colors duration-1000 ${getSportThemeClass()} text-slate-200 selection:bg-blue-500/30`}>
-      {/* Global Notifications */}
       {showNotification && (
         <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50 animate-in fade-in slide-in-from-top-10">
           <div className="bg-emerald-500 text-white px-6 py-3 rounded-full shadow-2xl flex items-center gap-3 border border-emerald-400">
@@ -89,7 +80,6 @@ const App: React.FC = () => {
         </div>
       )}
 
-      {/* Sidebar Navigation (Desktop) */}
       <aside className="hidden lg:flex fixed left-0 top-0 bottom-0 w-64 bg-slate-950/40 border-r border-slate-800/60 flex-col p-6 backdrop-blur-3xl z-40">
         <div className="flex items-center gap-3 mb-12">
           <div className="w-12 h-12 bg-blue-600 rounded-2xl flex items-center justify-center shadow-2xl shadow-blue-900/40 border border-blue-500/50">
@@ -97,7 +87,7 @@ const App: React.FC = () => {
           </div>
           <div>
             <h1 className="text-2xl font-black tracking-tight text-white leading-none italic uppercase">FANFLOW</h1>
-            <span className="text-[10px] font-black text-blue-500 uppercase tracking-widest">Live Connect</span>
+            <span className="text-[10px] font-black text-blue-500 uppercase tracking-widest">Stadium Lines</span>
           </div>
         </div>
 
@@ -122,7 +112,7 @@ const App: React.FC = () => {
             }`}
           >
             <Zap className="w-5 h-5" />
-            Game Flow AI
+            Game Flow
           </button>
           <button 
             onClick={() => setActiveTab('earn')}
@@ -157,17 +147,15 @@ const App: React.FC = () => {
         </div>
       </aside>
 
-      {/* Main Content Area */}
       <main className="flex-1 p-6 md:p-10 max-w-6xl mx-auto w-full">
-        {/* Header Section */}
         <header className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12">
           <div className="space-y-3">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-600/10 border border-blue-500/20 text-blue-400 rounded-full font-black text-[10px] uppercase tracking-[0.2em] shadow-lg shadow-blue-900/20">
               <Target className="w-3.5 h-3.5" />
-              Empower Field Connected • {activeSport} Mode
+              Demo Stadium • {activeSport}
             </div>
             <h2 className="text-4xl md:text-6xl font-black text-white tracking-tighter italic uppercase leading-none">
-              {activeTab === 'map' ? 'Stadium View' : activeTab === 'flow' ? 'Game Intelligence' : 'Fan Rewards'}
+              {activeTab === 'map' ? 'Stadium View' : activeTab === 'flow' ? 'Game Flow' : 'Fan Rewards'}
             </h2>
           </div>
 
@@ -189,7 +177,6 @@ const App: React.FC = () => {
           </div>
         </header>
 
-        {/* Tab Content Rendering */}
         <div className="animate-in fade-in slide-in-from-top-4 duration-500">
           {activeTab === 'map' && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
@@ -206,11 +193,7 @@ const App: React.FC = () => {
                     <Clock className="text-blue-500" />
                     <h4 className="text-lg font-black text-white italic uppercase">Busiest Lines</h4>
                   </div>
-                  <LineList vendors={vendors.sort((a,b) => b.currentWaitMinutes - a.currentWaitMinutes).slice(0, 3)} onReport={setIsReporting} />
-                </div>
-                <div className="bg-gradient-to-br from-slate-800 to-slate-900 border border-slate-700 rounded-3xl p-6">
-                  <h4 className="text-white font-bold mb-2">Pro Tip</h4>
-                  <p className="text-slate-400 text-sm leading-relaxed">Concourse B restrooms currently have the shortest wait. Head there at the next break!</p>
+                  <LineList vendors={[...vendors].sort((a,b) => b.currentWaitMinutes - a.currentWaitMinutes).slice(0, 3)} onReport={setIsReporting} />
                 </div>
               </div>
             </div>
@@ -220,7 +203,7 @@ const App: React.FC = () => {
             <div className="max-w-4xl mx-auto">
               <div className="mb-8 text-center">
                 <h3 className="text-2xl font-black text-white mb-2 italic">Pit Stop Predictor</h3>
-                <p className="text-slate-500 font-medium">Automated AI monitoring of live game feed and broadcast signals</p>
+                <p className="text-slate-500 font-medium">Go or wait advice based on the current game state</p>
               </div>
               <PitStopPredictor currentSport={activeSport} />
             </div>
@@ -232,7 +215,6 @@ const App: React.FC = () => {
         </div>
       </main>
 
-      {/* Mobile Tab Navigation */}
       <nav className="lg:hidden fixed bottom-0 left-0 right-0 bg-slate-950/90 border-t border-slate-800/60 backdrop-blur-3xl flex justify-around p-4 pb-8 z-40">
         <button 
           onClick={() => setActiveTab('map')}
@@ -257,13 +239,12 @@ const App: React.FC = () => {
         </button>
       </nav>
 
-      {/* Reporting Modal */}
       {isReporting && (
         <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-slate-950/90 backdrop-blur-md animate-in fade-in duration-300">
           <div className="bg-slate-900 border border-slate-800 rounded-[3rem] w-full max-w-md p-10 shadow-2xl animate-in slide-in-from-bottom-20 duration-500 relative overflow-hidden">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 to-indigo-600" />
             <div className="flex justify-between items-center mb-8">
-              <h3 className="text-3xl font-black text-white italic uppercase tracking-tighter">Submit Intel</h3>
+              <h3 className="text-3xl font-black text-white italic uppercase tracking-tighter">Report a Wait</h3>
               <button onClick={() => setIsReporting(null)} className="p-3 hover:bg-slate-800 rounded-2xl transition-all text-slate-400 active:scale-90">
                 <X className="w-7 h-7" />
               </button>
@@ -274,7 +255,7 @@ const App: React.FC = () => {
                 <Clock className="w-8 h-8 text-white" />
               </div>
               <div>
-                <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Live Status for</p>
+                <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Report for</p>
                 <p className="text-xl font-black text-white leading-tight">{isReporting.name}</p>
               </div>
             </div>

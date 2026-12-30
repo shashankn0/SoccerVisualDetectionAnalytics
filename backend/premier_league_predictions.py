@@ -1,4 +1,4 @@
-"""Train a leakage-safe Poisson baseline on Premier League season CSVs."""
+"""Train a leakage-safe Poisson baseline on Premier League season CSVs"""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent
 
 RESULTS = ("H", "D", "A")
 
@@ -58,7 +59,7 @@ def load_matches(data_dir):
 
 
 class PoissonTeamModel:
-    """Independent-Poisson goals model with empirical-Bayes team shrinkage."""
+    """Model goals independently with empirical-Bayes team shrinkage"""
 
     def __init__(self, prior_matches=5.0):
         self.prior_matches = prior_matches
@@ -68,7 +69,9 @@ class PoissonTeamModel:
             raise ValueError("training matches cannot be empty")
         self.home_goal_rate = sum(match.home_goals for match in matches) / len(matches)
         self.away_goal_rate = sum(match.away_goals for match in matches) / len(matches)
-        totals = defaultdict(lambda: {"home_for": 0, "home_against": 0, "home_n": 0, "away_for": 0, "away_against": 0, "away_n": 0})
+        totals = defaultdict(
+            lambda: {"home_for": 0, "home_against": 0, "home_n": 0, "away_for": 0, "away_against": 0, "away_n": 0}
+        )
         for match in matches:
             home = totals[match.home_team]
             home["home_for"] += match.home_goals
@@ -182,30 +185,14 @@ def write_outputs(metrics, rows, train_seasons, test_season, output_dir):
         **metrics,
     }
     (output_dir / "premier_league_metrics.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
-    markdown = f"""# Premier League prediction baseline
-
-- Model: independent Poisson team attack/defense strengths with five-match shrinkage
-- Training seasons: {', '.join(train_seasons)} ({metrics['train_matches']} matches)
-- Sealed test season: {test_season} ({metrics['test_matches']} matches)
-- 1X2 accuracy: {metrics['accuracy']:.1%}
-- Majority-class baseline ({metrics['majority_class']}): {metrics['majority_baseline_accuracy']:.1%}
-- Multiclass log loss: {metrics['log_loss']:.3f}
-- Multiclass Brier score: {metrics['brier_score']:.3f}
-- Predicted result counts (H/D/A): {metrics['predicted_result_distribution'].get('H', 0)}/{metrics['predicted_result_distribution'].get('D', 0)}/{metrics['predicted_result_distribution'].get('A', 0)}
-
-The model uses only pre-match team identities and results from earlier seasons. It does not use bookmaker odds or any fields recorded during the held-out match.
-
-The maximum-probability baseline does not select draws on this holdout. That is a known limitation of an independent-Poisson baseline and a concrete target for Dixon-Coles calibration or a separately calibrated 1X2 classifier.
-"""
-    (output_dir / "premier_league_report.md").write_text(markdown, encoding="utf-8")
     return predictions_path
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-dir", default="data/premier_league")
+    parser.add_argument("--data-dir", default=ROOT / "data/premier_league")
     parser.add_argument("--test-season", help="four-digit season code such as 2526; defaults to latest")
-    parser.add_argument("--output-dir", default="analysis")
+    parser.add_argument("--output-dir", default=ROOT / "analysis")
     args = parser.parse_args()
     matches = load_matches(args.data_dir)
     seasons = sorted({match.season for match in matches})
@@ -219,7 +206,9 @@ def main():
     predictions_path = write_outputs(metrics, rows, train_seasons, test_season, args.output_dir)
     print(f"trained on {len(train_matches)} matches from {', '.join(train_seasons)}")
     print(f"tested on {len(test_matches)} matches from {test_season}")
-    print(f"accuracy={metrics['accuracy']:.1%} baseline={metrics['majority_baseline_accuracy']:.1%} log_loss={metrics['log_loss']:.3f} brier={metrics['brier_score']:.3f}")
+    print(
+        f"accuracy={metrics['accuracy']:.1%} baseline={metrics['majority_baseline_accuracy']:.1%} log_loss={metrics['log_loss']:.3f} brier={metrics['brier_score']:.3f}"
+    )
     print(f"wrote {predictions_path}")
 
 

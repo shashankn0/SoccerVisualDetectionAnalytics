@@ -6,13 +6,6 @@ export enum SportType {
   BASKETBALL = 'Basketball'
 }
 
-export enum LineStatus {
-  LOW = 'Low',
-  MEDIUM = 'Medium',
-  HIGH = 'High',
-  UNKNOWN = 'Unknown'
-}
-
 export type VendorType = 'Food' | 'Drink' | 'Restroom' | 'Merchandise';
 
 export interface Vendor {

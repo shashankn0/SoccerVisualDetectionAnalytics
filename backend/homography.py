@@ -1,20 +1,13 @@
-"""Validated image-to-pitch homography utilities."""
+"""Validated image-to-pitch homography utilities"""
 
 from __future__ import annotations
-
-import json
-from pathlib import Path
 
 import cv2
 import numpy as np
 
 
-PITCH_LENGTH = 105.0
-PITCH_WIDTH = 68.0
-
-
 def estimate_homography(image_points, pitch_points, ransac_threshold=2.0):
-    """Fit an image-to-pitch homography and return it with error metrics."""
+    """Fit an image-to-pitch homography and return error metrics"""
     source = np.asarray(image_points, dtype=np.float64)
     target = np.asarray(pitch_points, dtype=np.float64)
     if source.shape != target.shape or source.ndim != 2 or source.shape[1] != 2:
@@ -46,7 +39,7 @@ def estimate_homography(image_points, pitch_points, ransac_threshold=2.0):
 
 
 def transform_points(matrix, points):
-    """Project one or more image points into pitch coordinates in meters."""
+    """Project image points into pitch coordinates in metres"""
     points = np.asarray(points, dtype=np.float64)
     single = points.ndim == 1
     points = np.atleast_2d(points)
@@ -54,28 +47,3 @@ def transform_points(matrix, points):
         raise ValueError("points must be an Nx2 array")
     projected = cv2.perspectiveTransform(points.reshape(-1, 1, 2), matrix).reshape(-1, 2)
     return projected[0] if single else projected
-
-
-def bbox_anchor(bbox, class_name):
-    """Return the image point touching the pitch for a detected object."""
-    x1, y1, x2, y2 = map(float, bbox)
-    if class_name.rstrip("s") == "ball":
-        return ((x1 + x2) / 2, (y1 + y2) / 2)
-    return ((x1 + x2) / 2, y2)
-
-
-def load_calibration(path):
-    """Load a calibration JSON file and fit its homography."""
-    path = Path(path)
-    data = json.loads(path.read_text(encoding="utf-8"))
-    correspondences = data.get("correspondences", [])
-    if len(correspondences) < 4:
-        raise ValueError(f"{path} must contain at least four correspondences")
-    image_points = [item["image"] for item in correspondences]
-    pitch_points = [item["pitch"] for item in correspondences]
-    matrix, metrics = estimate_homography(
-        image_points,
-        pitch_points,
-        float(data.get("ransac_threshold_m", 2.0)),
-    )
-    return matrix, metrics, data

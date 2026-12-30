@@ -1,6 +1,6 @@
 
-import React, { useState } from 'react';
-import { MapPin, Info, Users, Clock, Coffee, Pizza, Beer, User } from 'lucide-react';
+import React from 'react';
+import { Users } from 'lucide-react';
 import { Vendor, SportType } from '../types';
 import { VENDOR_ICONS } from '../constants';
 
@@ -11,9 +11,7 @@ interface StadiumMapProps {
 }
 
 const StadiumMap: React.FC<StadiumMapProps> = ({ vendors, onSelectVendor, sport }) => {
-  const [hoveredSection, setHoveredSection] = useState<string | null>(null);
-
-  // Simplified stadium coordinates for the SVG
+  // shortcut: Uses a stylized stadium, load venue coordinates for a real map
   const stadiumPath = "M 250,50 A 200,150 0 1,1 250,350 A 200,150 0 1,1 250,50 Z";
 
   const renderField = () => {
@@ -71,16 +69,15 @@ const StadiumMap: React.FC<StadiumMapProps> = ({ vendors, onSelectVendor, sport 
         <div className="flex justify-between items-center mb-8 relative z-10">
           <div>
             <h3 className="text-2xl font-black text-white italic uppercase tracking-tight">{sport} Layout</h3>
-            <p className="text-slate-500 text-xs font-bold uppercase tracking-widest mt-1">Empower Field Level 1</p>
+            <p className="text-slate-500 text-xs font-bold uppercase tracking-widest mt-1">Demo Stadium</p>
           </div>
           <div className="flex gap-2">
-            <span className="px-3 py-1 bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 rounded-full text-[10px] font-black uppercase tracking-widest">Live Flow</span>
+            <span className="px-3 py-1 bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 rounded-full text-[10px] font-black uppercase tracking-widest">Sample Wait Times</span>
           </div>
         </div>
 
         <div className="relative aspect-[4/3] w-full max-w-2xl mx-auto">
           <svg viewBox="0 0 500 400" className="w-full h-full drop-shadow-2xl">
-            {/* Outer Seating Ring */}
             <path
               d={stadiumPath}
               fill="none"
@@ -89,25 +86,21 @@ const StadiumMap: React.FC<StadiumMapProps> = ({ vendors, onSelectVendor, sport 
               className="transition-colors duration-300"
             />
             
-            {/* Dynamic Field */}
             {renderField()}
             
-            {/* Vendor Interactive Points */}
             {vendors.map((vendor, idx) => {
               const angle = (idx / vendors.length) * 2 * Math.PI;
               const x = 250 + 200 * Math.cos(angle);
               const y = 200 + 150 * Math.sin(angle);
               
-              const isHighWait = vendor.currentWaitMinutes > 15;
-              const isMedWait = vendor.currentWaitMinutes > 5 && vendor.currentWaitMinutes <= 15;
+              const isHighWait = vendor.currentWaitMinutes >= 15;
+              const isMedWait = vendor.currentWaitMinutes >= 5 && !isHighWait;
 
               return (
                 <g 
                   key={vendor.id} 
                   className="cursor-pointer group/pin"
                   onClick={() => onSelectVendor(vendor)}
-                  onMouseEnter={() => setHoveredSection(vendor.section)}
-                  onMouseLeave={() => setHoveredSection(null)}
                 >
                   <circle 
                     cx={x} cy={y} r="16" 
@@ -128,13 +121,6 @@ const StadiumMap: React.FC<StadiumMapProps> = ({ vendors, onSelectVendor, sport 
               );
             })}
           </svg>
-
-          {/* Map Controls */}
-          <div className="absolute bottom-4 right-4 flex flex-col gap-2">
-            <button className="p-3 bg-slate-800 rounded-xl border border-slate-700 text-white hover:bg-slate-700 transition-all shadow-xl">
-              <Info size={18} />
-            </button>
-          </div>
         </div>
 
         <div className="mt-8 grid grid-cols-3 gap-4 border-t border-slate-800 pt-8">
@@ -144,7 +130,7 @@ const StadiumMap: React.FC<StadiumMapProps> = ({ vendors, onSelectVendor, sport 
           </div>
           <div className="text-center">
             <div className="text-amber-500 font-black text-xl">Med</div>
-            <div className="text-[10px] text-slate-500 font-bold uppercase tracking-widest mt-1">5-15m</div>
+            <div className="text-[10px] text-slate-500 font-bold uppercase tracking-widest mt-1">5-14m</div>
           </div>
           <div className="text-center">
             <div className="text-rose-500 font-black text-xl">High</div>
