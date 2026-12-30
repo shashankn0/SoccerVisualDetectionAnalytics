@@ -1,0 +1,50 @@
+{
+  "split": "valid",
+  "clip": "SNGS-041 MP4",
+  "frames": 750,
+  "labelled": 745,
+  "scope": "Tuned on this clip. Cached full-frame predictions, two overlapping tiles every second frame and stationary path rejection.",
+  "definitions": "15 px centre tolerance. Direct and fill arrays are [correct, reported]. Jumps exceed 40 px between adjacent reported frames. Large errors exceed 100 px on labelled frames.",
+  "before": {
+    "correct": 242,
+    "reported": 281,
+    "precision": 0.8612,
+    "recall": 0.3248,
+    "direct": [
+      209,
+      238
+    ],
+    "fill": [
+      33,
+      43
+    ],
+    "jumps": 0,
+    "large": 33,
+    "no_report": 469,
+    "incorrect_or_unlabelled": 39,
+    "unlabelled_reports": 3
+  },
+  "after": {
+    "correct": 277,
+    "reported": 285,
+    "precision": 0.9719,
+    "recall": 0.3718,
+    "direct": [
+      226,
+      230
+    ],
+    "fill": [
+      51,
+      55
+    ],
+    "jumps": 0,
+    "large": 0,
+    "no_report": 465,
+    "incorrect_or_unlabelled": 8,
+    "unlabelled_reports": 3
+  },
+  "new_misses_px": {
+    "167": 22.4,
+    "384": 15.7
+  }
+}

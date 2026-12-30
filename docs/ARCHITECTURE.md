@@ -15,6 +15,7 @@ The two paths are not connected yet: positions from video do not reach the game 
 | --- | --- |
 | `vision.py` | The video pipeline: detection, tracking, teams, ball, pitch map and output video |
 | `pnl_calibration.py` | Runs PnLCalib every 10th frame. `vision.py` reuses the last camera for up to 12 frames |
+| `small_ball.py` | Experiment to find the ball in more frames, off by default |
 | `homography.py` | Converts points in the image to positions on the pitch |
 | `api.py` | FastAPI server for video upload and analysis, match events, live polling and game state |
 | `events/` | football-data.org client, event classifier, database tables and game state |

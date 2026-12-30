@@ -1,0 +1,232 @@
+{
+  "split": "valid",
+  "input": "Original 25 fps images. Cached full-frame YOLO and PnLCalib, BoT-SORT. Default vs stationary rejection plus small-ball CNN. No tiling.",
+  "fit": {
+    "split": "train",
+    "sequences": 45,
+    "frames": 1062,
+    "patches": 52776,
+    "held_sequences": 12,
+    "held_frames": 281,
+    "held_patches": 75385,
+    "gray_ap": 0.704777,
+    "color_ap": 0.710143,
+    "color_epoch": 3,
+    "threshold": 0.9972482323646545
+  },
+  "definitions": "15 px match. direct and fill are [correct,reported]. Precision includes reports without labels in denominator. large >100 px on labelled frames. jumps >40 px across adjacent frames. Zero-based indices.",
+  "clips": {
+    "SNGS-021": {
+      "frames": 750,
+      "labelled": 750,
+      "before": {
+        "correct": 251,
+        "reported": 308,
+        "precision": 0.8149,
+        "recall": 0.3347,
+        "direct": [
+          236,
+          286
+        ],
+        "fill": [
+          15,
+          22
+        ],
+        "jumps": 0,
+        "large": 0,
+        "no_report": 442,
+        "unlabelled": 0,
+        "outside_15px": 57
+      },
+      "stationary_filter_only": {
+        "correct": 251,
+        "reported": 308,
+        "precision": 0.8149,
+        "recall": 0.3347,
+        "direct": [
+          236,
+          286
+        ],
+        "fill": [
+          15,
+          22
+        ],
+        "jumps": 0,
+        "large": 0,
+        "no_report": 442,
+        "unlabelled": 0,
+        "outside_15px": 57
+      },
+      "after": {
+        "correct": 251,
+        "reported": 308,
+        "precision": 0.8149,
+        "recall": 0.3347,
+        "direct": [
+          236,
+          286
+        ],
+        "fill": [
+          15,
+          22
+        ],
+        "jumps": 0,
+        "large": 0,
+        "no_report": 442,
+        "unlabelled": 0,
+        "outside_15px": 57
+      },
+      "new_correct": [],
+      "new_false": [],
+      "new_unlabelled": [],
+      "removed_correct": [],
+      "pitch": {
+        "measured": 75,
+        "held": 675
+      }
+    },
+    "SNGS-031": {
+      "frames": 750,
+      "labelled": 670,
+      "before": {
+        "correct": 405,
+        "reported": 525,
+        "precision": 0.7714,
+        "recall": 0.6045,
+        "direct": [
+          379,
+          487
+        ],
+        "fill": [
+          26,
+          38
+        ],
+        "jumps": 0,
+        "large": 33,
+        "no_report": 225,
+        "unlabelled": 46,
+        "outside_15px": 74
+      },
+      "stationary_filter_only": {
+        "correct": 405,
+        "reported": 418,
+        "precision": 0.9689,
+        "recall": 0.6045,
+        "direct": [
+          379,
+          392
+        ],
+        "fill": [
+          26,
+          26
+        ],
+        "jumps": 0,
+        "large": 0,
+        "no_report": 332,
+        "unlabelled": 0,
+        "outside_15px": 13
+      },
+      "after": {
+        "correct": 408,
+        "reported": 421,
+        "precision": 0.9691,
+        "recall": 0.609,
+        "direct": [
+          382,
+          395
+        ],
+        "fill": [
+          26,
+          26
+        ],
+        "jumps": 0,
+        "large": 0,
+        "no_report": 329,
+        "unlabelled": 0,
+        "outside_15px": 13
+      },
+      "new_correct": [
+        221,
+        237,
+        494
+      ],
+      "new_false": [],
+      "new_unlabelled": [],
+      "removed_correct": [],
+      "pitch": {
+        "measured": 70,
+        "held": 633,
+        "none": 47
+      }
+    },
+    "SNGS-041": {
+      "frames": 750,
+      "labelled": 745,
+      "before": {
+        "correct": 284,
+        "reported": 321,
+        "precision": 0.8847,
+        "recall": 0.3812,
+        "direct": [
+          224,
+          249
+        ],
+        "fill": [
+          60,
+          72
+        ],
+        "jumps": 0,
+        "large": 30,
+        "no_report": 429,
+        "unlabelled": 3,
+        "outside_15px": 34
+      },
+      "stationary_filter_only": {
+        "correct": 284,
+        "reported": 321,
+        "precision": 0.8847,
+        "recall": 0.3812,
+        "direct": [
+          224,
+          249
+        ],
+        "fill": [
+          60,
+          72
+        ],
+        "jumps": 0,
+        "large": 30,
+        "no_report": 429,
+        "unlabelled": 3,
+        "outside_15px": 34
+      },
+      "after": {
+        "correct": 284,
+        "reported": 321,
+        "precision": 0.8847,
+        "recall": 0.3812,
+        "direct": [
+          224,
+          249
+        ],
+        "fill": [
+          60,
+          72
+        ],
+        "jumps": 0,
+        "large": 30,
+        "no_report": 429,
+        "unlabelled": 3,
+        "outside_15px": 34
+      },
+      "new_correct": [],
+      "new_false": [],
+      "new_unlabelled": [],
+      "removed_correct": [],
+      "pitch": {
+        "measured": 75,
+        "held": 675
+      }
+    }
+  }
+}

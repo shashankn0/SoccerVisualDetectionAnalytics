@@ -345,7 +345,14 @@ def fit_teams(models, video, stride=25):
 
 
 def run_video(
-    video, out_dir=ROOT / "processed_videos", *, team_method="hsv", tracker_method="botsort", max_frames=None
+    video,
+    out_dir=ROOT / "processed_videos",
+    *,
+    team_method="hsv",
+    tracker_method="botsort",
+    max_frames=None,
+    tiled_ball=False,
+    small_ball_weights=None,
 ):
     video, out_dir = Path(video), Path(out_dir)
     out_dir.mkdir(exist_ok=True)
@@ -367,6 +374,11 @@ def run_video(
     tracker, pitch = ShotTracker(tracker_method), PitchTracker()
     rows, dedicated_balls, player_balls, frames_meta = [], [], [], []
     cuts = []
+    tile_balls, patch_balls = [], []
+    if tiled_ball or small_ball_weights:
+        import small_ball
+
+        detector = small_ball.SmallBall(small_ball_weights, models["device"]) if small_ball_weights else None
 
     for i, frame in enumerate(sv.get_video_frames_generator(str(video))):
         if max_frames is not None and i >= max_frames:
@@ -389,6 +401,10 @@ def run_video(
         matrix, state = pitch.update(measurement)
         dedicated_balls.append(ball_candidates(models, frame))
         player_balls.append(player_model_balls)
+        if tiled_ball:
+            tile_balls.append(small_ball.tiled_ball_candidates(models, frame) if i % 2 == 0 else [])
+        if small_ball_weights:
+            patch_balls.append(detector(frame))
         frames_meta.append((det, team, matrix, state))
 
     if not frames_meta:
@@ -407,7 +423,16 @@ def run_video(
     ball = []
     for start, end in zip([0, *cuts], [*cuts, len(frames_meta)], strict=True):
         candidates = fuse_ball_sources(dedicated_balls[start:end], player_balls[start:end])
-        ball.extend(track_ball(candidates))
+        path = found = track_ball(candidates)
+        if tiled_ball or small_ball_weights:
+            path = small_ball.reject_static_ball_paths(path, frames_meta[start:end])
+        if small_ball_weights:
+            # Only use the small network where the main tracker found nothing
+            patches = [[] if old else hits for old, hits in zip(found, patch_balls[start:end], strict=True)]
+            path = small_ball.recover_small_ball(path, patches, dedicated_balls[start:end], player_balls[start:end])
+        if tiled_ball:
+            path = small_ball.extend_ball_track(path, tile_balls[start:end])
+        ball.extend(path)
     for i, b in enumerate(ball):
         matrix, state = frames_meta[i][2], frames_meta[i][3]
         if b is None:
@@ -514,5 +539,16 @@ if __name__ == "__main__":
     parser.add_argument("--team-method", choices=("siglip", "hsv"), default="hsv")
     parser.add_argument("--tracker", choices=("botsort", "bytetrack"), default="botsort")
     parser.add_argument("--out-dir", type=Path, default=ROOT / "processed_videos")
+    parser.add_argument("--tiled-ball", action="store_true", help="also look for the ball in two zoomed-in halves")
+    parser.add_argument("--small-ball-weights", type=Path, help="checkpoint from eval.train_small_ball")
     args = parser.parse_args()
-    print(run_video(args.video, args.out_dir, team_method=args.team_method, tracker_method=args.tracker))
+    print(
+        run_video(
+            args.video,
+            args.out_dir,
+            team_method=args.team_method,
+            tracker_method=args.tracker,
+            tiled_ball=args.tiled_ball,
+            small_ball_weights=args.small_ball_weights,
+        )
+    )
