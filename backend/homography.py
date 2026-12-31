@@ -47,3 +47,24 @@ def transform_points(matrix, points):
         raise ValueError("points must be an Nx2 array")
     projected = cv2.perspectiveTransform(points.reshape(-1, 1, 2), matrix).reshape(-1, 2)
     return projected[0] if single else projected
+
+
+def small_gray(frame):
+    return cv2.resize(cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY), None, fx=0.5, fy=0.5, interpolation=cv2.INTER_AREA)
+
+
+def camera_motion(before, after):
+    """Homography from one small_gray frame to the next, in full-size pixels, or None"""
+    points = cv2.goodFeaturesToTrack(before, 500, 0.01, 10)
+    if points is None:
+        return None
+    moved, status, _ = cv2.calcOpticalFlowPyrLK(before, after, points, None)
+    good = status.ravel() == 1
+    if good.sum() < 20:
+        return None
+    # Pixel centres shift by half a pixel when the size doubles
+    matrix, agree = cv2.findHomography(points[good] * 2 + 0.5, moved[good] * 2 + 0.5, cv2.RANSAC, 2)
+    # Unrelated frames, such as a missed cut, still give a matrix but few points agree with it
+    if matrix is None or agree.mean() < 0.4 or np.linalg.matrix_rank(matrix) < 3:
+        return None
+    return matrix

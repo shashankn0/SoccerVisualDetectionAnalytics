@@ -17,7 +17,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import vision  # noqa: E402
-from homography import transform_points  # noqa: E402
+from homography import camera_motion, small_gray, transform_points  # noqa: E402
 
 GSR = ROOT / "datasets" / "sn-gsr"
 CACHE = GSR / "cache"
@@ -184,21 +184,46 @@ def keypoints_for(split, seq, models):
     )
 
 
+def read(path):
+    image = cv2.imread(str(path))
+    if image is None:
+        raise ValueError(f"Unreadable frame: {path}")
+    return image
+
+
+def camera_motions(frames):
+    motions, previous = [None], None
+    for path, _ in frames:
+        gray = small_gray(read(path))
+        if previous is not None:
+            motions.append(camera_motion(previous, gray))
+        previous = gray
+    return motions
+
+
+def motions_for(split, seq, frames):
+    # Raise the version when camera_motion or small_gray changes
+    return cached(
+        f"motion_v2_{split}_{seq}", lambda: camera_motions(frames), ROOT / "models/football-pitch-detection.pt"
+    )
+
+
 def eval_pitch(seqs, split, models, conf=vision.KP_CONF, hold=vision.HOLD_FRAMES):
     def sequences():
         for seq in seqs:
             frames, kps = keypoints_for(split, seq, models)
-            yield frames, (vision.pitch_homography(kxy, kconf, conf) for kxy, kconf in kps)
+            matrices = [vision.pitch_homography(kxy, kconf, conf) for kxy, kconf in kps]
+            yield frames, matrices, motions_for(split, seq, frames)
 
     return score_pitch(sequences(), hold)
 
 
 def score_pitch(sequences, hold):
     errs, mapped, n_frames, by_state = [], 0, 0, defaultdict(list)
-    for frames, matrices in sequences:
+    for frames, matrices, motions in sequences:
         tracker = vision.PitchTracker(hold)
-        for (_, anns), matrix in zip(frames, matrices, strict=True):
-            H, state = tracker.update(matrix)
+        for (_, anns), matrix, motion in zip(frames, matrices, motions, strict=True):
+            H, state = tracker.update(matrix, motion)
             n_frames += 1
             if H is None:
                 continue
@@ -408,6 +433,7 @@ def main():
 
             result = benchmark(args.split, seqs, vision.pnl_calibration.STRIDE)
             pitch = {k: result[k] for k in ("no_hold", "hold_0.5s")}
+            out["pitch_steps"] = {"all": result["steps"], **{s: c["steps"] for s, c in result["clips"].items()}}
             out["pitch_method"] = {
                 "name": "PnLCalib",
                 "stride": result["stride"],

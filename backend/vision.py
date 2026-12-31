@@ -26,7 +26,8 @@ from ultralytics.trackers.byte_tracker import BYTETracker
 from ultralytics.utils.checks import check_yaml
 
 import pnl_calibration
-from homography import estimate_homography, transform_points
+from homography import camera_motion, estimate_homography, small_gray, transform_points
+from pitch_lines import snap_to_lines
 
 ROOT = Path(__file__).resolve().parent
 # FIFA markings in cm; real penalty-box dimensions cut valid-set median error from 10.3 m to 8.6 m
@@ -88,17 +89,19 @@ def pitch_homography(kp_xy, kp_conf, conf=KP_CONF):
 
 
 class PitchTracker:
-    """Hold the last measured homography briefly and mark it as held"""
+    """Carry the last measured homography briefly, following the camera, and mark it as held"""
 
     def __init__(self, hold=HOLD_FRAMES):
         self.hold, self.last, self.age = hold, None, 0
 
-    def update(self, matrix):
+    def update(self, matrix, motion=None):
         if matrix is not None:
             self.last, self.age = matrix, 0
             return matrix, "measured"
         self.age += 1
         if self.last is not None and self.age <= self.hold:
+            if motion is not None:
+                self.last = self.last @ np.linalg.inv(motion)
             return self.last, "held"
         return None, "none"
 
@@ -367,6 +370,7 @@ def run_video(
     tracker, pitch = ShotTracker(tracker_method), PitchTracker()
     rows, dedicated_balls, player_balls, frames_meta = [], [], [], []
     cuts = []
+    previous = None
 
     for i, frame in enumerate(sv.get_video_frames_generator(str(video))):
         if max_frames is not None and i >= max_frames:
@@ -384,9 +388,14 @@ def run_video(
             measurement = pitch_homography(*detect_keypoints(models, frame))
         elif cut or i % pnl_calibration.STRIDE == 0:
             measurement, _ = calibrate(frame)
+            if measurement is not None:
+                measurement = snap_to_lines(measurement, frame)
         else:
             measurement = None
-        matrix, state = pitch.update(measurement)
+        gray = small_gray(frame)
+        following = measurement is None and not cut and previous is not None
+        matrix, state = pitch.update(measurement, camera_motion(previous, gray) if following else None)
+        previous = gray
         dedicated_balls.append(ball_candidates(models, frame))
         player_balls.append(player_model_balls)
         frames_meta.append((det, team, matrix, state))

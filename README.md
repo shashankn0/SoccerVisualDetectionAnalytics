@@ -12,18 +12,19 @@ results.
 2. BoT-SORT follows each person between frames. IDs start over when the camera cuts.
 3. Shirt color splits the players into two teams.
 4. PnLCalib works out the camera position from the pitch lines, which gives each player a position in
-   meters.
+   meters. It runs on every 10th frame. I line its answer up with the white paint, then follow the
+   camera's movement until the next one.
 
 It writes a CSV of positions and a video with the detections, a top-down map and a Voronoi view of
 the space each team controls.
 
 ## Results
 
-I scored the pipeline once on six SoccerNet clips (4,500 frames) that I did not use for tuning.
+I scored the pipeline on six SoccerNet clips (4,500 frames) that I did not use for tuning.
 
 | Step | Result |
 | --- | --- |
-| Pitch position | 0.80 m median error, with 94.2% of frames mapped |
+| Pitch position | 0.45 m median error, with 94.2% of frames mapped |
 | Tracking | 0.452 on HOTA, a 0 to 1 tracking score. ByteTrack got 0.366 |
 | Teams | 96.7% of player crops correct |
 | Ball | 75.4% of the positions it reports are right, and it finds 35.2% of the labelled balls |

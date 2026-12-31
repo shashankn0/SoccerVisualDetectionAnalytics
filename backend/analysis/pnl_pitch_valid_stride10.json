@@ -11,29 +11,82 @@
       "numeric_exceptions": {},
       "frames": 750,
       "inferences": 75,
+      "snapped": 64,
       "inference_seconds": 102.92,
-      "with_hold": {
-        "frames_mapped": 1.0,
-        "frames": 750,
-        "median_m": 0.85,
-        "p90_m": 3.48,
-        "within_1m": 0.561,
-        "within_2m": 0.786,
-        "n": 11926,
-        "by_state": {
-          "measured": {
-            "median_m": 0.51,
-            "p90_m": 2.19,
-            "within_1m": 0.738,
-            "within_2m": 0.888,
-            "n": 1193
-          },
-          "held": {
-            "median_m": 0.9,
-            "p90_m": 3.54,
-            "within_1m": 0.542,
-            "within_2m": 0.775,
-            "n": 10733
+      "steps": {
+        "reuse_camera": {
+          "frames_mapped": 1.0,
+          "frames": 750,
+          "median_m": 0.85,
+          "p90_m": 3.48,
+          "within_1m": 0.561,
+          "within_2m": 0.786,
+          "n": 11926,
+          "by_state": {
+            "measured": {
+              "median_m": 0.51,
+              "p90_m": 2.19,
+              "within_1m": 0.738,
+              "within_2m": 0.888,
+              "n": 1193
+            },
+            "held": {
+              "median_m": 0.9,
+              "p90_m": 3.54,
+              "within_1m": 0.542,
+              "within_2m": 0.775,
+              "n": 10733
+            }
+          }
+        },
+        "follow_camera": {
+          "frames_mapped": 1.0,
+          "frames": 750,
+          "median_m": 0.51,
+          "p90_m": 2.21,
+          "within_1m": 0.732,
+          "within_2m": 0.885,
+          "n": 11926,
+          "by_state": {
+            "measured": {
+              "median_m": 0.51,
+              "p90_m": 2.19,
+              "within_1m": 0.738,
+              "within_2m": 0.888,
+              "n": 1193
+            },
+            "held": {
+              "median_m": 0.51,
+              "p90_m": 2.21,
+              "within_1m": 0.731,
+              "within_2m": 0.885,
+              "n": 10733
+            }
+          }
+        },
+        "follow_and_snap": {
+          "frames_mapped": 1.0,
+          "frames": 750,
+          "median_m": 0.49,
+          "p90_m": 2.31,
+          "within_1m": 0.73,
+          "within_2m": 0.88,
+          "n": 11926,
+          "by_state": {
+            "measured": {
+              "median_m": 0.49,
+              "p90_m": 2.28,
+              "within_1m": 0.733,
+              "within_2m": 0.88,
+              "n": 1193
+            },
+            "held": {
+              "median_m": 0.49,
+              "p90_m": 2.31,
+              "within_1m": 0.73,
+              "within_2m": 0.88,
+              "n": 10733
+            }
           }
         }
       }
@@ -42,29 +95,82 @@
       "numeric_exceptions": {},
       "frames": 750,
       "inferences": 75,
+      "snapped": 45,
       "inference_seconds": 109.57,
-      "with_hold": {
-        "frames_mapped": 0.937,
-        "frames": 750,
-        "median_m": 1.04,
-        "p90_m": 7.29,
-        "within_1m": 0.489,
-        "within_2m": 0.692,
-        "n": 10560,
-        "by_state": {
-          "measured": {
-            "median_m": 0.69,
-            "p90_m": 4.27,
-            "within_1m": 0.641,
-            "within_2m": 0.849,
-            "n": 1049
-          },
-          "held": {
-            "median_m": 1.1,
-            "p90_m": 7.54,
-            "within_1m": 0.473,
-            "within_2m": 0.674,
-            "n": 9511
+      "steps": {
+        "reuse_camera": {
+          "frames_mapped": 0.937,
+          "frames": 750,
+          "median_m": 1.04,
+          "p90_m": 7.29,
+          "within_1m": 0.489,
+          "within_2m": 0.692,
+          "n": 10560,
+          "by_state": {
+            "measured": {
+              "median_m": 0.69,
+              "p90_m": 4.27,
+              "within_1m": 0.641,
+              "within_2m": 0.849,
+              "n": 1049
+            },
+            "held": {
+              "median_m": 1.1,
+              "p90_m": 7.54,
+              "within_1m": 0.473,
+              "within_2m": 0.674,
+              "n": 9511
+            }
+          }
+        },
+        "follow_camera": {
+          "frames_mapped": 0.937,
+          "frames": 750,
+          "median_m": 0.75,
+          "p90_m": 4.26,
+          "within_1m": 0.617,
+          "within_2m": 0.83,
+          "n": 10560,
+          "by_state": {
+            "measured": {
+              "median_m": 0.69,
+              "p90_m": 4.27,
+              "within_1m": 0.641,
+              "within_2m": 0.849,
+              "n": 1049
+            },
+            "held": {
+              "median_m": 0.76,
+              "p90_m": 4.25,
+              "within_1m": 0.615,
+              "within_2m": 0.828,
+              "n": 9511
+            }
+          }
+        },
+        "follow_and_snap": {
+          "frames_mapped": 0.937,
+          "frames": 750,
+          "median_m": 0.71,
+          "p90_m": 4.26,
+          "within_1m": 0.627,
+          "within_2m": 0.833,
+          "n": 10560,
+          "by_state": {
+            "measured": {
+              "median_m": 0.66,
+              "p90_m": 4.27,
+              "within_1m": 0.652,
+              "within_2m": 0.853,
+              "n": 1049
+            },
+            "held": {
+              "median_m": 0.71,
+              "p90_m": 4.25,
+              "within_1m": 0.625,
+              "within_2m": 0.831,
+              "n": 9511
+            }
           }
         }
       }
@@ -73,30 +179,160 @@
       "numeric_exceptions": {},
       "frames": 750,
       "inferences": 75,
+      "snapped": 75,
       "inference_seconds": 66.98,
-      "with_hold": {
-        "frames_mapped": 1.0,
-        "frames": 750,
-        "median_m": 0.82,
-        "p90_m": 1.88,
-        "within_1m": 0.617,
-        "within_2m": 0.917,
-        "n": 11442,
-        "by_state": {
-          "measured": {
-            "median_m": 0.64,
-            "p90_m": 1.39,
-            "within_1m": 0.786,
-            "within_2m": 0.966,
-            "n": 1144
-          },
-          "held": {
-            "median_m": 0.85,
-            "p90_m": 1.93,
-            "within_1m": 0.599,
-            "within_2m": 0.912,
-            "n": 10298
+      "steps": {
+        "reuse_camera": {
+          "frames_mapped": 1.0,
+          "frames": 750,
+          "median_m": 0.82,
+          "p90_m": 1.88,
+          "within_1m": 0.617,
+          "within_2m": 0.917,
+          "n": 11442,
+          "by_state": {
+            "measured": {
+              "median_m": 0.64,
+              "p90_m": 1.39,
+              "within_1m": 0.786,
+              "within_2m": 0.966,
+              "n": 1144
+            },
+            "held": {
+              "median_m": 0.85,
+              "p90_m": 1.93,
+              "within_1m": 0.599,
+              "within_2m": 0.912,
+              "n": 10298
+            }
           }
+        },
+        "follow_camera": {
+          "frames_mapped": 1.0,
+          "frames": 750,
+          "median_m": 0.63,
+          "p90_m": 1.4,
+          "within_1m": 0.787,
+          "within_2m": 0.961,
+          "n": 11442,
+          "by_state": {
+            "measured": {
+              "median_m": 0.64,
+              "p90_m": 1.39,
+              "within_1m": 0.786,
+              "within_2m": 0.966,
+              "n": 1144
+            },
+            "held": {
+              "median_m": 0.63,
+              "p90_m": 1.4,
+              "within_1m": 0.787,
+              "within_2m": 0.96,
+              "n": 10298
+            }
+          }
+        },
+        "follow_and_snap": {
+          "frames_mapped": 1.0,
+          "frames": 750,
+          "median_m": 0.54,
+          "p90_m": 1.29,
+          "within_1m": 0.839,
+          "within_2m": 0.965,
+          "n": 11442,
+          "by_state": {
+            "measured": {
+              "median_m": 0.55,
+              "p90_m": 1.27,
+              "within_1m": 0.841,
+              "within_2m": 0.968,
+              "n": 1144
+            },
+            "held": {
+              "median_m": 0.54,
+              "p90_m": 1.29,
+              "within_1m": 0.839,
+              "within_2m": 0.965,
+              "n": 10298
+            }
+          }
+        }
+      }
+    }
+  },
+  "steps": {
+    "reuse_camera": {
+      "frames_mapped": 0.979,
+      "frames": 2250,
+      "median_m": 0.88,
+      "p90_m": 3.37,
+      "within_1m": 0.558,
+      "within_2m": 0.801,
+      "n": 33928,
+      "by_state": {
+        "measured": {
+          "median_m": 0.61,
+          "p90_m": 1.96,
+          "within_1m": 0.724,
+          "within_2m": 0.902,
+          "n": 3386
+        },
+        "held": {
+          "median_m": 0.91,
+          "p90_m": 3.49,
+          "within_1m": 0.539,
+          "within_2m": 0.79,
+          "n": 30542
+        }
+      }
+    },
+    "follow_camera": {
+      "frames_mapped": 0.979,
+      "frames": 2250,
+      "median_m": 0.62,
+      "p90_m": 2.1,
+      "within_1m": 0.715,
+      "within_2m": 0.894,
+      "n": 33928,
+      "by_state": {
+        "measured": {
+          "median_m": 0.61,
+          "p90_m": 1.96,
+          "within_1m": 0.724,
+          "within_2m": 0.902,
+          "n": 3386
+        },
+        "held": {
+          "median_m": 0.62,
+          "p90_m": 2.11,
+          "within_1m": 0.714,
+          "within_2m": 0.893,
+          "n": 30542
+        }
+      }
+    },
+    "follow_and_snap": {
+      "frames_mapped": 0.979,
+      "frames": 2250,
+      "median_m": 0.57,
+      "p90_m": 2.1,
+      "within_1m": 0.735,
+      "within_2m": 0.894,
+      "n": 33928,
+      "by_state": {
+        "measured": {
+          "median_m": 0.56,
+          "p90_m": 1.96,
+          "within_1m": 0.744,
+          "within_2m": 0.901,
+          "n": 3386
+        },
+        "held": {
+          "median_m": 0.57,
+          "p90_m": 2.11,
+          "within_1m": 0.734,
+          "within_2m": 0.893,
+          "n": 30542
         }
       }
     }
@@ -104,17 +340,17 @@
   "no_hold": {
     "frames_mapped": 0.098,
     "frames": 2250,
-    "median_m": 0.61,
+    "median_m": 0.56,
     "p90_m": 1.96,
-    "within_1m": 0.724,
-    "within_2m": 0.902,
+    "within_1m": 0.744,
+    "within_2m": 0.901,
     "n": 3386,
     "by_state": {
       "measured": {
-        "median_m": 0.61,
+        "median_m": 0.56,
         "p90_m": 1.96,
-        "within_1m": 0.724,
-        "within_2m": 0.902,
+        "within_1m": 0.744,
+        "within_2m": 0.901,
         "n": 3386
       }
     }
@@ -122,24 +358,24 @@
   "hold_0.5s": {
     "frames_mapped": 0.979,
     "frames": 2250,
-    "median_m": 0.88,
-    "p90_m": 3.37,
-    "within_1m": 0.558,
-    "within_2m": 0.801,
+    "median_m": 0.57,
+    "p90_m": 2.1,
+    "within_1m": 0.735,
+    "within_2m": 0.894,
     "n": 33928,
     "by_state": {
       "measured": {
-        "median_m": 0.61,
+        "median_m": 0.56,
         "p90_m": 1.96,
-        "within_1m": 0.724,
-        "within_2m": 0.902,
+        "within_1m": 0.744,
+        "within_2m": 0.901,
         "n": 3386
       },
       "held": {
-        "median_m": 0.91,
-        "p90_m": 3.49,
-        "within_1m": 0.539,
-        "within_2m": 0.79,
+        "median_m": 0.57,
+        "p90_m": 2.11,
+        "within_1m": 0.734,
+        "within_2m": 0.893,
         "n": 30542
       }
     }

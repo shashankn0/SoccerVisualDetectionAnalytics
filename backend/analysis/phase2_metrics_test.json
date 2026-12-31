@@ -253,10 +253,10 @@
   "hold_0.5s": {
    "frames_mapped": 0.884,
    "frames": 4500,
-   "median_m": 5.51,
-   "p90_m": 12.64,
-   "within_1m": 0.033,
-   "within_2m": 0.11,
+   "median_m": 5.55,
+   "p90_m": 12.66,
+   "within_1m": 0.032,
+   "within_2m": 0.107,
    "n": 53673,
    "by_state": {
     "measured": {
@@ -267,10 +267,10 @@
      "n": 46458
     },
     "held": {
-     "median_m": 7.22,
-     "p90_m": 22.54,
-     "within_1m": 0.024,
-     "within_2m": 0.082,
+     "median_m": 7.51,
+     "p90_m": 22.61,
+     "within_1m": 0.019,
+     "within_2m": 0.061,
      "n": 7215
     }
    }
@@ -289,17 +289,17 @@
   "no_hold": {
    "frames_mapped": 0.094,
    "frames": 4500,
-   "median_m": 0.48,
-   "p90_m": 1.71,
-   "within_1m": 0.784,
-   "within_2m": 0.921,
+   "median_m": 0.43,
+   "p90_m": 1.68,
+   "within_1m": 0.804,
+   "within_2m": 0.923,
    "n": 5864,
    "by_state": {
     "measured": {
-     "median_m": 0.48,
-     "p90_m": 1.71,
-     "within_1m": 0.784,
-     "within_2m": 0.921,
+     "median_m": 0.43,
+     "p90_m": 1.68,
+     "within_1m": 0.804,
+     "within_2m": 0.923,
      "n": 5864
     }
    }
@@ -307,25 +307,566 @@
   "hold_0.5s": {
    "frames_mapped": 0.942,
    "frames": 4500,
-   "median_m": 0.8,
-   "p90_m": 2.92,
-   "within_1m": 0.584,
-   "within_2m": 0.812,
+   "median_m": 0.45,
+   "p90_m": 1.72,
+   "within_1m": 0.796,
+   "within_2m": 0.92,
    "n": 58783,
    "by_state": {
     "measured": {
-     "median_m": 0.48,
-     "p90_m": 1.71,
-     "within_1m": 0.784,
-     "within_2m": 0.921,
+     "median_m": 0.43,
+     "p90_m": 1.68,
+     "within_1m": 0.804,
+     "within_2m": 0.923,
      "n": 5864
     },
     "held": {
-     "median_m": 0.85,
-     "p90_m": 3.01,
-     "within_1m": 0.561,
-     "within_2m": 0.8,
+     "median_m": 0.45,
+     "p90_m": 1.72,
+     "within_1m": 0.795,
+     "within_2m": 0.92,
      "n": 52919
+    }
+   }
+  }
+ },
+ "pitch_steps": {
+  "all": {
+   "reuse_camera": {
+    "frames_mapped": 0.942,
+    "frames": 4500,
+    "median_m": 0.8,
+    "p90_m": 2.92,
+    "within_1m": 0.584,
+    "within_2m": 0.812,
+    "n": 58783,
+    "by_state": {
+     "measured": {
+      "median_m": 0.48,
+      "p90_m": 1.71,
+      "within_1m": 0.784,
+      "within_2m": 0.921,
+      "n": 5864
+     },
+     "held": {
+      "median_m": 0.85,
+      "p90_m": 3.01,
+      "within_1m": 0.561,
+      "within_2m": 0.8,
+      "n": 52919
+     }
+    }
+   },
+   "follow_camera": {
+    "frames_mapped": 0.942,
+    "frames": 4500,
+    "median_m": 0.5,
+    "p90_m": 1.78,
+    "within_1m": 0.777,
+    "within_2m": 0.918,
+    "n": 58783,
+    "by_state": {
+     "measured": {
+      "median_m": 0.48,
+      "p90_m": 1.71,
+      "within_1m": 0.784,
+      "within_2m": 0.921,
+      "n": 5864
+     },
+     "held": {
+      "median_m": 0.5,
+      "p90_m": 1.78,
+      "within_1m": 0.777,
+      "within_2m": 0.917,
+      "n": 52919
+     }
+    }
+   },
+   "follow_and_snap": {
+    "frames_mapped": 0.942,
+    "frames": 4500,
+    "median_m": 0.45,
+    "p90_m": 1.72,
+    "within_1m": 0.796,
+    "within_2m": 0.92,
+    "n": 58783,
+    "by_state": {
+     "measured": {
+      "median_m": 0.43,
+      "p90_m": 1.68,
+      "within_1m": 0.804,
+      "within_2m": 0.923,
+      "n": 5864
+     },
+     "held": {
+      "median_m": 0.45,
+      "p90_m": 1.72,
+      "within_1m": 0.795,
+      "within_2m": 0.92,
+      "n": 52919
+     }
+    }
+   }
+  },
+  "SNGS-116": {
+   "reuse_camera": {
+    "frames_mapped": 1.0,
+    "frames": 750,
+    "median_m": 0.69,
+    "p90_m": 2.18,
+    "within_1m": 0.636,
+    "within_2m": 0.878,
+    "n": 10733,
+    "by_state": {
+     "measured": {
+      "median_m": 0.42,
+      "p90_m": 1.46,
+      "within_1m": 0.808,
+      "within_2m": 0.952,
+      "n": 1073
+     },
+     "held": {
+      "median_m": 0.74,
+      "p90_m": 2.24,
+      "within_1m": 0.617,
+      "within_2m": 0.869,
+      "n": 9660
+     }
+    }
+   },
+   "follow_camera": {
+    "frames_mapped": 1.0,
+    "frames": 750,
+    "median_m": 0.44,
+    "p90_m": 1.47,
+    "within_1m": 0.804,
+    "within_2m": 0.949,
+    "n": 10733,
+    "by_state": {
+     "measured": {
+      "median_m": 0.42,
+      "p90_m": 1.46,
+      "within_1m": 0.808,
+      "within_2m": 0.952,
+      "n": 1073
+     },
+     "held": {
+      "median_m": 0.44,
+      "p90_m": 1.47,
+      "within_1m": 0.803,
+      "within_2m": 0.948,
+      "n": 9660
+     }
+    }
+   },
+   "follow_and_snap": {
+    "frames_mapped": 1.0,
+    "frames": 750,
+    "median_m": 0.38,
+    "p90_m": 1.36,
+    "within_1m": 0.835,
+    "within_2m": 0.959,
+    "n": 10733,
+    "by_state": {
+     "measured": {
+      "median_m": 0.33,
+      "p90_m": 1.34,
+      "within_1m": 0.837,
+      "within_2m": 0.962,
+      "n": 1073
+     },
+     "held": {
+      "median_m": 0.39,
+      "p90_m": 1.36,
+      "within_1m": 0.835,
+      "within_2m": 0.958,
+      "n": 9660
+     }
+    }
+   }
+  },
+  "SNGS-121": {
+   "reuse_camera": {
+    "frames_mapped": 0.701,
+    "frames": 750,
+    "median_m": 0.8,
+    "p90_m": 2.21,
+    "within_1m": 0.593,
+    "within_2m": 0.872,
+    "n": 7485,
+    "by_state": {
+     "measured": {
+      "median_m": 0.64,
+      "p90_m": 1.8,
+      "within_1m": 0.721,
+      "within_2m": 0.93,
+      "n": 741
+     },
+     "held": {
+      "median_m": 0.82,
+      "p90_m": 2.27,
+      "within_1m": 0.579,
+      "within_2m": 0.865,
+      "n": 6744
+     }
+    }
+   },
+   "follow_camera": {
+    "frames_mapped": 0.701,
+    "frames": 750,
+    "median_m": 0.6,
+    "p90_m": 1.79,
+    "within_1m": 0.72,
+    "within_2m": 0.928,
+    "n": 7485,
+    "by_state": {
+     "measured": {
+      "median_m": 0.64,
+      "p90_m": 1.8,
+      "within_1m": 0.721,
+      "within_2m": 0.93,
+      "n": 741
+     },
+     "held": {
+      "median_m": 0.6,
+      "p90_m": 1.79,
+      "within_1m": 0.719,
+      "within_2m": 0.927,
+      "n": 6744
+     }
+    }
+   },
+   "follow_and_snap": {
+    "frames_mapped": 0.701,
+    "frames": 750,
+    "median_m": 0.57,
+    "p90_m": 1.75,
+    "within_1m": 0.73,
+    "within_2m": 0.929,
+    "n": 7485,
+    "by_state": {
+     "measured": {
+      "median_m": 0.62,
+      "p90_m": 1.73,
+      "within_1m": 0.725,
+      "within_2m": 0.931,
+      "n": 741
+     },
+     "held": {
+      "median_m": 0.57,
+      "p90_m": 1.75,
+      "within_1m": 0.73,
+      "within_2m": 0.929,
+      "n": 6744
+     }
+    }
+   }
+  },
+  "SNGS-126": {
+   "reuse_camera": {
+    "frames_mapped": 1.0,
+    "frames": 750,
+    "median_m": 0.84,
+    "p90_m": 2.44,
+    "within_1m": 0.579,
+    "within_2m": 0.851,
+    "n": 9830,
+    "by_state": {
+     "measured": {
+      "median_m": 0.46,
+      "p90_m": 1.17,
+      "within_1m": 0.848,
+      "within_2m": 0.986,
+      "n": 981
+     },
+     "held": {
+      "median_m": 0.89,
+      "p90_m": 2.53,
+      "within_1m": 0.549,
+      "within_2m": 0.836,
+      "n": 8849
+     }
+    }
+   },
+   "follow_camera": {
+    "frames_mapped": 1.0,
+    "frames": 750,
+    "median_m": 0.47,
+    "p90_m": 1.21,
+    "within_1m": 0.845,
+    "within_2m": 0.978,
+    "n": 9830,
+    "by_state": {
+     "measured": {
+      "median_m": 0.46,
+      "p90_m": 1.17,
+      "within_1m": 0.848,
+      "within_2m": 0.986,
+      "n": 981
+     },
+     "held": {
+      "median_m": 0.47,
+      "p90_m": 1.22,
+      "within_1m": 0.844,
+      "within_2m": 0.977,
+      "n": 8849
+     }
+    }
+   },
+   "follow_and_snap": {
+    "frames_mapped": 1.0,
+    "frames": 750,
+    "median_m": 0.42,
+    "p90_m": 1.14,
+    "within_1m": 0.864,
+    "within_2m": 0.981,
+    "n": 9830,
+    "by_state": {
+     "measured": {
+      "median_m": 0.41,
+      "p90_m": 1.09,
+      "within_1m": 0.871,
+      "within_2m": 0.985,
+      "n": 981
+     },
+     "held": {
+      "median_m": 0.42,
+      "p90_m": 1.15,
+      "within_1m": 0.863,
+      "within_2m": 0.981,
+      "n": 8849
+     }
+    }
+   }
+  },
+  "SNGS-131": {
+   "reuse_camera": {
+    "frames_mapped": 1.0,
+    "frames": 750,
+    "median_m": 0.84,
+    "p90_m": 2.99,
+    "within_1m": 0.554,
+    "within_2m": 0.774,
+    "n": 13337,
+    "by_state": {
+     "measured": {
+      "median_m": 0.42,
+      "p90_m": 1.73,
+      "within_1m": 0.783,
+      "within_2m": 0.926,
+      "n": 1332
+     },
+     "held": {
+      "median_m": 0.91,
+      "p90_m": 3.08,
+      "within_1m": 0.528,
+      "within_2m": 0.758,
+      "n": 12005
+     }
+    }
+   },
+   "follow_camera": {
+    "frames_mapped": 1.0,
+    "frames": 750,
+    "median_m": 0.47,
+    "p90_m": 1.77,
+    "within_1m": 0.767,
+    "within_2m": 0.925,
+    "n": 13337,
+    "by_state": {
+     "measured": {
+      "median_m": 0.42,
+      "p90_m": 1.73,
+      "within_1m": 0.783,
+      "within_2m": 0.926,
+      "n": 1332
+     },
+     "held": {
+      "median_m": 0.47,
+      "p90_m": 1.78,
+      "within_1m": 0.765,
+      "within_2m": 0.925,
+      "n": 12005
+     }
+    }
+   },
+   "follow_and_snap": {
+    "frames_mapped": 1.0,
+    "frames": 750,
+    "median_m": 0.45,
+    "p90_m": 1.74,
+    "within_1m": 0.774,
+    "within_2m": 0.926,
+    "n": 13337,
+    "by_state": {
+     "measured": {
+      "median_m": 0.4,
+      "p90_m": 1.7,
+      "within_1m": 0.794,
+      "within_2m": 0.927,
+      "n": 1332
+     },
+     "held": {
+      "median_m": 0.46,
+      "p90_m": 1.74,
+      "within_1m": 0.772,
+      "within_2m": 0.926,
+      "n": 12005
+     }
+    }
+   }
+  },
+  "SNGS-136": {
+   "reuse_camera": {
+    "frames_mapped": 0.951,
+    "frames": 750,
+    "median_m": 0.68,
+    "p90_m": 2.59,
+    "within_1m": 0.652,
+    "within_2m": 0.838,
+    "n": 7739,
+    "by_state": {
+     "measured": {
+      "median_m": 0.45,
+      "p90_m": 1.46,
+      "within_1m": 0.829,
+      "within_2m": 0.927,
+      "n": 771
+     },
+     "held": {
+      "median_m": 0.71,
+      "p90_m": 2.67,
+      "within_1m": 0.633,
+      "within_2m": 0.829,
+      "n": 6968
+     }
+    }
+   },
+   "follow_camera": {
+    "frames_mapped": 0.951,
+    "frames": 750,
+    "median_m": 0.45,
+    "p90_m": 1.48,
+    "within_1m": 0.829,
+    "within_2m": 0.921,
+    "n": 7739,
+    "by_state": {
+     "measured": {
+      "median_m": 0.45,
+      "p90_m": 1.46,
+      "within_1m": 0.829,
+      "within_2m": 0.927,
+      "n": 771
+     },
+     "held": {
+      "median_m": 0.45,
+      "p90_m": 1.48,
+      "within_1m": 0.829,
+      "within_2m": 0.921,
+      "n": 6968
+     }
+    }
+   },
+   "follow_and_snap": {
+    "frames_mapped": 0.951,
+    "frames": 750,
+    "median_m": 0.37,
+    "p90_m": 1.39,
+    "within_1m": 0.861,
+    "within_2m": 0.919,
+    "n": 7739,
+    "by_state": {
+     "measured": {
+      "median_m": 0.37,
+      "p90_m": 1.31,
+      "within_1m": 0.868,
+      "within_2m": 0.923,
+      "n": 771
+     },
+     "held": {
+      "median_m": 0.36,
+      "p90_m": 1.41,
+      "within_1m": 0.86,
+      "within_2m": 0.919,
+      "n": 6968
+     }
+    }
+   }
+  },
+  "SNGS-141": {
+   "reuse_camera": {
+    "frames_mapped": 1.0,
+    "frames": 750,
+    "median_m": 0.97,
+    "p90_m": 5.21,
+    "within_1m": 0.509,
+    "within_2m": 0.685,
+    "n": 9659,
+    "by_state": {
+     "measured": {
+      "median_m": 0.57,
+      "p90_m": 4.59,
+      "within_1m": 0.707,
+      "within_2m": 0.803,
+      "n": 966
+     },
+     "held": {
+      "median_m": 1.04,
+      "p90_m": 5.25,
+      "within_1m": 0.487,
+      "within_2m": 0.672,
+      "n": 8693
+     }
+    }
+   },
+   "follow_camera": {
+    "frames_mapped": 1.0,
+    "frames": 750,
+    "median_m": 0.6,
+    "p90_m": 4.55,
+    "within_1m": 0.698,
+    "within_2m": 0.801,
+    "n": 9659,
+    "by_state": {
+     "measured": {
+      "median_m": 0.57,
+      "p90_m": 4.59,
+      "within_1m": 0.707,
+      "within_2m": 0.803,
+      "n": 966
+     },
+     "held": {
+      "median_m": 0.6,
+      "p90_m": 4.54,
+      "within_1m": 0.697,
+      "within_2m": 0.801,
+      "n": 8693
+     }
+    }
+   },
+   "follow_and_snap": {
+    "frames_mapped": 1.0,
+    "frames": 750,
+    "median_m": 0.53,
+    "p90_m": 4.52,
+    "within_1m": 0.714,
+    "within_2m": 0.803,
+    "n": 9659,
+    "by_state": {
+     "measured": {
+      "median_m": 0.51,
+      "p90_m": 4.52,
+      "within_1m": 0.724,
+      "within_2m": 0.805,
+      "n": 966
+     },
+     "held": {
+      "median_m": 0.53,
+      "p90_m": 4.51,
+      "within_1m": 0.712,
+      "within_2m": 0.803,
+      "n": 8693
+     }
     }
    }
   }
